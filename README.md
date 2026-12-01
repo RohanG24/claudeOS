@@ -44,3 +44,28 @@ Serve it over HTTPS, then add the public URL as a custom connector in the Claude
 - Due times aren't captured yet, only dates.
 - The parsers depend on each site's layout. If a site's layout changes, save a new copy into `fixtures/` and rerun the tests.
 - Effort hours are guesses by item type. Tune `EFFORT_HOURS` in `server.py`.
+
+## Deploy to Fly.io (always on, phone works with the laptop closed)
+
+Costs roughly $2-3/month (smallest shared machine plus a 1 GB volume). Fly.io needs a card; new accounts get a short trial, not a free tier.
+
+```bash
+brew install flyctl                       # or: curl -L https://fly.io/install.sh | sh
+fly auth login                            # sign in or sign up in the browser
+cd ~/claudeOS-repo && git pull
+fly launch --no-deploy --copy-config --name bentley-<pick-something-unique>
+fly volumes create bentley_data --size 1 --region sjc
+fly secrets set MCP_PATH="/mcp/$(cat .mcp_secret)"
+fly deploy --ha=false
+```
+
+Connector URL: `https://bentley-<your-name>.fly.dev/mcp/<contents of .mcp_secret>`.
+
+Move existing notes to the server (optional):
+
+```bash
+fly ssh sftp shell
+put bentley_notes.json /data/bentley_notes.json
+```
+
+After code changes: `git pull && fly deploy`. Logs: `fly logs`.

@@ -1,0 +1,9 @@
+.git
+.cache
+__pycache__
+fixtures
+test_*.py
+bentley_notes*.json
+.mcp_secret
+.env
+*.tmp

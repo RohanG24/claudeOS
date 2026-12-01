@@ -1,0 +1,24 @@
+# Fly.io config for Bentley. Set app name with: fly launch --no-deploy --copy-config --name <your-app-name>
+app = "bentley-study"
+primary_region = "sjc"
+
+[build]
+
+[env]
+  SCOUT_TZ = "America/Los_Angeles"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  # Keep one machine running so the phone never waits on a cold start.
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+[[mounts]]
+  source = "bentley_data"
+  destination = "/data"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
