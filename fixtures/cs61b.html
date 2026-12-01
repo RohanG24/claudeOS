@@ -1,0 +1,1117 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+
+  <link rel="stylesheet" href="/assets/css/just-the-docs-default.css">
+
+  <link rel="stylesheet" href="/assets/css/just-the-docs-head-nav.css" id="jtd-head-nav-stylesheet">
+
+  <style id="jtd-nav-activation">
+  
+    .site-nav ul li a {
+      background-image: none;
+    }
+
+  </style>
+
+  
+
+  
+    <script src="/assets/js/vendor/lunr.min.js"></script>
+  
+
+  <script src="/assets/js/just-the-docs.js"></script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  
+
+  <link rel="icon" href="/favicon.ico" type="image/x-icon">
+
+
+
+  <!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>CS 61B Fall 2026 | Data Structures at UC Berkeley</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="CS 61B Fall 2026" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Data Structures at UC Berkeley" />
+<meta name="twitter:description" property="og:description" content="Data Structures at UC Berkeley" />
+<link rel="canonical" href="https://fa26.datastructur.es/" />
+<meta property="og:url" content="https://fa26.datastructur.es/" />
+<meta property="og:site_name" content="CS 61B Fall 2026" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="CS 61B Fall 2026" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","description":"Data Structures at UC Berkeley","headline":"CS 61B Fall 2026","name":"CS 61B Fall 2026","publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"https://fa26.datastructur.es/assets/images/bee.webp"}},"url":"https://fa26.datastructur.es/"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+  <link
+  rel="preload"
+  href="/assets/css/just-the-docs-dark.css"
+  as="style"
+>
+
+<!-- Intentionally duplicates the default theme stylesheet so there's a fallback when changing themes -->
+<link
+  id="jtdThemeCSS"
+  rel="stylesheet"
+  href="/assets/css/just-the-docs-default.css"
+>
+
+<script>
+  /* Script to enable persistent dark mode. */
+
+  jtd.getTheme = function () {
+    var cssFileHref = (
+      document.getElementById('jtdThemeCSS') || document.querySelector('[rel="stylesheet"]')
+    ).getAttribute('href');
+    return cssFileHref.substring(cssFileHref.lastIndexOf('-') + 1, cssFileHref.length - 4);
+  };
+
+  jtd.setTheme = function (theme) {
+    var cssFile = document.getElementById('jtdThemeCSS') || document.querySelector('[rel="stylesheet"]');
+    cssFile.setAttribute('href', cssFile.getAttribute('href').replace(jtd.getTheme(), theme));
+  };
+
+  let toggleDark = () => {
+    let setDark = jtd.getTheme() !== 'dark';
+    document.documentElement.setAttribute('data-theme', setDark ? 'dark' : 'default');
+    document.documentElement.setAttribute('data-theme', setDark ? 'dark' : 'default');
+    jtd.setTheme(setDark ? 'dark' : 'default');
+    localStorage.setItem('darkMode', String(setDark));
+
+    if (typeof calendar !== 'undefined') {
+      calendar.setColorScheme(setDark ? 'dark' : 'light');
+    }
+  };
+
+  if (localStorage.getItem('darkMode') === 'true') {
+    toggleDark();
+  }
+
+  // Easter egg: Play audio between 7 PM and 2 AM with 1/20000 chance after user interaction
+  let hasInteracted = false;
+  let easterEggChecked = false;
+
+  function checkEasterEgg() {
+    if (easterEggChecked || !hasInteracted) return;
+    easterEggChecked = true;
+
+    const now = new Date();
+    const hour = now.getHours();
+    
+    // Check if time is between 7 PM (19:00) and 2 AM (2:00)
+    const isNightTime = hour >= 19 || hour < 2;
+    
+    console.log(`[Easter Egg] Time check: ${hour}:${now.getMinutes()}, isNightTime: ${isNightTime}`);
+    
+    const randomValue = Math.random();
+    const threshold = 1/2000;
+    console.log(`[Easter Egg] Random value: ${randomValue}, threshold: ${threshold}, triggered: ${randomValue < threshold}`);
+    
+    if (isNightTime && randomValue < threshold) {
+      console.log('[Easter Egg] Attempting to play audio...');
+      const audioUrl = 'https://joshh.ug/4hxjhb.mp3';
+      const audio = new Audio(audioUrl);
+      audio.volume = 0.3;
+      
+      audio.addEventListener('loadstart', () => console.log('[Easter Egg] Audio loading started'));
+      audio.addEventListener('canplay', () => console.log('[Easter Egg] Audio can play'));
+      audio.addEventListener('play', () => console.log('[Easter Egg] Audio playback started'));
+      audio.addEventListener('ended', () => console.log('[Easter Egg] Audio playback ended'));
+      audio.addEventListener('error', (e) => {
+        console.error('[Easter Egg] Audio error:', e);
+        console.error('[Easter Egg] Audio error details:', {
+          code: e.target?.error?.code,
+          message: e.target?.error?.message,
+          url: audioUrl
+        });
+      });
+      
+      audio.play().catch((error) => {
+        console.error('[Easter Egg] Audio play failed:', error);
+        console.error('[Easter Egg] Play error details:', {
+          name: error.name,
+          message: error.message,
+          url: audioUrl
+        });
+      });
+    }
+  }
+
+  function handleUserInteraction() {
+    if (!hasInteracted) {
+      hasInteracted = true;
+      console.log('[Easter Egg] User interaction detected, checking easter egg...');
+      checkEasterEgg();
+    }
+  }
+
+  // Listen for various user interactions
+  ['click', 'keydown', 'touchstart'].forEach(eventType => {
+    document.addEventListener(eventType, handleUserInteraction, { once: true });
+  });
+</script>
+
+<!-- Script for LaTeX rendering. -->
+<link
+  rel="stylesheet"
+  href="/assets/katex/katex.min.css"
+>
+<script defer src="/assets/katex/katex.min.js"></script>
+<script>
+  function renderKaTeX() {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '$', right: '$', display: false },
+        { left: '\\(', right: '\\)', display: false },
+        { left: '\\[', right: '\\]', display: true },
+      ],
+    });
+  }
+</script>
+<script
+  defer
+  src="/assets/katex/contrib/auto-render.min.js"
+  onload="renderKaTeX();"
+></script>
+
+
+</head>
+
+<body>
+  <a class="skip-to-main" href="#main-content">Skip to main content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
+  <symbol id="svg-link" viewBox="0 0 24 24">
+  <title>Link</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-link">
+    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+  </svg>
+</symbol>
+
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+  <title>Menu</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-menu">
+    <line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line>
+  </svg>
+</symbol>
+
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+  <title>Expand</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+    <polyline points="9 18 15 12 9 6"></polyline>
+  </svg>
+</symbol>
+
+  <!-- Feather. MIT License: https://github.com/feathericons/feather/blob/master/LICENSE -->
+<symbol id="svg-external-link" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-external-link">
+  <title id="svg-external-link-title">(external link)</title>
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line>
+</symbol>
+
+  
+    <symbol id="svg-doc" viewBox="0 0 24 24">
+  <title>Document</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file">
+    <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline>
+  </svg>
+</symbol>
+
+    <symbol id="svg-search" viewBox="0 0 24 24">
+  <title>Search</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search">
+    <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+  </svg>
+</symbol>
+
+  
+  
+    <!-- Bootstrap Icons. MIT License: https://github.com/twbs/icons/blob/main/LICENSE.md -->
+<symbol id="svg-copy" viewBox="0 0 16 16">
+  <title>Copy</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard" viewBox="0 0 16 16">
+    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/>
+    <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/>
+  </svg>
+</symbol>
+<symbol id="svg-copied" viewBox="0 0 16 16">
+  <title>Copied</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard-check-fill" viewBox="0 0 16 16">
+    <path d="M6.5 0A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3Zm3 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3Z"/>
+    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1A2.5 2.5 0 0 1 9.5 5h-3A2.5 2.5 0 0 1 4 2.5v-1Zm6.854 7.354-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 0 1 .708-.708L7.5 10.793l2.646-2.647a.5.5 0 0 1 .708.708Z"/>
+  </svg>
+</symbol>
+
+  
+</svg>
+
+  
+    <div class="side-bar">
+  <div class="site-header" role="banner">
+    <a href="/" class="site-title lh-tight">
+
+
+  <img src="/assets/images/bee.webp" style="height: 100%; width: auto; max-height: 2.25rem;" alt="Course Logo">
+  <span style="margin-left: 0.5em; width: 100%">CS 61B FA26</span>
+
+</a>
+    <button id="menu-button" class="site-button btn-reset" aria-label="Menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><use xlink:href="#svg-menu"></use></svg>
+    </button>
+  </div>
+
+  <nav aria-label="Main" id="site-nav" class="site-nav">
+  
+  
+    <ul class="nav-list"><li class="nav-list-item"><a href="/calendar/" class="nav-list-link">Calendar</a></li><li class="nav-list-item"><a href="/deadlines/" class="nav-list-link">Deadlines</a></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="Policies submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/policies/" class="nav-list-link">Policies</a><ul class="nav-list"><li class="nav-list-item"><a href="/policies/exams/" class="nav-list-link">Exam Policies</a></li><li class="nav-list-item"><a href="/policies/lateness/" class="nav-list-link">Extensions Policy</a></li><li class="nav-list-item"><a href="/policies/cs47b/" class="nav-list-link">CS 47B</a></li><li class="nav-list-item"><a href="/policies/code-interviews/" class="nav-list-link">Code Interviews</a></li><li class="nav-list-item"><a href="/policies/misconduct-resolution/" class="nav-list-link">Misconduct Resolution</a></li><li class="nav-list-item"><a href="/policies/incompletes/" class="nav-list-link">Incomplete Grades</a></li></ul></li><li class="nav-list-item"><a href="/staff/" class="nav-list-link">Staff</a></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="Homeworks submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/homeworks/" class="nav-list-link">Homeworks</a><ul class="nav-list"><li class="nav-list-item"><a href="/homeworks/hw01/" class="nav-list-link">HW01: Setup</a></li><li class="nav-list-item"><a href="/homeworks/hw02/" class="nav-list-link">HW02: Java Intro</a></li><li class="nav-list-item"><a href="/homeworks/hw03/" class="nav-list-link">HW03: IntLists</a></li><li class="nav-list-item"><a href="/homeworks/hw05/" class="nav-list-link">HW05: BSTMap</a></li><li class="nav-list-item"><a href="/homeworks/hw07/" class="nav-list-link">HW07: HashMap</a></li></ul></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="Labs submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/labs/" class="nav-list-link">Labs</a><ul class="nav-list"><li class="nav-list-item"><a href="/labs/lab01/" class="nav-list-link">Lab 1</a></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="Lab 2: Debugging submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/labs/lab02/" class="nav-list-link">Lab 2: Debugging</a><ul class="nav-list"><li class="nav-list-item"><a href="/labs/lab02/faq/" class="nav-list-link">FAQ</a></li></ul></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="Lab 3: Linked Lists submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/labs/lab03/" class="nav-list-link">Lab 3: Linked Lists</a><ul class="nav-list"><li class="nav-list-item"><a href="/labs/lab03/faq/" class="nav-list-link">FAQ</a></li></ul></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="Lab 4: Git submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/labs/lab04/" class="nav-list-link">Lab 4: Git</a><ul class="nav-list"><li class="nav-list-item"><a href="/labs/lab04/faq/" class="nav-list-link">FAQ</a></li></ul></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="Lab 5: Comparables and Comparators submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/labs/lab05/" class="nav-list-link">Lab 5: Comparables and Comparators</a><ul class="nav-list"><li class="nav-list-item"><a href="/labs/lab05/faq/" class="nav-list-link">FAQ</a></li></ul></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="Lab 6: Disjoint Sets submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/labs/lab06/" class="nav-list-link">Lab 6: Disjoint Sets</a><ul class="nav-list"><li class="nav-list-item"><a href="/labs/lab06/faq/" class="nav-list-link">FAQ</a></li></ul></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="Lab 7: Timing Experiments submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/labs/lab07/" class="nav-list-link">Lab 7: Timing Experiments</a><ul class="nav-list"><li class="nav-list-item"><a href="/labs/lab07/faq/" class="nav-list-link">FAQ</a></li></ul></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="Lab 9: Graphs submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/labs/lab09/" class="nav-list-link">Lab 9: Graphs</a><ul class="nav-list"><li class="nav-list-item"><a href="/labs/lab09/faq/" class="nav-list-link">FAQ</a></li></ul></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="Lab 10: Shortest Paths submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/labs/lab10/" class="nav-list-link">Lab 10: Shortest Paths</a><ul class="nav-list"></ul></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="Lab 11: Seam Carving submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/labs/lab11/" class="nav-list-link">Lab 11: Seam Carving</a><ul class="nav-list"><li class="nav-list-item"><a href="/labs/lab11/faq/" class="nav-list-link">FAQ</a></li></ul></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="Lab 12: BYOW Intro submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/labs/lab12/" class="nav-list-link">Lab 12: BYOW Intro</a><ul class="nav-list"></ul></li></ul></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="Mini-Projects submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/projects/" class="nav-list-link">Mini-Projects</a><ul class="nav-list"><li class="nav-list-item"><a href="/projects/proj0/" class="nav-list-link">Project 0: Particle Simulator</a></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="Project 1: Deques submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/projects/proj1/" class="nav-list-link">Project 1: Deques</a><ul class="nav-list"><li class="nav-list-item"><a href="/projects/proj1/proj1a/" class="nav-list-link">Project 1A: Deques and Tests</a></li><li class="nav-list-item"><a href="/projects/proj1/proj1b/" class="nav-list-link">Project 1B: LinkedListDeque</a></li></ul></li><li class="nav-list-item"><a href="/projects/proj2/" class="nav-list-link">Project 2: ArrayDeque61B</a></li><li class="nav-list-item"><a href="/projects/proj2_extra/" class="nav-list-link">Project 2 Extra: Sound Synthesis</a></li><li class="nav-list-item"><a href="/projects/proj3/" class="nav-list-link">Project 3: Percolation</a></li></ul></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="Project 4 submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/proj4/" class="nav-list-link">Project 4</a><ul class="nav-list"><li class="nav-list-item"><a href="/proj4/proj4a/" class="nav-list-link">Project 4A: NGrams</a></li><li class="nav-list-item"><a href="/proj4/proj4b/" class="nav-list-link">Project 4B: Wordnet (Design)</a></li><li class="nav-list-item"><a href="/proj4/proj4c/" class="nav-list-link">Project 4C: Wordnet (k==0)</a></li><li class="nav-list-item"><a href="/proj4/proj4d/" class="nav-list-link">Project 4D: Wordnet (k!=0)</a></li><li class="nav-list-item"><a href="/proj4/proj4-data/" class="nav-list-link">Data</a></li><li class="nav-list-item"><a href="/proj4/proj4-testing/" class="nav-list-link">Testing</a></li><li class="nav-list-item"><a href="/proj4/proj4-bonus-features/" class="nav-list-link">Above and Beyond</a></li></ul></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="Project 5 submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/proj5/" class="nav-list-link">Project 5</a><ul class="nav-list"><li class="nav-list-item"><a href="/proj5/proj5a/" class="nav-list-link">Project 5A: BYOW (Design)</a></li><li class="nav-list-item"><a href="/proj5/proj5b/" class="nav-list-link">Project 5B: BYOW (World Generation)</a></li><li class="nav-list-item"><a href="/proj5/proj5c/" class="nav-list-link">Project 5C: BYOW (Interactivity)</a></li><li class="nav-list-item"><a href="/proj5/ambition/" class="nav-list-link">Ambition Features</a></li><li class="nav-list-item"><a href="/proj5/checkoff/" class="nav-list-link">Checkoffs</a></li><li class="nav-list-item"><a href="/proj5/bugs/" class="nav-list-link">Common Bugs</a></li><li class="nav-list-item"><a href="/proj5/partnerships/" class="nav-list-link">Partnership Guide</a></li></ul></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="Resources submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/resources/" class="nav-list-link">Resources</a><ul class="nav-list"><li class="nav-list-item"><a href="/resources/assignment-workflow/" class="nav-list-link">61B Assignment Workflow</a></li><li class="nav-list-item"><a href="/resources/style-guide/" class="nav-list-link">61B Style Guide</a></li><li class="nav-list-item"><a href="/resources/design-doc-guide/" class="nav-list-link">Design Doc Guide</a></li><li class="nav-list-item"><a href="/resources/ed-guide/" class="nav-list-link">Ed Guide</a></li><li class="nav-list-item"><a href="/resources/exam-archive/" class="nav-list-link">Exam Archive</a></li><li class="nav-list-item"><a href="/resources/exam-study-tips/" class="nav-list-link">Exam Study Tips</a></li><li class="nav-list-item"><a href="/resources/provenance-guide/" class="nav-list-link">Provenance Setup</a></li><li class="nav-list-item"><a href="/resources/design-doc/" class="nav-list-link">Technical Design Docs</a></li><li class="nav-list-item"><a href="/resources/using-git/" class="nav-list-link">Using Git</a></li><li class="nav-list-item"><a href="/resources/using-oh/" class="nav-list-link">Using Office Hours</a></li><li class="nav-list-item"><a href="/resources/using-terminal/" class="nav-list-link">Using the Terminal</a></li></ul></li><li class="nav-list-item"><button class="nav-list-expander btn-reset" aria-label="Troubleshooting submenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use xlink:href="#svg-arrow-right"></use></svg>
+      </button><a href="/troubleshooting/" class="nav-list-link">Troubleshooting</a><ul class="nav-list"><li class="nav-list-item"><a href="/troubleshooting/git-wtfs/" class="nav-list-link">Git WTFS</a></li><li class="nav-list-item"><a href="/troubleshooting/intellij-wtfs/" class="nav-list-link">IntelliJ WTFS</a></li></ul></li></ul>
+  
+</nav>
+
+
+
+
+  
+  
+    <div class="site-footer">
+	Report an <a href="https://dap.berkeley.edu/get-help/report-web-accessibility-issue">accessibility issue</a>.
+
+	<br><br>
+
+	This site uses <a href="https://github.com/just-the-docs/just-the-docs">Just the Docs</a>, a documentation theme for Jekyll.
+</div>
+  
+</div>
+
+  
+  <div class="main" id="top">
+    <div id="main-header" class="main-header">
+  
+    
+
+<div class="search" role="search">
+  <div class="search-input-wrap">
+    <input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search CS 61B Fall 2026" autocomplete="off">
+    <label for="search-input" class="search-label">
+      <span class="sr-only">Search CS 61B Fall 2026</span>
+      <svg viewBox="0 0 24 24" class="search-icon" aria-hidden="true"><use xlink:href="#svg-search"></use></svg>
+    </label>
+  </div>
+  <div id="search-results" class="search-results"></div>
+</div>
+
+  
+  
+  
+    <nav aria-label="Auxiliary" class="aux-nav">
+  <ul class="aux-nav-list">
+    
+      <li class="aux-nav-list-item">
+        <a href="#" class="site-button"
+          
+        >
+          Dark Mode
+        </a>
+      </li>
+    
+      <li class="aux-nav-list-item">
+        <a href="" class="site-button"
+          
+        >
+          Ed
+        </a>
+      </li>
+    
+      <li class="aux-nav-list-item">
+        <a href="https://cs61b-oh.eecs.berkeley.edu" class="site-button"
+          
+        >
+          OH Queue
+        </a>
+      </li>
+    
+      <li class="aux-nav-list-item">
+        <a href="https://beacon.datastructur.es/" class="site-button"
+          
+        >
+          Beacon
+        </a>
+      </li>
+    
+      <li class="aux-nav-list-item">
+        <a href="https://sections.datastructur.es/" class="site-button"
+          
+        >
+          Sections
+        </a>
+      </li>
+    
+  </ul>
+</nav>
+
+  
+</div>
+
+    <div class="main-content-wrap">
+      
+      <div id="main-content" class="main-content">
+        <main>
+          
+            <p><img align="right" alt="CS 61B Fall 2026 logo" width="85px" src="/assets/images/bee.webp" /></p>
+<h1 id="cs-61b-fall-2026">
+  
+  
+    <a href="#cs-61b-fall-2026" class="anchor-heading" aria-labelledby="cs-61b-fall-2026"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> CS 61B Fall 2026
+  
+  
+</h1>
+    
+
+<p><span style="white-space: nowrap;">
+    <strong>Instructors</strong>: Josh Hug, Manuel Sabin /</span>
+<span style="white-space: nowrap;">
+    <strong>Lecture</strong>: MWF, 2-3pm, Wheeler 150</span>
+<span style="white-space: nowrap;">
+    [<a href="https://www.youtube.com/watch?v=SFj_57CSe2I&amp;list=PLFn8eqC7drGc">Live Lecture Recordings</a>, <a href="https://github.com/Berkeley-CS61B/lectureCode-fa26">Lecture Code</a>]
+</span></p>
+<h2 id="announcements">
+  
+  
+    <a href="#announcements" class="anchor-heading" aria-labelledby="announcements"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Announcements
+  
+  
+</h2>
+    
+
+<div class="announcement">
+<h2>
+  
+  
+    <a href="#announcements" class="anchor-heading" aria-labelledby="announcements"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Week 15
+  
+  
+</h2>
+    
+  <span class="announcement-meta">
+    
+      Nov 30
+    
+  </span>
+  <div>
+    <ul>
+  <li>Deadlines
+    <ul>
+      <li>
+        <p><span style="font-size: 1.5em;">Project 5 checkoff signups are <strong>required for all 61B and 47B students</strong> and due <strong>Tuesday 12/1</strong>. If you do not sign up for a checkoff, you will receive a 0 for project checkoffs. More details on <a href="https://edstem.org/us/courses/102248/discussion/8552730">Ed</a> </span></p>
+      </li>
+      <li><a href="https://forms.gle/4jH8wAxhJp4UQU8x5">Week 14 Survey</a>: due <strong>Tuesday 12/1</strong> at 11:59PM PT with a 24 hour grace period</li>
+      <li><a href="https://forms.gle/hnUkmwEj49FHTrFG6">Week 15 Survey</a>: due <strong>Tuesday 12/8</strong> at 11:59PM PT with a 24 hour grace period</li>
+      <li><a href="/proj5/proj5c/">Project 5C</a> due <strong>Tuesday 12/1</strong> at 11:59PM PT</li>
+    </ul>
+  </li>
+  <li><strong>Labs are cancelled</strong> this week due to project 5 checkoffs
+    <ul>
+      <li>All students will automatically receive lab attendance credit for the week!</li>
+    </ul>
+  </li>
+  <li><strong>Discussions are still happening this week!</strong></li>
+  <li>Final
+    <ul>
+      <li>The final exam is scheduled for Thursday, 12/17 3–6 PM PT</li>
+      <li>If you would like to <a href="https://edstem.org/us/courses/102248/discussion/8556427">request an alteration</a>, please do so before Wednesday, 12/2</li>
+      <li><a href="https://edstem.org/us/courses/102248/discussion/8566882">Final Review Sessions</a> will be Thursday 12/3 from 6-9 PM, and Friday 12/4 from 6-9 PM in Cory 521</li>
+    </ul>
+  </li>
+  <li>Incompletes
+    <ul>
+      <li>The <a href="https://forms.gle/UG9te1beSET26YR29">incomplete request form</a> is now open! Please read through the policies before requesting an incomplete</li>
+    </ul>
+  </li>
+  <li>Tutoring (SGT)
+    <ul>
+      <li>Sign-ups are available on the <a href="https://sections.datastructur.es/">sections tool</a></li>
+      <li>Check out <a href="https://edstem.org/us/courses/102248/discussion/8220805">Ed</a> for details on sign-ups and attendance policies</li>
+    </ul>
+  </li>
+</ul>
+
+<p><a href="https://edstem.org/us/courses/102248/discussion/8562245">See Ed for the full announcements</a></p>
+
+  </div>
+</div>
+
+<p><a href="announcements" class="btn btn-outline fs-3">Past announcements</a></p>
+<h2 id="course-calendar" style="display: flex; align-items: baseline; gap: 1.25rem; flex-wrap: wrap;">
+  
+  
+    <a href="#course-calendar" class="anchor-heading" aria-labelledby="course-calendar"><svg viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 
+  Course Calendar
+  <label class="finalized-toggle">
+    <input type="checkbox" id="finalized-only-toggle" checked="" />
+    Show Only Finalized Schedule
+  </label>
+
+  
+  
+</h2>
+    
+
+<p><a href="#week-48" class="btn btn-outline fs-3">Skip to current week</a></p>
+
+<div class="deadline-toolbar" id="deadline-controls" data-semester="fa26" data-beacon-url="https://beacon.datastructur.es">
+  
+  <label><input type="checkbox" id="deadline-overlay-toggle" /> Show deadline status</label>
+  
+  <span id="deadline-sync-controls" hidden="">
+    <button type="button" class="btn btn-outline fs-3" id="sync-progress">Sync my progress</button>
+    <a id="deadline-sign-in" href="https://beacon.datastructur.es/auth/login" target="_blank" rel="noopener">Sign in</a>
+    <span id="progress-message" role="status"></span>
+  </span>
+  
+</div>
+<link rel="stylesheet" href="/assets/css/deadlines.css" />
+
+<script src="/assets/js/deadline-dates.js" defer=""></script>
+
+<script src="/assets/js/deadlines.js" defer=""></script>
+
+<div id="calendar-wrapper" class="hide-unfinalized"><div>
+  <div class="table-wrapper"><table class="spanned-table"><thead>
+      <tr class="starting-row">
+        <th style="width:6%">Wk.</th>
+        <th style="width:7%">Date</th>
+        <th style="width:28%">Lecture</th>
+        
+        <th style="width:20%">Sections</th>
+        <th style="width:13%">Lab</th>
+        <th style="width:13%">HW</th>
+        <th style="width:13%">Project</th>
+      </tr>
+    </thead><tbody><tr class="starting-row" data-week="1"><td class=" week-cell" rowspan="2" id="week-34">
+                  1<br />
+                      <a href="https://forms.gle/JmziBms2EBFhUCQs9" aria-label="Survey for Week 1">Survey</a><span class="survey-deadline">(due Fri Aug 28)</span>
+                      <span class="deadline-overlay" data-progress-id="survey-1" data-beacon-id="ec-pre-semester-survey" data-assignment-name="survey-1" data-due="2026-08-28">
+  <span class="deadline-personal-date" hidden=""></span>
+  <span class="deadline-status" hidden=""></span>
+</span>
+</td><td class="" rowspan="1">
+                  Wed<br />Aug 26
+                </td><td class=" " rowspan="1">1. Welcome to 61B, Intro to Java&nbsp;(<a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/1.-introduction">Ch. 1</a>)<br /><a href="https://docs.google.com/presentation/d/1WT8Eh0j24SQcKNXsFdnl3JRxnGE7woaviuldogP5Fjo/edit?usp=sharing" aria-label="Slides for Lecture 1 (Welcome to 61B, Intro to Java)">Slides</a> / <a href="https://www.youtube.com/watch?v=SFj_57CSe2I" aria-label="Video for Lecture 1 (Welcome to 61B, Intro to Java)">Video</a></td>
+<td class=" " rowspan="2">No Discussion</td>
+<td class=" " rowspan="2"><a href="/labs/lab01">Lab 1</a>
+  <br />
+  </td><td class="schedule-red" rowspan="1"><a href="/homeworks/hw01"><p class="label syllabus-label-red syllabus-label">Tools</p> <br /> HW1: Setup</a>
+  <br />
+  (due Fri Aug 28)<span class="deadline-overlay" data-progress-id="hw1" data-beacon-id="hw01" data-assignment-name="HW1: Setup" data-due="2026/08/28">
+  <span class="deadline-personal-date" hidden=""></span>
+  <span class="deadline-status" hidden=""></span>
+</span>
+</td>
+<td class="" rowspan="2"></td>
+</tr><tr class="" data-week="1"><td class="" rowspan="1">
+                  Fri<br />Aug 28
+                </td><td class=" " rowspan="1">2. Defining and Using Classes, Lists&nbsp;(<a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/2.-defining-and-using-classes">Ch. 2</a>)<br /><a href="https://docs.google.com/presentation/d/17LS70-8P3AAJT4_bvqn-6YzYlROYLNECGq4wsMC_sec/edit?usp=sharing" aria-label="Slides for Lecture 2 (Defining and Using Classes, Lists)">Slides</a> / <a href="https://youtu.be/LVDkfictvQw" aria-label="Video for Lecture 2 (Defining and Using Classes, Lists)">Video</a></td>
+<td class="schedule-blue" rowspan="2"><a href="/homeworks/hw02"><p class="label syllabus-label-blue syllabus-label">Coding</p> <br /> HW2: Java Intro</a>
+  <br />
+  (due Tue Sep 01)<span class="deadline-overlay" data-progress-id="hw2" data-beacon-id="hw02" data-assignment-name="HW2: Java Intro" data-due="2026/09/01">
+  <span class="deadline-personal-date" hidden=""></span>
+  <span class="deadline-status" hidden=""></span>
+</span>
+</td>
+</tr><tr class="starting-row" data-week="2"><td class="is-even week-cell" rowspan="3" id="week-35">
+                  2<br />
+                      <a href="https://forms.gle/VnB5st677npmZHpw6" aria-label="Survey for Week 2">Survey</a><span class="survey-deadline">(due Tue Sep 08)</span>
+                      <span class="deadline-overlay" data-progress-id="survey-2" data-beacon-id="" data-assignment-name="survey-2" data-due="2026-09-08">
+  <span class="deadline-personal-date" hidden=""></span>
+  <span class="deadline-status" hidden=""></span>
+</span>
+</td><td class="is-even" rowspan="1">
+                  Mon<br />Aug 31
+                </td><td class="is-even " rowspan="1">3. Lists, Arrays, Maps, References&nbsp;(<a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/3.-references-recursion-and-lists">Ch. 3</a>)<br /><a href="https://docs.google.com/presentation/d/1N01uiAblWZu5DePHTreIYfyuCd_Ck1QChgoNQhun1II/edit?usp=sharing" aria-label="Slides for Lecture 3 (Lists, Arrays, Maps, References)">Slides</a> / <a href="https://youtu.be/J32eOPaJ5AE" aria-label="Video for Lecture 3 (Lists, Arrays, Maps, References)">Video</a></td>
+<td class="is-even " rowspan="3">1. Classes, Lists, Maps, Arrays, References<br /><br />Discussion:&nbsp;<a href="/assets/discussions/cs61b-fa26-disc01.pdf" aria-label="Worksheet for Discussion 1 (Classes, Lists, Maps, Arrays, References)">Worksheet</a> / <a href="/assets/discussions/cs61b-fa26-disc01-sols.pdf" aria-label="Solutions for Discussion 1 (Classes, Lists, Maps, Arrays, References)">Solutions</a></td>
+<td class="is-even " rowspan="3"><a href="/labs/lab02">Lab 2: Debugging</a>
+  <br />
+  </td><td class="schedule-purple" rowspan="4"><a href="/projects/proj0"><p class="label syllabus-label-purple syllabus-label">Mini</p> <br /> Project 0: Particle Simulator</a>
+  <br />
+  (due Tue Sep 08)<span class="deadline-overlay" data-progress-id="proj0" data-beacon-id="proj0" data-assignment-name="Project 0: Particle Simulator" data-due="2026/09/08">
+  <span class="deadline-personal-date" hidden=""></span>
+  <span class="deadline-status" hidden=""></span>
+</span>
+</td>
+</tr><tr class="" data-week="2"><td class="is-even" rowspan="1">
+                  Wed<br />Sep 02
+                </td><td class="is-even " rowspan="1">4. Packages, Recursion, IntLists&nbsp;(<a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/4.-intlists">Ch. 4</a>)<br /><a href="https://docs.google.com/presentation/d/1Bkb89qGWcKynr7dz1Mi4nApcZ0fGU8UiGrBvScAZTBA/edit?usp=sharing" aria-label="Slides for Lecture 4 (Packages, Recursion, IntLists)">Slides</a> / <a href="https://youtu.be/s9YPq_zyj8Y" aria-label="Video for Lecture 4 (Packages, Recursion, IntLists)">Video</a></td>
+<td class="" rowspan="1"></td>
+</tr><tr class="" data-week="2"><td class="is-even" rowspan="1">
+                  Fri<br />Sep 04
+                </td><td class="is-even " rowspan="1">5. Testing&nbsp;(<a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/5.-testing">Ch. 5</a>)<br /><a href="https://docs.google.com/presentation/d/1tCv8ZCieKJIDimxOoIz_b4p8ffVZIE3OaNi0SwNHUnk/edit?usp=sharing" aria-label="Slides for Lecture 5 (Testing)">Slides</a> / <a href="https://youtu.be/UjB226Ai--o" aria-label="Video for Lecture 5 (Testing)">Video</a><br />
+  <p><a href="https://youtu.be/1MzbwZwos6Q">Bonus Video</a></p>
+</td>
+<td class="schedule-blue" rowspan="2"><a href="/homeworks/hw03"><p class="label syllabus-label-blue syllabus-label">Coding</p> <br /> HW3: IntLists</a>
+  <br />
+  (due Tue Sep 08)<span class="deadline-overlay" data-progress-id="hw3" data-beacon-id="hw03" data-assignment-name="HW3: IntLists" data-due="2026/09/08">
+  <span class="deadline-personal-date" hidden=""></span>
+  <span class="deadline-status" hidden=""></span>
+</span>
+</td>
+</tr><tr class="starting-row" data-week="3"><td class=" week-cell" rowspan="3" id="week-36">
+                  3<br />
+                      <a href="https://forms.gle/wc3ryLCKsmqCnjXi7" aria-label="Survey for Week 3">Survey</a><span class="survey-deadline">(due Tue Sep 15)</span>
+                      <span class="deadline-overlay" data-progress-id="survey-3" data-beacon-id="" data-assignment-name="survey-3" data-due="2026-09-15">
+  <span class="deadline-personal-date" hidden=""></span>
+  <span class="deadline-status" hidden=""></span>
+</span>
+</td><td class="" rowspan="1">
+                  Mon<br />Sep 07
+                </td><td class=" " rowspan="1"><p>No Lecture (Labor Day)</p>
+</td>
+<td class=" " rowspan="3">2. No Section<br /><br />Discussion:&nbsp;<a href="/assets/discussions/cs61b-fa26-disc02.pdf" aria-label="Worksheet for Discussion 2 (No Section)">Worksheet</a> / <a href="/assets/discussions/cs61b-fa26-disc02-sols.pdf" aria-label="Solutions for Discussion 2 (No Section)">Solutions</a></td>
+<td class=" " rowspan="3"><a href="/labs/lab03">Lab 3: Linked Lists</a>
+  <br />
+  </td></tr><tr class="" data-week="3"><td class="" rowspan="1">
+                  Wed<br />Sep 09
+                </td><td class=" " rowspan="1">6. SLLists, Nested Classes, Sentinel Nodes&nbsp;(<a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/6.-sllists">Ch. 6</a>)<br /><a href="https://docs.google.com/presentation/d/14gxP96Rb3jdM9xZFUBcHMtWQu8i8d1WyPZkn99ws7nQ/edit?usp=sharing" aria-label="Slides for Lecture 6 (SLLists, Nested Classes, Sentinel Nodes)">Slides</a> / <a href="/prerecorded/?v=https://www.youtube.com/playlist?list=PLnp31xXvnfRqyuN_xxm4o1Woa44dXW_N8" aria-label="Video for Lecture 6 (SLLists, Nested Classes, Sentinel Nodes)">Video</a></td>
+<td class="" rowspan="12"></td>
+<td class="schedule-purple" rowspan="3"><a href="/projects/proj1"><p class="label syllabus-label-purple syllabus-label">Mini</p> <br /> Project 1: Deques</a>
+  <br />
+  (due Wed Sep 16)<br /><br /><a href="/projects/proj1/proj1a" aria-label="1A: Deques and Tests for Project 1: Deques">1A: Deques and Tests</a><span class="deadline-overlay" data-progress-id="proj1a" data-beacon-id="proj1a" data-assignment-name="1A: Deques and Tests" data-due="2026/09/11">
+  <span class="deadline-personal-date" hidden=""></span>
+  <span class="deadline-status" hidden=""></span>
+</span>
+
+     / 
+  <a href="/projects/proj1/proj1b" aria-label="1B: LinkedListDeque for Project 1: Deques">1B: LinkedListDeque</a><span class="deadline-overlay" data-progress-id="proj1b" data-beacon-id="proj1b" data-assignment-name="1B: LinkedListDeque" data-due="2026/09/16">
+  <span class="deadline-personal-date" hidden=""></span>
+  <span class="deadline-status" hidden=""></span>
+</span>
+<br />
+  <p>1A due Fri 9/11, 1B due Wed 9/16</p>
+</td>
+</tr><tr class="" data-week="3"><td class="" rowspan="1">
+                  Fri<br />Sep 11
+                </td><td class=" " rowspan="1">7. DLLists, Basic ALists&nbsp;(<a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/7.-dllists-and-arrays">Ch. 7</a>)<br /><a href="https://docs.google.com/presentation/d/1CCojwBBHmvDg8f3qBclvnEZFHyAfcQMGwHmAq7dEThU/edit?usp=sharing" aria-label="Slides for Lecture 7 (DLLists, Basic ALists)">Slides</a> / <a href="https://youtu.be/wt14Y1Z2XpA" aria-label="Video for Lecture 7 (DLLists, Basic ALists)">Video</a></td>
+</tr><tr class="starting-row" data-week="4"><td class="is-even week-cell" rowspan="3" id="week-37">
+                  4<br />
+                      <a href="https://docs.google.com/forms/d/e/1FAIpQLSdcmvH0bjoiDOsbpjdL1ytdcVVDPLfTmRGpvzFysSKnwfPK4Q/viewform" aria-label="Survey for Week 4">Survey</a><span class="survey-deadline">(due Tue Sep 22)</span>
+                      <span class="deadline-overlay" data-progress-id="survey-4" data-beacon-id="" data-assignment-name="survey-4" data-due="2026-09-22">
+  <span class="deadline-personal-date" hidden=""></span>
+  <span class="deadline-status" hidden=""></span>
+</span>
+</td><td class="is-even" rowspan="1">
+                  Mon<br />Sep 14
+                </td><td class="is-even " rowspan="1">8. Resizing and Circular Arrays&nbsp;(<a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/8.-resizing-arraylist">Ch. 8</a>)<br /><a href="https://docs.google.com/presentation/d/1bq6NKOePg8YgjvobThMyQMT8pQ_LeNE8ZT9ncb4-FvA/edit?usp=sharing" aria-label="Slides for Lecture 8 (Resizing and Circular Arrays)">Slides</a> / <a href="https://youtu.be/dEzAR4wPDGI" aria-label="Video for Lecture 8 (Resizing and Circular Arrays)">Video</a></td>
+<td class="is-even " rowspan="3">3. SLLists, DLLists, ALists<br /><br />Discussion:&nbsp;<a href="/assets/discussions/cs61b-fa26-disc03.pdf" aria-label="Worksheet for Discussion 3 (SLLists, DLLists, ALists)">Worksheet</a> / <a href="/assets/discussions/cs61b-fa26-disc03-sols.pdf" aria-label="Solutions for Discussion 3 (SLLists, DLLists, ALists)">Solutions</a></td>
+<td class="is-even " rowspan="3"><a href="/labs/lab04">Lab 4: Git</a>
+  <br />
+  </td></tr><tr class="" data-week="4"><td class="is-even" rowspan="1">
+                  Wed<br />Sep 16
+                </td><td class="is-even " rowspan="1">9. Interface and Implementation Inheritance&nbsp;(<a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/9.-inheritance-i-interface-and-implementation-inheritance">Ch. 9</a>)<br /><a href="https://docs.google.com/presentation/d/1bzaJpzMuNqCwgTOEtntzcE5pb1gf9fICb1gcP8fVZjg/edit?usp=sharing" aria-label="Slides for Lecture 9 (Interface and Implementation Inheritance)">Slides</a> / <a href="https://youtu.be/yr7hnlw6q-Y" aria-label="Video for Lecture 9 (Interface and Implementation Inheritance)">Video</a></td>
+<td class="schedule-purple" rowspan="3"><a href="/projects/proj2"><p class="label syllabus-label-purple syllabus-label">Mini</p> <br /> Project 2: ArrayDeque</a>
+  <br />
+  (due Tue Sep 22)<span class="deadline-overlay" data-progress-id="proj2" data-beacon-id="" data-assignment-name="Project 2: ArrayDeque" data-due="2026/09/22">
+  <span class="deadline-personal-date" hidden=""></span>
+  <span class="deadline-status" hidden=""></span>
+</span>
+<br />
+  <p>Released Mon 9/14</p>
+</td>
+</tr><tr class="" data-week="4"><td class="is-even" rowspan="1">
+                  Fri<br />Sep 18
+                </td><td class="is-even " rowspan="1">10. Iterators, Iterables, and Equals&nbsp;(<a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/11.-inheritance-iv-iterators-object-methods">Ch. 11</a>)<br /><a href="https://docs.google.com/presentation/d/1yIhkD30fDoe_c3-nccbPhTVgKklsO84BUHl1E4eWmf0/edit?usp=sharing" aria-label="Slides for Lecture 10 (Iterators, Iterables, and Equals)">Slides</a> / <a href="https://youtu.be/yb3jNXmIXng" aria-label="Video for Lecture 10 (Iterators, Iterables, and Equals)">Video</a></td>
+</tr><tr class="starting-row" data-week="5"><td class=" week-cell" rowspan="3" id="week-38">
+                  5<br />
+                      <a href="https://forms.gle/9UoBifxwKXcNW9cU9" aria-label="Survey for Week 5">Survey</a><span class="survey-deadline">(due Tue Sep 29)</span>
+                      <span class="deadline-overlay" data-progress-id="survey-5" data-beacon-id="" data-assignment-name="survey-5" data-due="2026-09-29">
+  <span class="deadline-personal-date" hidden=""></span>
+  <span class="deadline-status" hidden=""></span>
+</span>
+</td><td class="" rowspan="1">
+                  Mon<br />Sep 21
+                </td><td class=" " rowspan="1">11. Subtype Polymorphism, Comparables, Comparators&nbsp;(<a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/10.-inheritance-ii-extends-casting-higher-order-functions">Ch. 10</a>)<br /><a href="https://docs.google.com/presentation/d/1xzyhQR7MS3VaviPBuqzJy33fFJCxrA79dSnGVbDxOXM/edit?usp=sharing" aria-label="Slides for Lecture 11 (Subtype Polymorphism, Comparables, Comparators)">Slides</a> / <a href="https://youtu.be/hJa876u4oek" aria-label="Video for Lecture 11 (Subtype Polymorphism, Comparables, Comparators)">Video</a></td>
+<td class=" " rowspan="3">4. Default Methods, Iterators, Equals<br /><br />Discussion:&nbsp;<a href="/assets/discussions/cs61b-fa26-disc04.pdf" aria-label="Worksheet for Discussion 4 (Default Methods, Iterators, Equals)">Worksheet</a> / <a href="/assets/discussions/cs61b-fa26-disc04-sols.pdf" aria-label="Solutions for Discussion 4 (Default Methods, Iterators, Equals)">Solutions</a></td>
+<td class=" " rowspan="3"><a href="/labs/lab05">Lab 5: Comparables and Comparators</a>
+  <br />
+  </td></tr><tr class="" data-week="5"><td class="" rowspan="1">
+                  Wed<br />Sep 23
+                </td><td class=" " rowspan="1">12. Review, Midterm Practice<br /><a href="https://docs.google.com/presentation/d/1KeX1rI3qB9lobAZ2VvFONYjiooPJXpDCpwLQ4F3Ov4M/edit?usp=sharing" aria-label="Slides for Lecture 12 (Review, Midterm Practice)">Slides</a><br />
+  <p><strong>Mini-Midterm 1: Wed Sep 23, 8-9:20 PM</strong></p>
+</td>
+<td class="" rowspan="2"></td>
+</tr><tr class="" data-week="5"><td class="" rowspan="1">
+                  Fri<br />Sep 25
+                </td><td class=" " rowspan="1">13. Asymptotics I&nbsp;(<a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/12.-asymptotics-i">Ch. 12</a>)<br /><a href="https://docs.google.com/presentation/d/10ogu9bJ_1b2eDHgMmhb57PApLDsP8MRrdAHsVmh49HQ/edit?usp=sharing" aria-label="Slides for Lecture 13 (Asymptotics I)">Slides</a> / <a href="https://youtu.be/Qq8OdOWq2s4" aria-label="Video for Lecture 13 (Asymptotics I)">Video</a></td>
+</tr><tr class="starting-row" data-week="6"><td class="is-even week-cell" rowspan="3" id="week-39">
+                  6<br />
+                      <a href="https://forms.gle/utHkuqRCNV412Ufx6" aria-label="Survey for Week 6">Survey</a><span class="survey-deadline">(due Tue Oct 06)</span>
+                      <span class="deadline-overlay" data-progress-id="survey-6" data-beacon-id="" data-assignment-name="survey-6" data-due="2026-10-06">
+  <span class="deadline-personal-date" hidden=""></span>
+  <span class="deadline-status" hidden=""></span>
+</span>
+</td><td class="is-even" rowspan="1">
+                  Mon<br />Sep 28
+                </td><td class="is-even " rowspan="1">14. Disjoint Sets&nbsp;(<a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/15.-disjoint-sets">Ch. 15</a>)<br /><a href="https://docs.google.com/presentation/d/1fFuqSy-3upeeul020QhAenNPNRgME2XDbm1dkyYkPw8/edit?usp=sharing" aria-label="Slides for Lecture 14 (Disjoint Sets)">Slides</a> / <a href="/prerecorded/?v=https://www.youtube.com/playlist?list=PLAVnDmsP8Bl0" aria-label="Video for Lecture 14 (Disjoint Sets)">Video</a></td>
+<td class="is-even " rowspan="3">5. Comparison, Intro to Asymptotics<br /><br />Discussion:&nbsp;<a href="/assets/discussions/cs61b-fa26-disc05.pdf" aria-label="Worksheet for Discussion 5 (Comparison, Intro to Asymptotics)">Worksheet</a> / <a href="/assets/discussions/cs61b-fa26-disc05-sols.pdf" aria-label="Solutions for Discussion 5 (Comparison, Intro to Asymptotics)">Solutions</a></td>
+<td class="is-even " rowspan="3"><a href="/labs/lab06">Lab 6: Disjoint Sets</a>
+  <br />
+  </td><td class="schedule-purple" rowspan="4"><a href="/projects/proj3"><p class="label syllabus-label-purple syllabus-label">Mini</p> <br /> Project 3: Percolation</a>
+  <br />
+  (due Tue Oct 06)<span class="deadline-overlay" data-progress-id="proj3" data-beacon-id="" data-assignment-name="Project 3: Percolation" data-due="2026/10/06">
+  <span class="deadline-personal-date" hidden=""></span>
+  <span class="deadline-status" hidden=""></span>
+</span>
+</td>
+</tr><tr class="" data-week="6"><td class="is-even" rowspan="1">
+                  Wed<br />Sep 30
+                </td><td class="is-even " rowspan="1">15. Asymptotics II&nbsp;(<a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/13.-asymptotics-ii">Ch. 13</a>)<br /><a href="https://docs.google.com/presentation/d/1S3Px-KO0pe0kMAFjVW3tj-Z2ps5qN5L9Pv9kIXO-tpw/edit?usp=sharing" aria-label="Slides for Lecture 15 (Asymptotics II)">Slides</a> / <a href="https://youtu.be/hYu15Oi-7oU" aria-label="Video for Lecture 15 (Asymptotics II)">Video</a></td>
+</tr><tr class="" data-week="6"><td class="is-even" rowspan="1">
+                  Fri<br />Oct 02
+                </td><td class="is-even " rowspan="1">16. Asymptotics III&nbsp;(<a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/14.-asymptotics-iii">Ch. 14</a>)<br /><a href="https://docs.google.com/presentation/d/1COG4kCRB4-br-o4U0Mo47D_oQvQtQ1F_zJxm0VCnYDU/edit?usp=sharing" aria-label="Slides for Lecture 16 (Asymptotics III)">Slides</a> / <a href="https://youtu.be/QgkqAXp_y2E" aria-label="Video for Lecture 16 (Asymptotics III)">Video</a></td>
+</tr><tr class="starting-row" data-week="7"><td class=" week-cell" rowspan="3" id="week-40">
+                  7<br />
+                      <a href="https://forms.gle/SPZUHExLJ86AEi5ZA" aria-label="Survey for Week 7">Survey</a><span class="survey-deadline">(due Tue Oct 13)</span>
+                      <span class="deadline-overlay" data-progress-id="survey-7" data-beacon-id="" data-assignment-name="survey-7" data-due="2026-10-13">
+  <span class="deadline-personal-date" hidden=""></span>
+  <span class="deadline-status" hidden=""></span>
+</span>
+</td><td class="" rowspan="1">
+                  Mon<br />Oct 05
+                </td><td class=" " rowspan="1">17. Sets, Extends, and BSTs&nbsp;(<a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/16.-bsts">Ch. 16</a>)<br /><a href="https://docs.google.com/presentation/d/1fXetdkyyy2GUy1OCR2bovVgD607ONEXbzvy74afrwNc/edit?usp=sharing" aria-label="Slides for Lecture 17 (Sets, Extends, and BSTs)">Slides</a> / <a href="https://youtu.be/IAu6d1b8xmw" aria-label="Video for Lecture 17 (Sets, Extends, and BSTs)">Video</a></td>
+<td class=" " rowspan="3">6. Asymptotics II<br /><br />Discussion:&nbsp;<a href="/assets/discussions/cs61b-fa26-disc06.pdf" aria-label="Worksheet for Discussion 6 (Asymptotics II)">Worksheet</a> / <a href="/assets/discussions/cs61b-fa26-disc06-sols.pdf" aria-label="Solutions for Discussion 6 (Asymptotics II)">Solutions</a></td>
+<td class=" " rowspan="3"><a href="/labs/lab07">Lab 7: Timing Experiments</a>
+  <br />
+  </td></tr><tr class="" data-week="7"><td class="" rowspan="1">
+                  Wed<br />Oct 07
+                </td><td class=" " rowspan="1">18. B-Trees&nbsp;(<a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/17.-b-trees">Ch. 17</a>)<br /><a href="https://docs.google.com/presentation/d/1DUPUnYp1aPk9jhtNHhB6bx_Tq9dkug7jFv1DZh6wb7A/edit?usp=sharing" aria-label="Slides for Lecture 18 (B-Trees)">Slides</a> / <a href="https://youtu.be/5ym2cipxOqQ" aria-label="Video for Lecture 18 (B-Trees)">Video</a></td>
+<td class="schedule-green" rowspan="2"><a href="https://www.gradescope.com/courses/1361389/assignments/8786038/"><p class="label syllabus-label-blue syllabus-label">Theory</p> <br /> HW4: Asymptotic Analysis</a>
+  <br />
+  (due Fri Oct 09)<span class="deadline-overlay" data-progress-id="hw4" data-beacon-id="hw04" data-assignment-name="HW4: Asymptotic Analysis" data-due="2026/10/09">
+  <span class="deadline-personal-date" hidden=""></span>
+  <span class="deadline-status" hidden=""></span>
+</span>
+</td>
+<td class="schedule-yellow" rowspan="3"><a href="/proj4/proj4a"><p class="label syllabus-label-yellow syllabus-label">Design</p> <br /> Project 4A: TimeSeries and NGramMap</a>
+  <br />
+  (due Tue Oct 13)<span class="deadline-overlay" data-progress-id="proj4a" data-beacon-id="" data-assignment-name="Project 4A: TimeSeries and NGramMap" data-due="2026/10/13">
+  <span class="deadline-personal-date" hidden=""></span>
+  <span class="deadline-status" hidden=""></span>
+</span>
+</td>
+</tr><tr class="" data-week="7"><td class="" rowspan="1">
+                  Fri<br />Oct 09
+                </td><td class=" " rowspan="1">19. Red-Black Trees&nbsp;(<a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/18.-red-black-trees">Ch. 18</a>)<br /><a href="https://docs.google.com/presentation/d/1An6G_RmQ56k6PAJXwEWvikLVXL1JOf4MkXShC15daTg/edit?usp=sharing" aria-label="Slides for Lecture 19 (Red-Black Trees)">Slides</a> / <a href="https://youtu.be/3dxdEB9QaWM" aria-label="Video for Lecture 19 (Red-Black Trees)">Video</a></td>
+</tr><tr class="starting-row" data-week="8"><td class="is-even week-cell" rowspan="3" id="week-41">
+                  8<br />
+                      <a href="https://forms.gle/nhLAgHcNvpDGqPrs6" aria-label="Survey for Week 8">Survey</a><span class="survey-deadline">(due Tue Oct 20)</span>
+                      <span class="deadline-overlay" data-progress-id="survey-8" data-beacon-id="" data-assignment-name="survey-8" data-due="2026-10-20">
+  <span class="deadline-personal-date" hidden=""></span>
+  <span class="deadline-status" hidden=""></span>
+</span>
+</td><td class="is-even" rowspan="1">
+                  Mon<br />Oct 12
+                </td><td class="is-even " rowspan="1">20. Heaps, Priority Queues, and Tree Representations&nbsp;(<a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/19.-heaps-and-priority-queues">Ch. 19</a>)<br /><a href="https://docs.google.com/presentation/d/19E1-lBRgVBU1Zyk67KhJNNT9s0DCStNz3A103PajJcA/edit?usp=sharing" aria-label="Slides for Lecture 20 (Heaps, Priority Queues, and Tree Representations)">Slides</a> / <a href="https://youtu.be/N8GgptGb8IY" aria-label="Video for Lecture 20 (Heaps, Priority Queues, and Tree Representations)">Video</a></td>
+<td class="is-even " rowspan="3">7. BSTs, B-Trees, and LLRBs<br /><br />Discussion:&nbsp;<a href="/assets/discussions/cs61b-fa26-disc07.pdf" aria-label="Worksheet for Discussion 7 (BSTs, B-Trees, and LLRBs)">Worksheet</a> / <a href="/assets/discussions/cs61b-fa26-disc07-sols.pdf" aria-label="Solutions for Discussion 7 (BSTs, B-Trees, and LLRBs)">Solutions</a></td>
+<td class="is-even " rowspan="3"><a href="https://docs.google.com/presentation/d/1-ltA0zBBBXLc4CSl1Dot-jmx3a7rK4ghUn3MO5aW70k/edit?slide=id.g2b30d83cbb6_0_0#slide=id.g2b30d83cbb6_0_0">Lab 8: Design Documentation</a>
+  <br />
+  </td><td class="" rowspan="1"></td>
+</tr><tr class="" data-week="8"><td class="is-even" rowspan="1">
+                  Wed<br />Oct 14
+                </td><td class="is-even " rowspan="1">21. Tree and Graph Traversals&nbsp;(<a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/20.-tree-traversals-and-graphs">Ch. 20</a>)<br /><a href="https://docs.google.com/presentation/d/1mO1jfbU1VM5hjNhQ8r5eeZslr8tsxi1d_5Yx1l1j6-4/edit?usp=sharing" aria-label="Slides for Lecture 21 (Tree and Graph Traversals)">Slides</a> / <a href="https://youtu.be/hs2sJGgLn-A" aria-label="Video for Lecture 21 (Tree and Graph Traversals)">Video</a></td>
+<td class="schedule-blue" rowspan="2"><a href="/homeworks/hw05"><p class="label syllabus-label-blue syllabus-label">Coding</p> <br /> HW5: BSTMaps</a>
+  <br />
+  (due Fri Oct 16)<span class="deadline-overlay" data-progress-id="hw5" data-beacon-id="hw05" data-assignment-name="HW5: BSTMaps" data-due="2026/10/16">
+  <span class="deadline-personal-date" hidden=""></span>
+  <span class="deadline-status" hidden=""></span>
+</span>
+</td>
+<td class="schedule-yellow" rowspan="3"><a href="/proj4/proj4b"><p class="label syllabus-label-yellow syllabus-label">Design</p> <br /> Project 4B: Wordnet (Design)</a>
+  <br />
+  (due Tue Oct 20)<br /><br />Checkpoint<span class="deadline-overlay" data-progress-id="proj4b-checkpoint" data-beacon-id="proj4b-checkpoint" data-assignment-name="Checkpoint" data-due="2026/10/20">
+  <span class="deadline-personal-date" hidden=""></span>
+  <span class="deadline-status" hidden=""></span>
+</span>
+
+     / 
+  Design Doc<span class="deadline-overlay" data-progress-id="proj4b-design" data-beacon-id="proj4b-design" data-assignment-name="Design Doc" data-due="2026/10/20">
+  <span class="deadline-personal-date" hidden=""></span>
+  <span class="deadline-status" hidden=""></span>
+</span>
+</td>
+</tr><tr class="" data-week="8"><td class="is-even" rowspan="1">
+                  Fri<br />Oct 16
+                </td><td class="is-even " rowspan="1">22. Graph Traversals and Implementations&nbsp;(<a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/21.-graph-traversals-and-implementations">Ch. 21</a>)<br /><a href="https://docs.google.com/presentation/d/1LpNfylyUgnfxElaowH81pJjCKi_FRsbAvokYdG3lLRg/edit?usp=sharing" aria-label="Slides for Lecture 22 (Graph Traversals and Implementations)">Slides</a> / <a href="https://youtu.be/YE-MWQH8Jys" aria-label="Video for Lecture 22 (Graph Traversals and Implementations)">Video</a></td>
+</tr><tr class="starting-row" data-week="9"><td class=" week-cell" rowspan="3" id="week-42">
+                  9<br />
+                      <a href="https://forms.gle/3DvZYQDXFC4eQ9RA9" aria-label="Survey for Week 9">Survey</a><span class="survey-deadline">(due Tue Oct 27)</span>
+                      <span class="deadline-overlay" data-progress-id="survey-9" data-beacon-id="" data-assignment-name="survey-9" data-due="2026-10-27">
+  <span class="deadline-personal-date" hidden=""></span>
+  <span class="deadline-status" hidden=""></span>
+</span>
+</td><td class="" rowspan="1">
+                  Mon<br />Oct 19
+                </td><td class=" " rowspan="1">23. Shortest Paths&nbsp;(<a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/22.-shortest-paths">Ch. 22</a>)<br /><a href="https://docs.google.com/presentation/d/17XUzjOzmip41WmxvCx-IcVANCq2E1OfP2i5RMFeoNsE/edit?usp=sharing" aria-label="Slides for Lecture 23 (Shortest Paths)">Slides</a> / <a href="https://youtu.be/loOI036qN_Q" aria-label="Video for Lecture 23 (Shortest Paths)">Video</a></td>
+<td class=" " rowspan="3">8. Heaps, Graphs<br /><br />Discussion:&nbsp;<a href="/assets/discussions/cs61b-fa26-disc08.pdf" aria-label="Worksheet for Discussion 8 (Heaps, Graphs)">Worksheet</a> / <a href="/assets/discussions/cs61b-fa26-disc08-sols.pdf" aria-label="Solutions for Discussion 8 (Heaps, Graphs)">Solutions</a></td>
+<td class=" " rowspan="3"><a href="/labs/lab09">Lab 9: Graphs</a>
+  <br />
+  </td><td class="" rowspan="6"></td>
+</tr><tr class="" data-week="9"><td class="" rowspan="1">
+                  Wed<br />Oct 21
+                </td><td class=" " rowspan="1">24. Minimum Spanning Trees&nbsp;(<a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/23.-minimum-spanning-trees">Ch. 23</a>)<br /><a href="https://docs.google.com/presentation/d/1tH9osL9gIwH1nJ2J735VqeMgrNJn3PERAJobJeDIiW8/edit?usp=sharing" aria-label="Slides for Lecture 24 (Minimum Spanning Trees)">Slides</a> / <a href="https://youtu.be/4rPexVhUy1c" aria-label="Video for Lecture 24 (Minimum Spanning Trees)">Video</a></td>
+<td class="schedule-yellow" rowspan="5"><a href="/proj4/proj4c"><p class="label syllabus-label-yellow syllabus-label">Design</p> <br /> Project 4C: Wordnet (k == 0)</a>
+  <br />
+  (due Fri Oct 30)<span class="deadline-overlay" data-progress-id="proj4c" data-beacon-id="" data-assignment-name="Project 4C: Wordnet (k == 0)" data-due="2026/10/30">
+  <span class="deadline-personal-date" hidden=""></span>
+  <span class="deadline-status" hidden=""></span>
+</span>
+</td>
+</tr><tr class="" data-week="9"><td class="" rowspan="1">
+                  Fri<br />Oct 23
+                </td><td class=" " rowspan="1">25. Directed Acyclic Graphs&nbsp;(<a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/24.-reductions-and-decomposition">Ch. 24</a>)<br /><a href="https://docs.google.com/presentation/d/1Xw9wex1mw88vVTLYf0jgGMBivFc64nOpdSnHCuiul8o/edit?usp=sharing" aria-label="Slides for Lecture 25 (Directed Acyclic Graphs)">Slides</a> / <a href="https://youtu.be/_oAiE3rYfZc" aria-label="Video for Lecture 25 (Directed Acyclic Graphs)">Video</a></td>
+</tr><tr class="starting-row" data-week="10"><td class="is-even week-cell" rowspan="3" id="week-43">
+                  10<br />
+                      <a href="https://forms.gle/qz1hejccNU7JTaoW6" aria-label="Survey for Week 10">Survey</a><span class="survey-deadline">(due Tue Nov 03)</span>
+                      <span class="deadline-overlay" data-progress-id="survey-10" data-beacon-id="" data-assignment-name="survey-10" data-due="2026-11-03">
+  <span class="deadline-personal-date" hidden=""></span>
+  <span class="deadline-status" hidden=""></span>
+</span>
+</td><td class="is-even" rowspan="1">
+                  Mon<br />Oct 26
+                </td><td class="is-even " rowspan="1">26. Hashing I&nbsp;(<a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/25.-hashing-i">Ch. 25</a>)<br /><a href="https://docs.google.com/presentation/d/1axtRr580EDEuYue5YVmEGHWKXibqTmr5VJU55pl9vpY/edit?usp=sharing" aria-label="Slides for Lecture 26 (Hashing I)">Slides</a> / <a href="https://youtu.be/YhnH80J_Uno" aria-label="Video for Lecture 26 (Hashing I)">Video</a></td>
+<td class="is-even " rowspan="3">9. Shortest Paths, MSTs<br /><br />Discussion:&nbsp;<a href="/assets/discussions/cs61b-fa26-disc09.pdf" aria-label="Worksheet for Discussion 9 (Shortest Paths, MSTs)">Worksheet</a> / <a href="/assets/discussions/cs61b-fa26-disc09-sols.pdf" aria-label="Solutions for Discussion 9 (Shortest Paths, MSTs)">Solutions</a></td>
+<td class="is-even " rowspan="3"><a href="/labs/lab10">Lab 10: Shortest Paths &amp; Hashing</a>
+  <br />
+  </td></tr><tr class="" data-week="10"><td class="is-even" rowspan="1">
+                  Wed<br />Oct 28
+                </td><td class="is-even " rowspan="1">27. Hashing II&nbsp;(<a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/26.-hashing-ii">Ch. 26</a>)<br /><a href="https://docs.google.com/presentation/d/12On1a9NjzA8SwgnozO_W348YFcJOCy5kwtKKgbwXeeA/edit?usp=sharing" aria-label="Slides for Lecture 27 (Hashing II)">Slides</a> / <a href="https://youtu.be/Iy_GbM7f-gc" aria-label="Video for Lecture 27 (Hashing II)">Video</a></td>
+</tr><tr class="" data-week="10"><td class="is-even" rowspan="1">
+                  Fri<br />Oct 30
+                </td><td class="is-even " rowspan="1">28. Tries&nbsp;(<a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/27.-prefix-operations-and-tries">Ch. 27</a>)<br /><a href="https://docs.google.com/presentation/d/17HGCtScFYk0fhjKMMsyGuWeH-mV4FNI7fbVLW7rMHvw/edit?usp=sharing" aria-label="Slides for Lecture 28 (Tries)">Slides</a> / <a href="https://youtu.be/YopXJDd-JPw" aria-label="Video for Lecture 28 (Tries)">Video</a></td>
+</tr><tr class="starting-row" data-week="11"><td class=" week-cell" rowspan="3" id="week-44">
+                  11<br />
+                      <a href="https://forms.gle/29UomXjRc1oJFbDm9" aria-label="Survey for Week 11">Survey</a><span class="survey-deadline">(due Tue Nov 10)</span>
+                      <span class="deadline-overlay" data-progress-id="survey-11" data-beacon-id="" data-assignment-name="survey-11" data-due="2026-11-10">
+  <span class="deadline-personal-date" hidden=""></span>
+  <span class="deadline-status" hidden=""></span>
+</span>
+</td><td class="" rowspan="1">
+                  Mon<br />Nov 02
+                </td><td class=" " rowspan="1">29. Software Engineering I: BYOW&nbsp;(<a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/28.-software-engineering-i">Ch. 28</a>)<br /><a href="https://docs.google.com/presentation/d/1KGN4LEpmyr_xklXqhT6mEZIxk_oKap2ZEXQ_7n4YDOQ/edit?usp=sharing" aria-label="Slides for Lecture 29 (Software Engineering I: BYOW)">Slides</a> / <a href="https://youtu.be/jgbwxutlCrI" aria-label="Video for Lecture 29 (Software Engineering I: BYOW)">Video</a></td>
+<td class=" " rowspan="3">10. Hashing, Midterm 2 Review<br /><br />Discussion:&nbsp;<a href="/assets/discussions/cs61b-fa26-disc10.pdf" aria-label="Worksheet for Discussion 10 (Hashing, Midterm 2 Review)">Worksheet</a> / <a href="/assets/discussions/cs61b-fa26-disc10-sols.pdf" aria-label="Solutions for Discussion 10 (Hashing, Midterm 2 Review)">Solutions</a></td>
+<td class=" " rowspan="3"><a href="/labs/lab11">Lab 11: Seam Carving</a>
+  <br />
+  </td><td class="schedule-green" rowspan="1"><a href="https://www.gradescope.com/courses/1361389/assignments/8984627"><p class="label syllabus-label-blue syllabus-label">Theory</p> <br /> HW6: Midterm Review</a>
+  <br />
+  (due Wed Nov 04)<span class="deadline-overlay" data-progress-id="hw6" data-beacon-id="" data-assignment-name="HW6: Midterm Review" data-due="2026/11/04">
+  <span class="deadline-personal-date" hidden=""></span>
+  <span class="deadline-status" hidden=""></span>
+</span>
+</td>
+<td class="" rowspan="1"></td>
+</tr><tr class="" data-week="11"><td class="" rowspan="1">
+                  Wed<br />Nov 04
+                </td><td class=" " rowspan="1">30. Midterm Review<br /><a href="https://docs.google.com/presentation/d/1VNSEaPzuURUYXvusJzJKY1AGlZZOh9bwMEmCY0L7TFs/edit?usp=sharing" aria-label="Slides for Lecture 30 (Midterm Review)">Slides</a> / <a href="https://youtu.be/04IawNSpo3w?si=qfRVSPUmsp1oynrF" aria-label="Video for Lecture 30 (Midterm Review)">Video</a><br />
+  <p><strong>Midterm 2: Wed Nov 4, 8-10 PM</strong></p>
+</td>
+<td class="" rowspan="1"></td>
+<td class="schedule-yellow" rowspan="5"><a href="/proj4/proj4d"><p class="label syllabus-label-yellow syllabus-label">Design</p> <br /> Project 4D: Wordnet (k != 0)</a>
+  <br />
+  (due Fri Nov 13)<span class="deadline-overlay" data-progress-id="proj4d" data-beacon-id="" data-assignment-name="Project 4D: Wordnet (k != 0)" data-due="2026/11/13">
+  <span class="deadline-personal-date" hidden=""></span>
+  <span class="deadline-status" hidden=""></span>
+</span>
+</td>
+</tr><tr class="" data-week="11"><td class="" rowspan="1">
+                  Fri<br />Nov 06
+                </td><td class=" " rowspan="1">31. Software Engineering II: Managing Complexity (Aniruth Narayanan)<br /><a href="https://docs.google.com/presentation/d/1D7k0YB3Qc8Z4jxXohJ2VobSE5EJ_JTI4bvNS_oCHkJI/edit?usp=sharing" aria-label="Slides for Lecture 31 (Software Engineering II: Managing Complexity (Aniruth Narayanan))">Slides</a> / <a href="https://youtu.be/S7abG6Bp1ZU?si=MP8yjr8LLP77s4c0" aria-label="Video for Lecture 31 (Software Engineering II: Managing Complexity (Aniruth Narayanan))">Video</a></td>
+<td class="schedule-blue" rowspan="2"><a href="/homeworks/hw07"><p class="label syllabus-label-blue syllabus-label">Coding</p> <br /> HW7: HashMaps</a>
+  <br />
+  (due Tue Nov 10)<span class="deadline-overlay" data-progress-id="hw7" data-beacon-id="" data-assignment-name="HW7: HashMaps" data-due="2026/11/10">
+  <span class="deadline-personal-date" hidden=""></span>
+  <span class="deadline-status" hidden=""></span>
+</span>
+</td>
+</tr><tr class="starting-row" data-week="12"><td class="is-even week-cell" rowspan="3" id="week-45">
+                  12<br />
+                      <a href="https://forms.gle/9eqHwyrZL4nH8JMs7" aria-label="Survey for Week 12">Survey</a><span class="survey-deadline">(due Tue Nov 17)</span>
+                      <span class="deadline-overlay" data-progress-id="survey-12" data-beacon-id="" data-assignment-name="survey-12" data-due="2026-11-17">
+  <span class="deadline-personal-date" hidden=""></span>
+  <span class="deadline-status" hidden=""></span>
+</span>
+</td><td class="is-even" rowspan="1">
+                  Mon<br />Nov 09
+                </td><td class="is-even " rowspan="1">32. Basic Sorts&nbsp;(<a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/30.-basic-sorts">Ch. 30</a>)<br /><a href="https://docs.google.com/presentation/d/1Cjboaxs12eR2-2SECE3BSUrCmaLqchJlYHsvdbOqAvw/edit?usp=sharing" aria-label="Slides for Lecture 32 (Basic Sorts)">Slides</a> / <a href="https://youtu.be/Jyfdj_QYz-o?si=wcj32GVnwCzvu3KO" aria-label="Video for Lecture 32 (Basic Sorts)">Video</a></td>
+<td class="is-even " rowspan="3">11. Hashing, Tries<br /><br />Discussion:&nbsp;<a href="/assets/discussions/cs61b-fa26-disc11.pdf" aria-label="Worksheet for Discussion 11 (Hashing, Tries)">Worksheet</a> / <a href="/assets/discussions/cs61b-fa26-disc11-sols.pdf" aria-label="Solutions for Discussion 11 (Hashing, Tries)">Solutions</a></td>
+<td class="is-even " rowspan="3"><a href="/labs/lab12">Lab 12: BYOW Intro</a>
+  <br />
+  </td></tr><tr class="" data-week="12"><td class="is-even" rowspan="1">
+                  Wed<br />Nov 11
+                </td><td class="is-even " rowspan="1"><p>No Lecture (Veterans Day)</p>
+</td>
+<td class="" rowspan="11"></td>
+</tr><tr class="" data-week="12"><td class="is-even" rowspan="1">
+                  Fri<br />Nov 13
+                </td><td class="is-even " rowspan="1">33. Insertion Sort and Intro to Quicksort&nbsp;(<a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/30.-basic-sorts">Ch. 30</a>)<br /><a href="https://docs.google.com/presentation/d/1YvdoNfnMs6KIVrqPP4G0JJunBb4rJLyXQfIPRPfnyAg/edit?usp=sharing" aria-label="Slides for Lecture 33 (Insertion Sort and Intro to Quicksort)">Slides</a> / <a href="https://kaf.berkeley.edu/media/t/1_ytlzhj41" aria-label="Video for Lecture 33 (Insertion Sort and Intro to Quicksort)">Video</a></td>
+</tr><tr class="starting-row" data-week="13"><td class=" week-cell" rowspan="3" id="week-46">
+                  13<br />
+                      <a href="https://forms.gle/2uCiuWGTCLLdpEBN6" aria-label="Survey for Week 13">Survey</a><span class="survey-deadline">(due Tue Nov 24)</span>
+                      <span class="deadline-overlay" data-progress-id="survey-13" data-beacon-id="" data-assignment-name="survey-13" data-due="2026-11-24">
+  <span class="deadline-personal-date" hidden=""></span>
+  <span class="deadline-status" hidden=""></span>
+</span>
+</td><td class="" rowspan="1">
+                  Mon<br />Nov 16
+                </td><td class=" " rowspan="1">34. Quicksort&nbsp;(<a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/31.-quicksort">Ch. 31</a>)<br /><a href="https://docs.google.com/presentation/d/1yvvc1KHn3Eyh8rJQiuv8Z8Ti7d9mBBmB7LOW9gXYJdI/edit?usp=sharing" aria-label="Slides for Lecture 34 (Quicksort)">Slides</a> / <a href="https://kaf.berkeley.edu/media/t/1_4unxy252" aria-label="Video for Lecture 34 (Quicksort)">Video</a></td>
+<td class=" " rowspan="3">12. Sorting<br /><br />Discussion:&nbsp;<a href="/assets/discussions/cs61b-fa26-disc12.pdf" aria-label="Worksheet for Discussion 12 (Sorting)">Worksheet</a> / <a href="/assets/discussions/cs61b-fa26-disc12-sols.pdf" aria-label="Solutions for Discussion 12 (Sorting)">Solutions</a></td>
+<td class=" " rowspan="3">Lab 13: No lab
+  <br />
+  </td><td class="schedule-yellow" rowspan="2"><a href="/proj5/proj5a"><p class="label syllabus-label-yellow syllabus-label">Design</p> <br /> Project 5A: BYOW Design</a>
+  <br />
+  (due Wed Nov 18)<span class="deadline-overlay" data-progress-id="proj5a" data-beacon-id="" data-assignment-name="Project 5A: BYOW Design" data-due="2026/11/18">
+  <span class="deadline-personal-date" hidden=""></span>
+  <span class="deadline-status" hidden=""></span>
+</span>
+</td>
+</tr><tr class="" data-week="13"><td class="" rowspan="1">
+                  Wed<br />Nov 18
+                </td><td class=" " rowspan="1">35. Quicksort Analysis&nbsp;(<a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/31.-quicksort">Ch. 31</a>)<br /><a href="https://docs.google.com/presentation/d/1WTyhh-IMILtbW_PL05GJap89Ez2fDrZKPCSjY1GDRlU/edit?usp=sharing" aria-label="Slides for Lecture 35 (Quicksort Analysis)">Slides</a> / <a href="https://kaf.berkeley.edu/media/t/1_mzc9q9pe" aria-label="Video for Lecture 35 (Quicksort Analysis)">Video</a></td>
+</tr><tr class="" data-week="13"><td class="" rowspan="1">
+                  Fri<br />Nov 20
+                </td><td class=" " rowspan="1">36. Sorting and Algorithmic Bounds&nbsp;(<a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/33.-sorting-and-algorithmic-bounds">Ch. 33</a>)<br /><a href="https://docs.google.com/presentation/d/1WYolA5hORiXZeCRyXJG-ej9zkN5oGQFfrKoiUPe2Zpg/edit?usp=sharing" aria-label="Slides for Lecture 36 (Sorting and Algorithmic Bounds)">Slides</a> / <a href="https://kaf.berkeley.edu/media/t/1_jp7rlytp" aria-label="Video for Lecture 36 (Sorting and Algorithmic Bounds)">Video</a></td>
+<td class="schedule-yellow" rowspan="2"><a href="/proj5/proj5b"><p class="label syllabus-label-yellow syllabus-label">Design</p> <br /> Project 5B: BYOW World Generation</a>
+  <br />
+  (due Tue Nov 24)<span class="deadline-overlay" data-progress-id="proj5b" data-beacon-id="" data-assignment-name="Project 5B: BYOW World Generation" data-due="2026/11/24">
+  <span class="deadline-personal-date" hidden=""></span>
+  <span class="deadline-status" hidden=""></span>
+</span>
+</td>
+</tr><tr class="starting-row" data-week="14"><td class="is-even week-cell" rowspan="3" id="week-47">
+                  14<br />
+                      <a href="https://forms.gle/4jH8wAxhJp4UQU8x5" aria-label="Survey for Week 14">Survey</a><span class="survey-deadline">(due Tue Dec 01)</span>
+                      <span class="deadline-overlay" data-progress-id="survey-14" data-beacon-id="" data-assignment-name="survey-14" data-due="2026-12-1">
+  <span class="deadline-personal-date" hidden=""></span>
+  <span class="deadline-status" hidden=""></span>
+</span>
+</td><td class="is-even" rowspan="1">
+                  Mon<br />Nov 23
+                </td><td class="is-even " rowspan="1">37. The Social Implications of Computing<br /><a href="https://docs.google.com/presentation/d/1sa238RKtF6_AloooOYh0y5jLoLCtm2LM72I3m-Ad06g/edit?usp=sharing" aria-label="Slides for Lecture 37 (The Social Implications of Computing)">Slides</a></td>
+<td class="is-even " rowspan="3">No Discussion (Thanksgiving Break)</td>
+<td class="is-even " rowspan="3">Lab 14: No lab
+  <br />
+  </td></tr><tr class="" data-week="14"><td class="is-even" rowspan="1">
+                  Wed<br />Nov 25
+                </td><td class="is-even " rowspan="2"><p>No Lecture (Thanksgiving Break)</p>
+</td>
+<td class="schedule-yellow" rowspan="3"><a href="/proj5/proj5c"><p class="label syllabus-label-yellow syllabus-label">Design</p> <br /> Project 5C: BYOW Interactivity</a>
+  <br />
+  (due Tue Dec 01)<span class="deadline-overlay" data-progress-id="proj5c" data-beacon-id="" data-assignment-name="Project 5C: BYOW Interactivity" data-due="2026/12/01">
+  <span class="deadline-personal-date" hidden=""></span>
+  <span class="deadline-status" hidden=""></span>
+</span>
+</td>
+</tr><tr class="" data-week="14"><td class="is-even" rowspan="1">
+                  Fri<br />Nov 27
+                </td></tr><tr class="starting-row" data-week="15"><td class=" week-cell" rowspan="3" id="week-48">
+                  15<br />
+                      <a href="https://forms.gle/hnUkmwEj49FHTrFG6" aria-label="Survey for Week 15">Survey</a><span class="survey-deadline">(due Tue Dec 08)</span>
+                      <span class="deadline-overlay" data-progress-id="survey-15" data-beacon-id="" data-assignment-name="survey-15" data-due="2026-12-08">
+  <span class="deadline-personal-date" hidden=""></span>
+  <span class="deadline-status" hidden=""></span>
+</span>
+</td><td class="" rowspan="1">
+                  Mon<br />Nov 30
+                </td><td class=" " rowspan="1">38. Software Engineering III - AI in Software Engineering (Stella Kaval)&nbsp;(<a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/36.-software-engineering-iii">Ch. 36</a>)<br /><a href="https://docs.google.com/presentation/d/1s1JeKJm9betRYwa2BIV-h9UHs-FFAp6ymYDWLrynFHU/edit?usp=sharing" aria-label="Slides for Lecture 38 (Software Engineering III - AI in Software Engineering (Stella Kaval))">Slides</a> / <a href="https://kaf.berkeley.edu/media/t/1_05nk7t0g" aria-label="Video for Lecture 38 (Software Engineering III - AI in Software Engineering (Stella Kaval))">Video</a></td>
+<td class=" " rowspan="3">13. Sorting II<br /><br />Discussion:&nbsp;<a href="/assets/discussions/cs61b-fa26-disc13.pdf" aria-label="Worksheet for Discussion 13 (Sorting II)">Worksheet</a></td>
+<td class=" " rowspan="3">Lab 15: Proj 5 checkoff
+  <br />
+  </td></tr><tr class="" data-week="15"><td class="" rowspan="1">
+                  Wed<br />Dec 02
+                </td><td class=" " rowspan="1">39. Radix Sorts&nbsp;(<a href="https://cs61b-2.gitbook.io/cs61b-textbook-fall-2026/38.-compression-and-complexity">Ch. 38</a>)</td>
+<td class="" rowspan="10"></td>
+</tr><tr class="" data-week="15"><td class="" rowspan="1">
+                  Fri<br />Dec 04
+                </td><td class=" " rowspan="1">40. Summary, Fun<br /><a href="https://docs.google.com/presentation/d/1I90oWQZyfS0kBQhoT1h7RL3mGaEwWMlyx8_OrvRiGPo/edit?usp=sharing" aria-label="Slides for Lecture 40 (Summary, Fun)">Slides</a></td>
+</tr><tr class="starting-row unfinalized-row" data-week="16"><td class="is-even week-cell" rowspan="3" id="week-49">
+                  16</td><td class="is-even" rowspan="1">
+                  Mon<br />Dec 07
+                </td><td class="is-even " rowspan="3"><p>No Lecture (RRR Week)</p>
+</td>
+<td class="is-even " rowspan="3">No Discussion (RRR Week)</td>
+<td class="is-even " rowspan="3"></td><td class="schedule-blue" rowspan="2"><a href="/homeworks/hw08" class="secret-link"><p class="label syllabus-label-blue syllabus-label">Coding</p> <br /> HW8: Sorting</a>
+  <br />
+  (due Wed Dec 09)<span class="deadline-overlay" data-progress-id="hw8" data-beacon-id="" data-assignment-name="HW8: Sorting" data-due="2026/12/09">
+  <span class="deadline-personal-date" hidden=""></span>
+  <span class="deadline-status" hidden=""></span>
+</span>
+</td>
+</tr><tr class=" unfinalized-row" data-week="16"><td class="is-even" rowspan="1">
+                  Wed<br />Dec 09
+                </td></tr><tr class=" unfinalized-row" data-week="16"><td class="is-even" rowspan="1">
+                  Fri<br />Dec 11
+                </td><td class="schedule-green" rowspan="1"><p class="label syllabus-label-blue syllabus-label">Theory</p> <br /> HW9: Final Review
+  <br />
+  (due Fri Dec 11)<span class="deadline-overlay" data-progress-id="hw9" data-beacon-id="" data-assignment-name="HW9: Final Review" data-due="2026/12/11">
+  <span class="deadline-personal-date" hidden=""></span>
+  <span class="deadline-status" hidden=""></span>
+</span>
+</td>
+</tr><tr class="starting-row unfinalized-row" data-week="17"><td class=" week-cell" rowspan="1" id="week-50">
+                  17</td><td class="" rowspan="1">
+                  Fri<br />Dec 18
+                </td><td class=" " rowspan="1"><p><strong>Final Exam: Thu Dec 17, 3-6 PM</strong></p>
+</td>
+<td class=" " rowspan="3"></td>
+<td class=" " rowspan="10"></td><td class="" rowspan="55"></td>
+</tr></tbody>
+  </table></div>
+</div>
+</div>
+
+<script>
+  // "Show Only Finalized Schedule": hides rows beyond week 1 while checked.
+  document.getElementById('finalized-only-toggle').addEventListener('change', function () {
+    document.getElementById('calendar-wrapper').classList.toggle('hide-unfinalized', this.checked);
+  });
+
+  // Secret: press G then S (no modifiers) to reveal the hidden HW/project links.
+  // Change the two keys below to rebind. Ignores typing in the search box.
+  (function () {
+    var armed = false, timer = null;
+    document.addEventListener('keydown', function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) { return; }
+      var t = e.target;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) { return; }
+      var key = (e.key || '').toLowerCase();
+      if (key === 'g') {
+        armed = true;
+        clearTimeout(timer);
+        timer = setTimeout(function () { armed = false; }, 2000);
+        return;
+      }
+      if (armed && key === 's') {
+        armed = false;
+        clearTimeout(timer);
+        document.body.classList.toggle('reveal-secret-links');
+        return;
+      }
+      armed = false;
+    });
+  })();
+</script>
+
+          
+
+          
+            
+          
+        </main>
+        
+
+  <hr>
+  <footer>
+    
+
+    
+
+
+
+
+
+
+
+
+
+<script>
+  (function () {
+    var navList = document.querySelector('.aux-nav-list');
+    if (!navList || !navList.firstElementChild) return;
+    var darkToggle = navList.firstElementChild;
+    darkToggle.addEventListener('click', (e) => {
+      e.preventDefault();
+      toggleDark();
+    });
+  })();
+</script>
+
+<script src="/assets/js/tocbot.min.js"></script>
+<script>
+  // Tries to mirror the HTML TOC
+  tocbot.init({
+    tocSelector: '.js-toc',
+    contentSelector: '.content',
+    headingSelector: 'h2,h3,h4,h5,h6',
+    ignoreSelector: '.no_toc',
+    hasInnerContainers: true,
+    linkClass: 'nav-list-link',
+    activeLinkClass: 'active',
+    listClass: 'nav-list',
+    listItemClass: 'nav-list-item',
+    activeListItemClass: 'active',
+    collapseDepth: 3,
+    scrollSmooth: false,
+  });
+</script>
+
+
+    
+  </footer>
+
+
+      </div>
+    </div>
+    
+      
+
+<div class="search-overlay"></div>
+
+    
+  </div>
+
+  
+</body>
+</html>
+

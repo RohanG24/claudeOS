@@ -1,0 +1,3042 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+
+  <link rel="stylesheet" href="/fa26/assets/css/just-the-docs-default.css">
+
+  <link rel="stylesheet" href="/fa26/assets/css/just-the-docs-head-nav.css" id="jtd-head-nav-stylesheet">
+
+  <style id="jtd-nav-activation">
+  
+
+    
+    .site-nav > ul.nav-list:first-child > li:not(:nth-child(1)) > a,
+    .site-nav > ul.nav-list:first-child > li > ul > li a {
+      background-image: none;
+    }
+
+    .site-nav > ul.nav-list:not(:first-child) a,
+    .site-nav li.external a {
+      background-image: none;
+    }
+
+    .site-nav > ul.nav-list:first-child > li:nth-child(1) > a {
+      font-weight: 600;
+      text-decoration: none;
+    }.site-nav > ul.nav-list:first-child > li:nth-child(1) > button svg {
+      transform: rotate(-90deg);
+    }.site-nav > ul.nav-list:first-child > li.nav-list-item:nth-child(1) > ul.nav-list {
+      display: block;
+    }
+  </style>
+
+  
+
+  
+    <script src="/fa26/assets/js/vendor/lunr.min.js"></script>
+  
+
+  <script src="/fa26/assets/js/just-the-docs.js"></script>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  
+
+  <link rel="icon" href="/fa26/favicon.ico" type="image/x-icon">
+
+
+
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Home | CS 61A</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Home" />
+<meta name="author" content="CS 61A Staff" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="CS 61A: Structure and Interpretation of Computer Programs, UC Berkeley, Fall 2026." />
+<meta property="og:description" content="CS 61A: Structure and Interpretation of Computer Programs, UC Berkeley, Fall 2026." />
+<link rel="canonical" href="https://cs61a.org/fa26/" />
+<meta property="og:url" content="https://cs61a.org/fa26/" />
+<meta property="og:site_name" content="CS 61A" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Home" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Course","author":{"@type":"Person","name":"CS 61A Staff"},"description":"CS 61A: Structure and Interpretation of Computer Programs, UC Berkeley, Fall 2026.","headline":"Home","name":"CS 61A","url":"https://cs61a.org/fa26/"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+    <!-- Use this to add global CSS/JS utitlties. -->
+<script>
+  // Quick-set theme to prevent flashing
+  const theme = localStorage.getItem('jtd-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  document.documentElement.setAttribute('data-theme', theme);
+  // Hide the sidebar right away if the student collapsed it on an earlier page.
+  if (localStorage.getItem('sidebar-collapsed') === 'true') document.documentElement.classList.add('sidebar-collapsed');
+</script>
+
+  <!-- Roboto is used for the course name in the top left, following cs61a.org. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- Loading the v6 core styles and the Solid and Brands styles -->
+  <link href="/fa26/assets/vendor/fontawesome/css/fontawesome.css" rel="stylesheet" />
+  <link href="/fa26/assets/vendor/fontawesome/css/solid.css" rel="stylesheet" />
+  <!-- <link href="/fa26/assets/vendor/fontawesome/css/brands.css" rel="stylesheet" /> -->
+
+
+</head>
+
+<body>
+  <a class="skip-to-main" href="#main-content">Skip to main content</a>
+  <svg width="0" height="0" xmlns="http://www.w3.org/2000/svg" class="d-none">
+  <symbol id="svg-link" viewBox="0 0 24 24">
+  <title>Link</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-link">
+    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+  </svg>
+</symbol>
+
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+  <title>Menu</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-menu">
+    <line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line>
+  </svg>
+</symbol>
+
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+  <title>Expand</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+    <polyline points="9 18 15 12 9 6"></polyline>
+  </svg>
+</symbol>
+
+  <!-- Feather. MIT License: https://github.com/feathericons/feather/blob/master/LICENSE -->
+<symbol id="svg-external-link" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-external-link">
+  <title id="svg-external-link-title">(external link)</title>
+  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line>
+</symbol>
+
+  
+    <symbol id="svg-doc" viewBox="0 0 24 24">
+  <title>Document</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file">
+    <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline>
+  </svg>
+</symbol>
+
+    <symbol id="svg-search" viewBox="0 0 24 24">
+  <title>Search</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search">
+    <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+  </svg>
+</symbol>
+
+  
+  
+    <!-- Bootstrap Icons. MIT License: https://github.com/twbs/icons/blob/main/LICENSE.md -->
+<symbol id="svg-copy" viewBox="0 0 16 16">
+  <title>Copy</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard" viewBox="0 0 16 16">
+    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z"/>
+    <path d="M9.5 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3zm-3-1A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3z"/>
+  </svg>
+</symbol>
+<symbol id="svg-copied" viewBox="0 0 16 16">
+  <title>Copied</title>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard-check-fill" viewBox="0 0 16 16">
+    <path d="M6.5 0A1.5 1.5 0 0 0 5 1.5v1A1.5 1.5 0 0 0 6.5 4h3A1.5 1.5 0 0 0 11 2.5v-1A1.5 1.5 0 0 0 9.5 0h-3Zm3 1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-3a.5.5 0 0 1-.5-.5v-1a.5.5 0 0 1 .5-.5h3Z"/>
+    <path d="M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1A2.5 2.5 0 0 1 9.5 5h-3A2.5 2.5 0 0 1 4 2.5v-1Zm6.854 7.354-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 0 1 .708-.708L7.5 10.793l2.646-2.647a.5.5 0 0 1 .708.708Z"/>
+  </svg>
+</symbol>
+
+  
+</svg>
+
+  
+    <header class="side-bar">
+  <div class="site-header">
+    <a href="/fa26/" class="site-title lh-tight">
+  CS 61A
+
+</a>
+    <button id="menu-button" class="site-button btn-reset" aria-label="Menu" aria-expanded="false">
+      <svg width="24" height="24" viewBox="0 0 24 24" class="icon" aria-hidden="true"><use xlink:href="#svg-menu"></use></svg>
+    </button>
+  </div>
+
+  <nav aria-label="Main" id="site-nav" class="site-nav">
+  
+  
+    <ul class="nav-list"><li class="nav-list-item"><a href="/fa26/" class="nav-list-link">Home</a></li><li class="nav-list-item"><a href="/fa26/calendar/" class="nav-list-link">Weekly Calendar & OH</a></li><li class="nav-list-item"><a href="/fa26/syllabus/" class="nav-list-link">Syllabus</a></li><li class="nav-list-item"><a href="/fa26/staff/" class="nav-list-link">Staff</a></li><li class="nav-list-item"><a href="/fa26/resources/" class="nav-list-link">Resources</a></li><li class="nav-list-item"><a href="/fa26/sections/" class="nav-list-link">Sections</a></li><li class="nav-list-item"><a href="/fa26/textbook/" class="nav-list-link">Textbook</a></li><li class="nav-list-item"><a href="/fa26/articles/contact/" class="nav-list-link">Contact</a></li></ul>
+  
+</nav>
+
+
+<div class="d-md-block d-none site-footer">
+  
+  
+    <!-- This file adds links at the bottom of the sidebar on the left. -->
+
+
+<section class="py-2" aria-label="Footer: site archive">
+  <a href="https://inst.eecs.berkeley.edu/~cs61a/archives.html"
+    target="_blank" rel="noopener nofollow">View all course offerings
+  </a>
+</section>
+
+
+
+  <div class="m-1 py-4">
+    
+
+<span class="fs-3">
+  <button type="button"
+    class="btn js-toggle-dark-mode btn-outline"
+    style="margin-right: -3px; border-top-right-radius: 0; border-bottom-right-radius: 0;"
+    aria-label="Switch to Dark Mode">🌙 Dark Mode</button>
+  <button type="button"
+    class="btn js-unset-color-scheme btn-outline px-2"
+    style="margin-left: -3px; border-top-left-radius: 0; border-bottom-left-radius: 0;"
+    aria-label="Use system appearance"
+    ><i class="fa-solid fa-rotate" title="Use system appearance"></i></button>
+</span>
+
+<script>
+(function() {
+  // Prevent double-loading
+  if (window.themeScriptRan) return;
+  window.themeScriptRan = true;
+
+  document.addEventListener("DOMContentLoaded", function() {
+    // Check if JTD is actually loaded
+    if (typeof jtd === 'undefined') {
+      console.error("JTD is not defined. Check if jtd.js is loading.");
+      return; 
+    }
+
+    const toggleSchemeBtn = document.querySelector('.js-toggle-dark-mode');
+    const unsetColorScheme = document.querySelector('.js-unset-color-scheme');
+
+    function updateButtonUI(theme) {
+      if (!toggleSchemeBtn) return;
+      if (theme === 'dark') {
+        toggleSchemeBtn.textContent = '🔆 Light Mode';
+        toggleSchemeBtn.ariaLabel = 'Switch to Light Mode';
+      } else {
+        toggleSchemeBtn.textContent = '🌙 Dark Mode';
+        toggleSchemeBtn.ariaLabel = 'Switch to Dark Mode';
+      }
+    }
+
+    // Apply theme before button listeners
+    const savedTheme = localStorage.getItem('jtd-theme');
+    const systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const initialTheme = savedTheme || (systemDark ? 'dark' : 'light');
+
+    jtd.setTheme(initialTheme);
+    document.documentElement.setAttribute('data-theme', initialTheme);
+    updateButtonUI(initialTheme);
+
+    // Toggle Logic
+    jtd.addEvent(toggleSchemeBtn, 'click', function() {
+      const current = document.documentElement.getAttribute('data-theme') || jtd.getTheme();
+      const nextTheme = (current === 'dark') ? 'light' : 'dark';
+
+      console.log("Toggling from", current, "to", nextTheme);
+
+      jtd.setTheme(nextTheme);
+      localStorage.setItem('jtd-theme', nextTheme);
+      document.documentElement.setAttribute('data-theme', nextTheme);
+      updateButtonUI(nextTheme);
+    });
+
+    // Reset Logic (Sync with system preference)
+    if (unsetColorScheme) {
+      jtd.addEvent(unsetColorScheme, 'click', function() {
+        // Clear the manual override
+        localStorage.removeItem('jtd-theme');
+
+        // Determine what the system wants
+        const systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const newTheme = systemDark ? 'dark' : 'light';
+
+        // Apply it immediately without reloading
+        jtd.setTheme(newTheme);
+        document.documentElement.setAttribute('data-theme', newTheme);
+        updateButtonUI(newTheme);
+        
+        console.log("Reset to system preference:", newTheme);
+      });
+    }
+  });
+})();
+</script>
+  </div>
+
+
+  
+  </div>
+</header>
+
+  
+  <div class="main" id="top">
+    <div id="main-header" class="main-header">
+  
+    
+
+<div class="search" role="search">
+  <div class="search-input-wrap">
+    <input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search CS 61A" autocomplete="off">
+    <label for="search-input" class="search-label">
+      <span class="sr-only">Search CS 61A</span>
+      <svg width="24" height="24" viewBox="0 0 24 24" class="search-icon" aria-hidden="true"><use xlink:href="#svg-search"></use></svg>
+    </label>
+  </div>
+  <div id="search-results" class="search-results"></div>
+</div>
+
+  
+  <!-- Button that hides or shows the left sidebar on wide screens. -->
+<button type="button" class="btn btn-outline fs-3 sidebar-toggle"
+  aria-label="Hide sidebar" title="Hide sidebar">«</button>
+
+<script>
+(function() {
+  const sidebarButton = document.querySelector('.sidebar-toggle');
+
+  // Input: none.
+  // Output: none; sets the button's arrow, label, and hover text.
+  // Description: Shows » with "Show sidebar" when the sidebar is hidden, and
+  // « with "Hide sidebar" when it's open, so the button says what a click will do.
+  function updateSidebarButton() {
+    const isCollapsed = document.documentElement.classList.contains('sidebar-collapsed');
+    const label = isCollapsed ? 'Show sidebar' : 'Hide sidebar';
+    sidebarButton.textContent = isCollapsed ? '»' : '«';
+    sidebarButton.ariaLabel = label;
+    sidebarButton.title = label;
+  }
+
+  updateSidebarButton();
+
+  // On click, switch the sidebar-collapsed class on <html> and save the choice for the next page.
+  sidebarButton.addEventListener('click', function() {
+    const isCollapsed = document.documentElement.classList.toggle('sidebar-collapsed');
+    localStorage.setItem('sidebar-collapsed', isCollapsed);
+    updateSidebarButton();
+  });
+})();
+</script>
+
+  
+    <nav aria-label="Auxiliary" class="aux-nav">
+  <ul class="aux-nav-list">
+    
+      <li class="aux-nav-list-item">
+        <a href="https://bcourses.berkeley.edu/courses/1556877/external_tools/90481" class="site-button"
+          
+        >
+          Lecture Recordings
+        </a>
+      </li>
+    
+      <li class="aux-nav-list-item">
+        <a href="https://edstem.org/us/courses/100850/discussion" class="site-button"
+          
+        >
+          Ed
+        </a>
+      </li>
+    
+      <li class="aux-nav-list-item">
+        <a href="https://oh.cs61a.org/" class="site-button"
+          
+        >
+          OH Queue
+        </a>
+      </li>
+    
+      <li class="aux-nav-list-item">
+        <a href="https://links.cs61a.org/extensions" class="site-button"
+          
+        >
+          Extensions
+        </a>
+      </li>
+    
+      <li class="aux-nav-list-item">
+        <a href="https://tutor.cs61a.org" class="site-button"
+          
+        >
+          Python Tutor
+        </a>
+      </li>
+    
+  </ul>
+</nav>
+
+  
+</div>
+
+    <div class="main-content-wrap">
+      
+      <div id="main-content" class="main-content">
+        <main>
+          
+            <h1 id="cs-61a-structure-and-interpretation-of-computer-programs">
+  
+  
+    <a href="#cs-61a-structure-and-interpretation-of-computer-programs" class="anchor-heading" aria-labelledby="cs-61a-structure-and-interpretation-of-computer-programs"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> CS 61A: Structure and Interpretation of Computer Programs
+  
+  
+</h1>
+    
+
+<p><strong>Fall 2026, UC Berkeley</strong></p>
+
+<style>
+  #upcoming-deadlines ul { list-style: none; padding: 0; margin: 0; }
+  #upcoming-deadlines li { padding-left: 0; margin-bottom: 4px; }
+  #upcoming-deadlines li::before { content: none; }
+</style>
+
+<div id="upcoming-deadlines">
+  <div style="font-weight: bold; text-transform: uppercase; letter-spacing: 1px; font-size: 0.8em; opacity: 0.9; margin-bottom: 10px; text-align: center;">Upcoming</div>
+  <ul>
+    <li>
+      <span style="display: inline-block; min-width: 7.5em; font-weight: bold;">Due Wed 12/2</span>
+      <strong class="label label-lab">Lab 11</strong>
+      <a href="/fa26/labs/lab11/">SQL Aggregation</a>
+    </li>
+    <li>
+      <span style="display: inline-block; min-width: 7.5em; font-weight: bold;">Due Wed 12/2</span>
+      <strong class="label label-project">Project 4</strong>
+      <a href="/fa26/projects/animator/">Animator</a> (1 bonus point for submitting by Tue 12/1)
+    </li>
+  </ul>
+</div>
+
+<div id="announcement-container" style="border: 1px solid var(--border-color); padding: 20px; border-radius: 5px; background-color: var(--code-background-color);">
+  
+  <div id="announcement-navigation" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 15px;">
+    <a href="#" id="prev-week" style="visibility: hidden; font-weight: bold; text-decoration: none; color: var(--link-color);">← Previous</a>
+    <span style="font-weight: bold; color: var(--body-text-color); text-transform: uppercase; letter-spacing: 1px; font-size: 0.8em; opacity: 0.9;">Announcements</span>
+    <a href="#" id="next-week" style="visibility: hidden; font-weight: bold; text-decoration: none; color: var(--link-color);">Next →</a>
+  </div>
+
+    
+    
+    
+    
+      
+
+      <div class="announcement" data-date="2026-11-30">
+        <div class="announcement-inner">
+<h2 id="monday-11-30" style="margin-top: 0; margin-bottom: 20px; color: var(--heading-color);">
+  
+  
+    <a href="#monday-11-30" class="anchor-heading" aria-labelledby="monday-11-30"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Monday 11/30
+  
+  
+</h2>
+    
+          <div class="announcement-body" style="color: var(--body-text-color);">
+            <ul>
+  <li>The Animator project is due Wed 12/2.
+    <ul>
+      <li>Early submission bonus point for completing by Tue 12/1.</li>
+      <li><a href="https://edstem.org/us/courses/100850/discussion/8563059">This Ed post</a> describes how extensions are scored.</li>
+    </ul>
+  </li>
+  <li>Quiz 8 on SQL Size of Dogs is released as a <a href="https://us.prairielearn.com/pl/course_instance/224353/assessment/2753108">practice quiz</a>.</li>
+  <li>Final exam is 11:30am-2:30pm Friday 12/18.
+    <ul>
+      <li>Review sessions on each of the main course topics during RRR week (schedule released soon).</li>
+    </ul>
+  </li>
+  <li>Please review your <a href="https://www.gradescope.com/courses/1370542/assignments/8910418">score report on Gradescope</a>.
+    <ul>
+      <li>Please submit any assignment regrade requests by Monday, December 7.</li>
+      <li>You can come to office hours this week to make up any checkoff interviews you missed this semester.</li>
+    </ul>
+  </li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+    
+  
+    
+    
+    
+      
+
+      <div class="announcement" data-date="2026-11-23" style="display: none;">
+        <div class="announcement-inner">
+<h2 id="monday-11-23" style="margin-top: 0; margin-bottom: 20px; color: var(--heading-color);">
+  
+  
+    <a href="#monday-11-23" class="anchor-heading" aria-labelledby="monday-11-23"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Monday 11/23
+  
+  
+</h2>
+    
+          <div class="announcement-body" style="color: var(--body-text-color);">
+            <ul>
+  <li>The Animator project is due Wed 12/2.
+    <ul>
+      <li>Checkpoint 2 (application) due Tue 11/24.</li>
+      <li>Early submission bonus point for completing by Tue 12/1.</li>
+      <li>You may instead complete the Gleam/Typescript version and submit it the same way.</li>
+    </ul>
+  </li>
+  <li>Thanksgiving week schedule changes:
+    <ul>
+      <li>Monday lecture in-person and on Zoom: <a href="https://berkeley.zoom.us/j/96763927892">https://berkeley.zoom.us/j/96763927892</a>.</li>
+      <li>No lab / discussion this week.</li>
+      <li>Ed will be closed during Thanksgiving break.</li>
+    </ul>
+  </li>
+  <li>Homework 9 is due Sun 11/29.</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+    
+  
+    
+    
+    
+      
+
+      <div class="announcement" data-date="2026-11-20" style="display: none;">
+        <div class="announcement-inner">
+<h2 id="friday-11-20" style="margin-top: 0; margin-bottom: 20px; color: var(--heading-color);">
+  
+  
+    <a href="#friday-11-20" class="anchor-heading" aria-labelledby="friday-11-20"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Friday 11/20
+  
+  
+</h2>
+    
+          <div class="announcement-body" style="color: var(--body-text-color);">
+            <ul>
+  <li>The Animator project is due Wed 12/2.
+    <ul>
+      <li>Checkpoint 2 (application) due Tue 11/24.</li>
+      <li>Early submission bonus point for completing by Tue 12/1.</li>
+      <li>You may instead complete the Gleam/Typescript version and submit it the same way.</li>
+    </ul>
+  </li>
+  <li>Thanksgiving week schedule changes:
+    <ul>
+      <li>Lecture in-person and on Zoom Monday 11/23.</li>
+      <li>No lab / discussion next week.</li>
+      <li>Ed will be closed during Thanksgiving break.</li>
+    </ul>
+  </li>
+  <li>Homework 9 is due Sun 11/29.</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+    
+  
+    
+    
+    
+      
+
+      <div class="announcement" data-date="2026-11-18" style="display: none;">
+        <div class="announcement-inner">
+<h2 id="wednesday-11-18" style="margin-top: 0; margin-bottom: 20px; color: var(--heading-color);">
+  
+  
+    <a href="#wednesday-11-18" class="anchor-heading" aria-labelledby="wednesday-11-18"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Wednesday 11/18
+  
+  
+</h2>
+    
+          <div class="announcement-body" style="color: var(--body-text-color);">
+            <ul>
+  <li>The Animator project is due Wed 12/2.
+    <ul>
+      <li>Checkpoint 1 (interpreter) due <strong>Thu 11/19</strong>.</li>
+      <li>Checkpoint 2 (application) due Tue 11/24.</li>
+      <li>Early submission bonus point for completing by Tue 12/1.</li>
+      <li>You may instead complete the Gleam/Typescript version and submit it the same way.</li>
+    </ul>
+  </li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+    
+  
+    
+    
+    
+      
+
+      <div class="announcement" data-date="2026-11-16" style="display: none;">
+        <div class="announcement-inner">
+<h2 id="monday-11-16" style="margin-top: 0; margin-bottom: 20px; color: var(--heading-color);">
+  
+  
+    <a href="#monday-11-16" class="anchor-heading" aria-labelledby="monday-11-16"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Monday 11/16
+  
+  
+</h2>
+    
+          <div class="announcement-body" style="color: var(--body-text-color);">
+            <ul>
+  <li>Quiz 7 (this week) is a <a href="https://us.prairielearn.com/pl/course_instance/224353/assessment/2744454">Practice Quiz on PrairieLearn</a>.</li>
+  <li>The Animator project is due Wed 12/2.
+    <ul>
+      <li>Checkpoint 1 (interpreter) due <strong>Thu 11/19</strong>.</li>
+      <li>Checkpoint 2 (application) due Tue 11/24.</li>
+      <li>Early submission bonus point for completing by Tue 12/1.</li>
+      <li>You may instead complete the Gleam/Typescript version and submit it the same way.</li>
+    </ul>
+  </li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+    
+  
+    
+    
+    
+      
+
+      <div class="announcement" data-date="2026-11-13" style="display: none;">
+        <div class="announcement-inner">
+<h2 id="friday-11-13" style="margin-top: 0; margin-bottom: 20px; color: var(--heading-color);">
+  
+  
+    <a href="#friday-11-13" class="anchor-heading" aria-labelledby="friday-11-13"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Friday 11/13
+  
+  
+</h2>
+    
+          <div class="announcement-body" style="color: var(--body-text-color);">
+            <ul>
+  <li>Quiz 7 is a <a href="https://us.prairielearn.com/pl/course_instance/224353/assessment/2744454">Practice Quiz on PrairieLearn</a>.</li>
+  <li>The Animator project is due Wed 12/2.
+    <ul>
+      <li>Checkpoint 1 (interpreter) due Thu 11/19.</li>
+      <li>Checkpoint 2 (application) due Tue 11/24.</li>
+      <li>Early submission bonus point for completing by Tue 12/1.</li>
+      <li>You may instead complete the Gleam/Typescript version and submit it the same way.</li>
+    </ul>
+  </li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+    
+  
+    
+    
+    
+      
+
+      <div class="announcement" data-date="2026-11-09" style="display: none;">
+        <div class="announcement-inner">
+<h2 id="monday-11-9" style="margin-top: 0; margin-bottom: 20px; color: var(--heading-color);">
+  
+  
+    <a href="#monday-11-9" class="anchor-heading" aria-labelledby="monday-11-9"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Monday 11/9
+  
+  
+</h2>
+    
+          <div class="announcement-body" style="color: var(--body-text-color);">
+            <ul>
+  <li>2nd Round of Midterm 2 Retakes 11/9-11/10
+    <ul>
+      <li>Signups are open on <a href="https://us.prairietest.com/pt">PrairieTest</a></li>
+      <li>Each student may re-take Midterm 2 only once</li>
+    </ul>
+  </li>
+  <li>Homework 8 due Thursday 11/12.
+    <ul>
+      <li>Quiz 7 is a <a href="https://us.prairielearn.com/pl/course_instance/224353/assessment/2744454">Practice Quiz on PrairieLearn</a>.</li>
+    </ul>
+  </li>
+  <li>The Animator project is due Wed 12/2.
+    <ul>
+      <li>Checkpoint 1 (interpreter) due Thu 11/19.</li>
+      <li>Checkpoint 2 (application) due Tue 11/24.</li>
+      <li>Early submission bonus point for completing by Tue 12/1.</li>
+    </ul>
+  </li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+    
+  
+    
+    
+    
+      
+
+      <div class="announcement" data-date="2026-11-04" style="display: none;">
+        <div class="announcement-inner">
+<h2 id="wednesday-11-4" style="margin-top: 0; margin-bottom: 20px; color: var(--heading-color);">
+  
+  
+    <a href="#wednesday-11-4" class="anchor-heading" aria-labelledby="wednesday-11-4"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Wednesday 11/4
+  
+  
+</h2>
+    
+          <div class="announcement-body" style="color: var(--body-text-color);">
+            <ul>
+  <li><strong>No lecture on Friday</strong>, just some videos.</li>
+  <li>2nd Round of Midterm 2 Retakes 11/5-11/6 &amp; 11/9-11/10
+    <ul>
+      <li>Signups are open on <a href="https://us.prairietest.com/pt">PrairieTest</a></li>
+      <li>Signups for 11/9 open Thursday 11/5 at 8am.</li>
+      <li>Signups for 11/10 open Monday 11/9 at 8am.</li>
+      <li>Each student may re-take Midterm 2 only once</li>
+    </ul>
+  </li>
+  <li>Homework 7 due Thursday 11/5.
+    <ul>
+      <li>Quiz 6 will be on Question 5 (Longest Increasing Sublist), and
+is available as a <a href="https://us.prairielearn.com/pl/course_instance/224353/assessment/2743236">Practice Quiz on PrairieLearn</a>.</li>
+    </ul>
+  </li>
+  <li>Midterm 3 re-grade requests due 11:59pm Wednesday 11/4</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+    
+  
+    
+    
+    
+      
+
+      <div class="announcement" data-date="2026-11-02" style="display: none;">
+        <div class="announcement-inner">
+<h2 id="monday-11-2" style="margin-top: 0; margin-bottom: 20px; color: var(--heading-color);">
+  
+  
+    <a href="#monday-11-2" class="anchor-heading" aria-labelledby="monday-11-2"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Monday 11/2
+  
+  
+</h2>
+    
+          <div class="announcement-body" style="color: var(--body-text-color);">
+            <ul>
+  <li><strong>No lecture on Friday</strong>, just some videos.</li>
+  <li>2nd Round of Midterm 2 Retakes 11/5-11/6
+    <ul>
+      <li>Signups are open on <a href="https://us.prairietest.com/pt">PrairieTest</a></li>
+      <li>We are working on adding availability and will make an announcement
+  by the end of the day today (Monday)</li>
+      <li>Each student may re-take Midterm 2 only once</li>
+    </ul>
+  </li>
+  <li>Homework 7 due Thursday 11/5
+    <ul>
+      <li>Quiz 6 will be on Question 5 (Longest Increasing Sublist), and
+is available as a <a href="https://us.prairielearn.com/pl/course_instance/224353/assessment/2743236">Practice Quiz on PrairieLearn</a>.</li>
+    </ul>
+  </li>
+  <li>Midterm 3 re-grade requests due 11:59pm Wednesday 11/4</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+    
+  
+    
+    
+    
+      
+
+      <div class="announcement" data-date="2026-10-30" style="display: none;">
+        <div class="announcement-inner">
+<h2 id="friday-10-30" style="margin-top: 0; margin-bottom: 20px; color: var(--heading-color);">
+  
+  
+    <a href="#friday-10-30" class="anchor-heading" aria-labelledby="friday-10-30"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Friday 10/30
+  
+  
+</h2>
+    
+          <div class="announcement-body" style="color: var(--body-text-color);">
+            <ul>
+  <li>2nd Round of Midterm 2 Retakes 11/5-11/6
+    <ul>
+      <li>Signups are open on <a href="https://us.prairietest.com/pt">PrairieTest</a></li>
+      <li>We are working on adding availability and will make an announcement
+  Monday</li>
+      <li>Each student may re-take Midterm 2 only once</li>
+    </ul>
+  </li>
+  <li>Homework 7 due Thursday 11/5
+    <ul>
+      <li>Quiz 6 will be on Question 5 (Longest Increasing Sublist), and
+will be released as a Practice Quiz on PrairieLearn next week.</li>
+    </ul>
+  </li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+    
+  
+    
+    
+    
+      
+
+      <div class="announcement" data-date="2026-10-28" style="display: none;">
+        <div class="announcement-inner">
+<h2 id="wednesday-10-28" style="margin-top: 0; margin-bottom: 20px; color: var(--heading-color);">
+  
+  
+    <a href="#wednesday-10-28" class="anchor-heading" aria-labelledby="wednesday-10-28"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Wednesday 10/28
+  
+  
+</h2>
+    
+          <div class="announcement-body" style="color: var(--body-text-color);">
+            <ul>
+  <li>2nd Round of Midterm 2 Retakes 11/5-11/6
+    <ul>
+      <li>Signups open on <a href="https://us.prairietest.com/pt">PrairieTest</a> at
+8am Thursday 10/29</li>
+      <li>Each student may re-take Midterm 2 only once</li>
+    </ul>
+  </li>
+  <li>Homework 7 due Thursday 11/5
+    <ul>
+      <li>Quiz 6 will be on Question 5 (Longest Increasing Sublist), and
+will be released as a Practice Quiz on PrairieLearn next week.</li>
+    </ul>
+  </li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+    
+  
+    
+    
+    
+      
+
+      <div class="announcement" data-date="2026-10-26" style="display: none;">
+        <div class="announcement-inner">
+<h2 id="monday-10-26" style="margin-top: 0; margin-bottom: 20px; color: var(--heading-color);">
+  
+  
+    <a href="#monday-10-26" class="anchor-heading" aria-labelledby="monday-10-26"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Monday 10/26
+  
+  
+</h2>
+    
+          <div class="announcement-body" style="color: var(--body-text-color);">
+            <ul>
+  <li>No lab on Monday 10/26 or Tuesday 10/27</li>
+  <li>Midterm 3 (45 points) is 8pm-10pm Tuesday 10/27
+    <ul>
+      <li>Content through Lecture 24: Efficiency on Wednesday 10/21</li>
+      <li>You will receive a seat assignment the day before the exam</li>
+      <li>All three study guides at the top of the <a href="https://cs61a.org/fa26/resources/">resources page</a> will be provided</li>
+    </ul>
+  </li>
+  <li>2nd Round of Midterm 2 Retakes 11/5-11/6
+    <ul>
+      <li>Signups open on <a href="https://us.prairietest.com/pt">PrairieTest</a> at
+8am Thursday 10/29</li>
+      <li>Each student may re-take Midterm 2 only once</li>
+    </ul>
+  </li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+    
+  
+    
+    
+    
+      
+
+      <div class="announcement" data-date="2026-10-23" style="display: none;">
+        <div class="announcement-inner">
+<h2 id="friday-10-23" style="margin-top: 0; margin-bottom: 20px; color: var(--heading-color);">
+  
+  
+    <a href="#friday-10-23" class="anchor-heading" aria-labelledby="friday-10-23"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Friday 10/23
+  
+  
+</h2>
+    
+          <div class="announcement-body" style="color: var(--body-text-color);">
+            <ul>
+  <li>Ants vs SomeBees due Friday 10/23</li>
+  <li>Midterm 3 (45 points) is 8pm-10pm Tuesday 10/27
+    <ul>
+      <li>Content through Lecture 24: Efficiency on Wednesday 10/21</li>
+      <li>You will receive a seat assignment the day before the exam</li>
+      <li>All three study guides at the top of the <a href="https://cs61a.org/fa26/resources/">resources page</a> will be provided</li>
+    </ul>
+  </li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+    
+  
+    
+    
+    
+      
+
+      <div class="announcement" data-date="2026-10-21" style="display: none;">
+        <div class="announcement-inner">
+<h2 id="wednesday-10-21" style="margin-top: 0; margin-bottom: 20px; color: var(--heading-color);">
+  
+  
+    <a href="#wednesday-10-21" class="anchor-heading" aria-labelledby="wednesday-10-21"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Wednesday 10/21
+  
+  
+</h2>
+    
+          <div class="announcement-body" style="color: var(--body-text-color);">
+            <ul>
+  <li>Homework 6 (2 questions + a survey) due Thursday 10/22</li>
+  <li>Ants vs SomeBees due Friday 10/23
+    <ul>
+      <li>Early submission bonus point for finishing Thursday 10/22</li>
+      <li>Checkpoint 2 is due Wednesday 10/21</li>
+    </ul>
+  </li>
+  <li>Midterm 3 (45 points) is 8pm-10pm Tuesday 10/27
+    <ul>
+      <li>Content through Lecture 24: Efficiency on Wednesday 10/21</li>
+      <li>You will receive a seat assignment the day before the exam</li>
+      <li>All three study guides at the top of the <a href="https://cs61a.org/fa26/resources/">resources page</a> will be provided</li>
+    </ul>
+  </li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+    
+  
+    
+    
+    
+      
+
+      <div class="announcement" data-date="2026-10-19" style="display: none;">
+        <div class="announcement-inner">
+<h2 id="monday-10-19" style="margin-top: 0; margin-bottom: 20px; color: var(--heading-color);">
+  
+  
+    <a href="#monday-10-19" class="anchor-heading" aria-labelledby="monday-10-19"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Monday 10/19
+  
+  
+</h2>
+    
+          <div class="announcement-body" style="color: var(--body-text-color);">
+            <ul>
+  <li>Homework 6 (2 questions + a survey) due Thursday 10/22</li>
+  <li>Ants vs SomeBees due Friday 10/23
+    <ul>
+      <li>Early submission bonus point for finishing Thursday 10/22</li>
+      <li>Checkpoint 2 is due Wednesday 10/21</li>
+    </ul>
+  </li>
+  <li>Midterm 2 Retakes will be 10/19-10/20 and 11/5-11/6
+    <ul>
+      <li><a href="https://us.prairietest.com/pt">Signups</a> for 10/19-10/20 are open</li>
+      <li>You may retake Midterm 2 only once</li>
+    </ul>
+  </li>
+  <li>Midterm 3 (45 points) is 8pm-10pm Tuesday 10/27
+    <ul>
+      <li>Content through Lecture 24: Efficiency on Wednesday 10/21</li>
+      <li>You will receive a seat assignment the day before the exam</li>
+    </ul>
+  </li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+    
+  
+    
+    
+    
+      
+
+      <div class="announcement" data-date="2026-10-16" style="display: none;">
+        <div class="announcement-inner">
+<h2 id="friday-10-16" style="margin-top: 0; margin-bottom: 20px; color: var(--heading-color);">
+  
+  
+    <a href="#friday-10-16" class="anchor-heading" aria-labelledby="friday-10-16"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Friday 10/16
+  
+  
+</h2>
+    
+          <div class="announcement-body" style="color: var(--body-text-color);">
+            <ul>
+  <li>Quiz 5 is on All Odd Sums from homework 5
+    <ul>
+      <li>The entire quiz is available as a <a href="https://us.prairielearn.com/pl/course_instance/224353/assessment/2738786">Practice Quiz</a> on PrairieLearn</li>
+    </ul>
+  </li>
+  <li>Ants checkpoint 1 due Friday 10/16</li>
+  <li>Midterm 2 Retakes will be 10/19-10/20 and 11/5-11/6
+    <ul>
+      <li><a href="https://us.prairietest.com/pt">Signups</a> for 10/19-10/20 are open</li>
+    </ul>
+  </li>
+  <li>Midterm 3 (45 points) is 8pm-10pm Tuesday 10/27 in various locations around campus
+    <ul>
+      <li>Covers course content through Lecture 24: Efficiency on Wednesday 10/21</li>
+      <li>You will receive a seat assignment the day before the exam</li>
+    </ul>
+  </li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+    
+  
+    
+    
+    
+      
+
+      <div class="announcement" data-date="2026-10-14" style="display: none;">
+        <div class="announcement-inner">
+<h2 id="wednesday-10-14" style="margin-top: 0; margin-bottom: 20px; color: var(--heading-color);">
+  
+  
+    <a href="#wednesday-10-14" class="anchor-heading" aria-labelledby="wednesday-10-14"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Wednesday 10/14
+  
+  
+</h2>
+    
+          <div class="announcement-body" style="color: var(--body-text-color);">
+            <ul>
+  <li>Homework 5 due Thursday 10/15
+    <ul>
+      <li>Quiz 5 is on All Odd Sums</li>
+      <li>We will release the entire quiz as a Practice Quiz on PrairieLearn
+tomorrow 10/15</li>
+    </ul>
+  </li>
+  <li>Ants checkpoint 1 due Friday 10/16</li>
+  <li>Midterm 2 Retakes will be 10/19-10/20 and 11/5-11/6
+    <ul>
+      <li><a href="https://us.prairietest.com/pt">Signups</a> for 10/19-10/20 open at 8am
+Friday 10/16</li>
+    </ul>
+  </li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+    
+  
+    
+    
+    
+      
+
+      <div class="announcement" data-date="2026-10-12" style="display: none;">
+        <div class="announcement-inner">
+<h2 id="monday-10-12" style="margin-top: 0; margin-bottom: 20px; color: var(--heading-color);">
+  
+  
+    <a href="#monday-10-12" class="anchor-heading" aria-labelledby="monday-10-12"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Monday 10/12
+  
+  
+</h2>
+    
+          <div class="announcement-body" style="color: var(--body-text-color);">
+            <ul>
+  <li>Entries to the completely optional Hog Strategy Contest are due 10/12</li>
+  <li>Homework 5 due Thursday 10/15</li>
+  <li>Quiz 4 is on Count Berries
+    <ul>
+      <li>We released the entire quiz as a <a href="https://us.prairielearn.com/pl/course_instance/224353/assessment/2737365">Practice
+Quiz</a>
+on PrairieLearn</li>
+    </ul>
+  </li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+    
+  
+    
+    
+    
+      
+
+      <div class="announcement" data-date="2026-10-09" style="display: none;">
+        <div class="announcement-inner">
+<h2 id="friday-10-9" style="margin-top: 0; margin-bottom: 20px; color: var(--heading-color);">
+  
+  
+    <a href="#friday-10-9" class="anchor-heading" aria-labelledby="friday-10-9"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Friday 10/9
+  
+  
+</h2>
+    
+          <div class="announcement-body" style="color: var(--body-text-color);">
+            <ul>
+  <li>Midterm 2 (20 points) is <strong>this week</strong> (Mon 10/5 - Fri 10/9)
+    <ul>
+      <li><a href="https://us.prairietest.com/pt">Sign-ups</a> are open</li>
+      <li>We will provide <strong>electronic</strong> versions of the Midterm 1 and Midterm 2 study guides on the resources page.</li>
+      <li><a href="https://us.prairielearn.com/pl/course_instance/224353/assessment/2735238">Practice midterm</a> is on PrairieLearn.</li>
+      <li>See the Ed post on <a href="https://edstem.org/us/courses/100850/discussion/8334335">midterm 2 exam logistics</a>.</li>
+      <li>You can miss one problem and still get a perfect score (more detail in
+<a href="https://edstem.org/us/courses/100850/discussion/8351600">this Ed post</a>).</li>
+      <li>Covers course content through Lecture 14: Linked Lists on Monday 9/28</li>
+    </ul>
+  </li>
+  <li>Entries to the completely optional Hog Strategy Contest are due 10/12</li>
+  <li>Homework 5 due Thursday 10/15</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+    
+  
+    
+    
+    
+      
+
+      <div class="announcement" data-date="2026-10-07" style="display: none;">
+        <div class="announcement-inner">
+<h2 id="wednesday-10-7" style="margin-top: 0; margin-bottom: 20px; color: var(--heading-color);">
+  
+  
+    <a href="#wednesday-10-7" class="anchor-heading" aria-labelledby="wednesday-10-7"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Wednesday 10/7
+  
+  
+</h2>
+    
+          <div class="announcement-body" style="color: var(--body-text-color);">
+            <ul>
+  <li>Midterm 2 (20 points) is <strong>this week</strong> (Mon 10/5 - Fri 10/9)
+    <ul>
+      <li><a href="https://us.prairietest.com/pt">Sign-ups</a> are open</li>
+      <li>We will provide <strong>electronic</strong> versions of the Midterm 1 and Midterm 2 study guides on the resources page.</li>
+      <li><a href="https://us.prairielearn.com/pl/course_instance/224353/assessment/2735238">Practice midterm</a> is on PrairieLearn.</li>
+      <li>See the Ed post on <a href="https://edstem.org/us/courses/100850/discussion/8334335">midterm 2 exam logistics</a>.</li>
+      <li>You can miss one problem and still get a perfect score (more detail in
+<a href="https://edstem.org/us/courses/100850/discussion/8351600">this Ed post</a>).</li>
+      <li>Covers course content through Lecture 14: Linked Lists on Monday 9/28</li>
+    </ul>
+  </li>
+  <li>No discussion sections this Wed/Thurs/Fri.</li>
+  <li>Homework 4 due Thursday 10/8</li>
+  <li>Homework 5 was briefly released by mistake but will be updated shortly (sorry!)</li>
+  <li>Entries to the completely optional Hog Strategy Contest are due 10/12</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+    
+  
+    
+    
+    
+      
+
+      <div class="announcement" data-date="2026-10-05" style="display: none;">
+        <div class="announcement-inner">
+<h2 id="monday-10-5" style="margin-top: 0; margin-bottom: 20px; color: var(--heading-color);">
+  
+  
+    <a href="#monday-10-5" class="anchor-heading" aria-labelledby="monday-10-5"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Monday 10/5
+  
+  
+</h2>
+    
+          <div class="announcement-body" style="color: var(--body-text-color);">
+            <ul>
+  <li>Midterm 2 (20 points) is <strong>this week</strong> (Mon 10/5 - Fri 10/9)
+    <ul>
+      <li><a href="https://us.prairietest.com/pt">Sign-ups</a> are open</li>
+      <li>We will provide <strong>electronic</strong> versions of the Midterm 1 and Midterm 2 study guides on the resources page.</li>
+      <li><a href="https://us.prairielearn.com/pl/course_instance/224353/assessment/2735238">Practice midterm</a> is on PrairieLearn.</li>
+      <li>See the Ed post on <a href="https://edstem.org/us/courses/100850/discussion/8334335">midterm 2 exam logistics</a>.</li>
+      <li>You can miss one problem and still get a perfect score.</li>
+      <li>Covers course content through Lecture 14: Linked Lists on Monday 9/28</li>
+    </ul>
+  </li>
+  <li>No discussion sections this Wed/Thurs/Fri.</li>
+  <li>Homework 4 due Thursday 10/8</li>
+  <li>Entries to the completely optional Hog Strategy Contest are due 10/12
+    <ul>
+      <li>Special optional lecture Friday 10/2 1:10pm-2p in 1210 Gateway on how to win the contest.</li>
+    </ul>
+  </li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+    
+  
+    
+    
+    
+      
+
+      <div class="announcement" data-date="2026-10-02" style="display: none;">
+        <div class="announcement-inner">
+<h2 id="friday-10-2" style="margin-top: 0; margin-bottom: 20px; color: var(--heading-color);">
+  
+  
+    <a href="#friday-10-2" class="anchor-heading" aria-labelledby="friday-10-2"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Friday 10/2
+  
+  
+</h2>
+    
+          <div class="announcement-body" style="color: var(--body-text-color);">
+            <ul>
+  <li>Cats project due Friday 10/2</li>
+  <li>Midterm 2 (Mon 10/5 - Fri 10/9)
+    <ul>
+      <li>Sign-ups are open</li>
+      <li>We will provide <strong>electronic</strong> versions of the Midterm 1 and Midterm 2 study guides on the resources page.</li>
+      <li><a href="https://us.prairielearn.com/pl/course_instance/224353/assessment/2735238">Practice midterm</a> is on PrairieLearn.</li>
+      <li>See the Ed post on <a href="https://edstem.org/us/courses/100850/discussion/8334335">midterm 2 exam logistics</a>.</li>
+      <li>Covers course content through Lecture 14: Linked Lists on Monday 9/28</li>
+    </ul>
+  </li>
+  <li>Entries to the completely optional Hog Strategy Contest are due 10/12
+    <ul>
+      <li>Special optional lecture Friday 10/2 1:10pm-2p in 1210 Gateway on how to win the contest.</li>
+    </ul>
+  </li>
+  <li>John’s Friday 1pm office hours moved to Wheeler 224</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+    
+  
+    
+    
+    
+      
+
+      <div class="announcement" data-date="2026-09-30" style="display: none;">
+        <div class="announcement-inner">
+<h2 id="wednesday-9-30" style="margin-top: 0; margin-bottom: 20px; color: var(--heading-color);">
+  
+  
+    <a href="#wednesday-9-30" class="anchor-heading" aria-labelledby="wednesday-9-30"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Wednesday 9/30
+  
+  
+</h2>
+    
+          <div class="announcement-body" style="color: var(--body-text-color);">
+            <ul>
+  <li>Cats project due Friday 10/2
+    <ul>
+      <li>Early submission bonus point for submitting by Thursday 10/1</li>
+    </ul>
+  </li>
+  <li>Midterm 2 (Mon 10/5 - Fri 10/9)
+    <ul>
+      <li>Sign-ups are open</li>
+      <li>We will provide <strong>electronic</strong> versions of the Midterm 1 and Midterm 2 study guides on the resources page.</li>
+      <li>Practice midterm will be posted tonight, Wednesday 9/30</li>
+      <li>Covers course content through Lecture 14: Linked Lists on Monday 9/28</li>
+    </ul>
+  </li>
+  <li>Entries to the completely optional Hog Strategy Contest are due 10/12
+    <ul>
+      <li>Special optional lecture Friday 10/2 1:10pm-2p in 1210 Gateway on how to win the contest.</li>
+    </ul>
+  </li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+    
+  
+    
+    
+    
+      
+
+      <div class="announcement" data-date="2026-09-28" style="display: none;">
+        <div class="announcement-inner">
+<h2 id="monday-9-28" style="margin-top: 0; margin-bottom: 20px; color: var(--heading-color);">
+  
+  
+    <a href="#monday-9-28" class="anchor-heading" aria-labelledby="monday-9-28"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Monday 9/28
+  
+  
+</h2>
+    
+          <div class="announcement-body" style="color: var(--body-text-color);">
+            <ul>
+  <li>Quiz 3 is on Count Coins
+    <ul>
+      <li>We released the entire quiz as a <a href="https://us.prairielearn.com/pl/course_instance/224353/assessment/2733499">practice quiz</a> on PrairieLearn</li>
+    </ul>
+  </li>
+  <li>Cats project due Friday 10/2
+    <ul>
+      <li>Checkpoint due Monday 9/28</li>
+      <li>Early submission bonus point for submitting by Thursday 10/1</li>
+    </ul>
+  </li>
+  <li>Midterm 2 (Mon 10/5 - Fri 10/9) sign-ups open at 6pm Monday 9/28
+    <ul>
+      <li>Computer-based test using PrairieLearn held in the computer-based testing center</li>
+      <li>Practice midterm and study guide will be available Wednesday 9/30</li>
+      <li>Covers course content through Lecture 14: Linked Lists on Monday 9/28</li>
+      <li>Questions may involve implementing functions and predicting output (What Would Python Display?)</li>
+    </ul>
+  </li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+    
+  
+    
+    
+    
+      
+
+      <div class="announcement" data-date="2026-09-25" style="display: none;">
+        <div class="announcement-inner">
+<h2 id="friday-9-25" style="margin-top: 0; margin-bottom: 20px; color: var(--heading-color);">
+  
+  
+    <a href="#friday-9-25" class="anchor-heading" aria-labelledby="friday-9-25"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Friday 9/25
+  
+  
+</h2>
+    
+          <div class="announcement-body" style="color: var(--body-text-color);">
+            <ul>
+  <li>Quiz 3 is on Count Coins
+    <ul>
+      <li>We released the entire quiz as a <a href="https://us.prairielearn.com/pl/course_instance/224353/assessment/2733499">practice quiz</a> on PrairieLearn</li>
+      <li>We will study a similar problem (count partitions) today in lecture</li>
+    </ul>
+  </li>
+  <li>Cats project due Friday 10/2
+    <ul>
+      <li>Checkpoint due next Monday 9/28</li>
+      <li>Early submission bonus point for submitting by next Thursday 10/1</li>
+      <li>There’s no homework due next week, just the project.</li>
+    </ul>
+  </li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+    
+  
+    
+    
+    
+      
+
+      <div class="announcement" data-date="2026-09-23" style="display: none;">
+        <div class="announcement-inner">
+<h2 id="wednesday-9-23" style="margin-top: 0; margin-bottom: 20px; color: var(--heading-color);">
+  
+  
+    <a href="#wednesday-9-23" class="anchor-heading" aria-labelledby="wednesday-9-23"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Wednesday 9/23
+  
+  
+</h2>
+    
+          <div class="announcement-body" style="color: var(--body-text-color);">
+            <ul>
+  <li>Homework 3 due Thursday 9/24</li>
+  <li>Cats project due Friday 10/2
+    <ul>
+      <li>Checkpoint due next Monday 9/28</li>
+      <li>Early submission bonus point for submitting by next Thursday 10/1</li>
+      <li>There’s no homework due next week, just the project.</li>
+    </ul>
+  </li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+    
+  
+    
+    
+    
+      
+
+      <div class="announcement" data-date="2026-09-21" style="display: none;">
+        <div class="announcement-inner">
+<h2 id="monday-9-21" style="margin-top: 0; margin-bottom: 20px; color: var(--heading-color);">
+  
+  
+    <a href="#monday-9-21" class="anchor-heading" aria-labelledby="monday-9-21"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Monday 9/21
+  
+  
+</h2>
+    
+          <div class="announcement-body" style="color: var(--body-text-color);">
+            <ul>
+  <li>Submit Midterm 1 regrade requests on Gradescope by Tuesday 9/22.</li>
+  <li>Homework 3 due Thursday 9/24</li>
+  <li>Cats project due Friday 10/2
+    <ul>
+      <li>Involves concepts from today &amp; Wednesday</li>
+      <li>Checkpoint due next Monday 9/28</li>
+      <li>Early submission bonus point for submitting by next Thursday 10/1</li>
+      <li>There’s no homework due next week, just the project.</li>
+    </ul>
+  </li>
+  <li>Join <a href="https://sections.cs61a.org/tutoring">exam-prep tutoring sections</a>!</li>
+  <li>Quiz this week is on composite_identity from Homework 2.
+    <ul>
+      <li>During the quiz, you’ll write code on the quiz page (not an in-browser VS Code).</li>
+      <li><strong>New</strong>: if you switch tabs before you submit or paste in the answer, you won’t pass the quiz!</li>
+    </ul>
+  </li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+    
+  
+    
+    
+    
+      
+
+      <div class="announcement" data-date="2026-09-18" style="display: none;">
+        <div class="announcement-inner">
+<h2 id="friday-9-18" style="margin-top: 0; margin-bottom: 20px; color: var(--heading-color);">
+  
+  
+    <a href="#friday-9-18" class="anchor-heading" aria-labelledby="friday-9-18"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Friday 9/18
+  
+  
+</h2>
+    
+          <div class="announcement-body" style="color: var(--body-text-color);">
+            <ul>
+  <li>Submit Midterm 1 regrade requests on Gradescope by next Tuesday 9/22.</li>
+  <li>Homework 3 due Thursday 9/24</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+    
+  
+    
+    
+    
+      
+
+      <div class="announcement" data-date="2026-09-16" style="display: none;">
+        <div class="announcement-inner">
+<h2 id="wednesday-9-16" style="margin-top: 0; margin-bottom: 20px; color: var(--heading-color);">
+  
+  
+    <a href="#wednesday-9-16" class="anchor-heading" aria-labelledby="wednesday-9-16"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Wednesday 9/16
+  
+  
+</h2>
+    
+          <div class="announcement-body" style="color: var(--body-text-color);">
+            <ul>
+  <li>Project 1: Hog (25 points) is due Thursday 9/17.
+    <ul>
+      <li>Earn an early submission bonus point by completing the whole project by Wendesday 9/16</li>
+    </ul>
+  </li>
+  <li>Look up, add, or change lab and discussion sections on <a href="https://sections.cs61a.org">sections.cs61a.org</a> until today!</li>
+  <li>Submit Midterm 1 regrade requests on Gradescope by next Tuesday 9/22.</li>
+  <li>No more Zoom lectures after today, but you can watch <a href="https://bcourses.berkeley.edu/courses/1556877/external_tools/90481">recordings on bcourses</a></li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+    
+  
+    
+    
+    
+      
+
+      <div class="announcement" data-date="2026-09-14" style="display: none;">
+        <div class="announcement-inner">
+<h2 id="monday-9-14" style="margin-top: 0; margin-bottom: 20px; color: var(--heading-color);">
+  
+  
+    <a href="#monday-9-14" class="anchor-heading" aria-labelledby="monday-9-14"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Monday 9/14
+  
+  
+</h2>
+    
+          <div class="announcement-body" style="color: var(--body-text-color);">
+            <ul>
+  <li>No lab on Monday 9/14 or Tuesday 9/15.</li>
+  <li>Midterm 1 (20 points) is 8pm-9pm Monday 9/14 in various locations around
+campus.
+    <ul>
+      <li>You should have received a seat assignment; if not, email
+cs61a@berkeley.edu.</li>
+      <li>Covers lectures 1-6 &amp; textbook sections 1.1-1.6 (not including the Newton’s Method example)</li>
+      <li>We provide the <a href="https://cs61a.org/resources/guides/fa26/61a-mt1-study-guide.pdf">Midterm 1 study guide</a> and scratch paper.</li>
+    </ul>
+  </li>
+  <li>Project 1: Hog (25 points) is due Thursday 9/17.
+    <ul>
+      <li>Earn an early submission bonus point by completing the whole project by Wendesday 9/16</li>
+    </ul>
+  </li>
+  <li>Look up, add, or change lab and discussion sections on <a href="https://sections.cs61a.org">sections.cs61a.org</a> until Wed 9/16.</li>
+  <li>Lecture Zoom link: <a href="https://berkeley.zoom.us/j/95687110890">berkeley.zoom.us/j/95687110890</a></li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+    
+  
+    
+    
+    
+      
+
+      <div class="announcement" data-date="2026-09-11" style="display: none;">
+        <div class="announcement-inner">
+<h2 id="friday-9-11" style="margin-top: 0; margin-bottom: 20px; color: var(--heading-color);">
+  
+  
+    <a href="#friday-9-11" class="anchor-heading" aria-labelledby="friday-9-11"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Friday 9/11
+  
+  
+</h2>
+    
+          <div class="announcement-body" style="color: var(--body-text-color);">
+            <ul>
+  <li>Project 1: Hog (25 points) is due Thursday 9/17.
+    <ul>
+      <li>Earn an early submission bonus point by completing the whole project by Wendesday 9/16</li>
+    </ul>
+  </li>
+  <li>Midterm 1 (20 points) is 8pm-9pm Monday 9/14.
+    <ul>
+      <li>Covers lectures 1-6 &amp; textbook sections 1.1-1.6 (not including the Newton’s Method example)</li>
+      <li>You will receive a seat assignment the day before the exam.</li>
+      <li>We provide the <a href="https://cs61a.org/resources/guides/fa26/61a-mt1-study-guide.pdf">Midterm 1 study guide</a> and scratch paper.</li>
+      <li>Fill out the <a href="http://go.cs61a.org/mt1-alt-req">alteration request form</a> by Friday 9/11 to request any specific seating or accommodation.</li>
+    </ul>
+  </li>
+  <li>Look up, add, or change lab and discussion sections on <a href="https://sections.cs61a.org">sections.cs61a.org</a> until Wed 9/16.</li>
+  <li>Lecture Zoom link: <a href="https://berkeley.zoom.us/j/95687110890">berkeley.zoom.us/j/95687110890</a></li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+    
+  
+    
+    
+    
+      
+
+      <div class="announcement" data-date="2026-09-09" style="display: none;">
+        <div class="announcement-inner">
+<h2 id="wednesday-9-9" style="margin-top: 0; margin-bottom: 20px; color: var(--heading-color);">
+  
+  
+    <a href="#wednesday-9-9" class="anchor-heading" aria-labelledby="wednesday-9-9"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Wednesday 9/9
+  
+  
+</h2>
+    
+          <div class="announcement-body" style="color: var(--body-text-color);">
+            <ul>
+  <li>Homework 2 (1 point) is due Thursday 9/10.</li>
+  <li>Project 1: Hog (25 points) is due Thursday 9/17.
+    <ul>
+      <li>Earn the checkpoint (one point) by completing Phase 1 by Thursday 9/10.</li>
+      <li>Earn an early submission bonus point by completing the whole project by Wendesday 9/16</li>
+    </ul>
+  </li>
+  <li>Midterm 1 (20 points) is 8pm-9pm Monday 9/14.
+    <ul>
+      <li>Covers lectures 1-6 &amp; textbook sections 1.1-1.6 (not including the Newton’s Method example)</li>
+      <li>You will receive a seat assignment the day before the exam.</li>
+      <li>We provide the <a href="https://cs61a.org/resources/guides/fa26/61a-mt1-study-guide.pdf">Midterm 1 study guide</a> and scratch paper.</li>
+      <li>Fill out the <a href="http://go.cs61a.org/mt1-alt-req">alteration request form</a> by Friday 9/11 to request any specific seating or accommodation.</li>
+    </ul>
+  </li>
+  <li>Look up, add, or change lab and discussion sections on <a href="https://sections.cs61a.org">sections.cs61a.org</a> until Wed 9/16.</li>
+  <li>Lecture Zoom link: <a href="https://berkeley.zoom.us/j/95687110890">berkeley.zoom.us/j/95687110890</a></li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+    
+  
+    
+    
+    
+      
+
+      <div class="announcement" data-date="2026-09-04" style="display: none;">
+        <div class="announcement-inner">
+<h2 id="friday-9-4" style="margin-top: 0; margin-bottom: 20px; color: var(--heading-color);">
+  
+  
+    <a href="#friday-9-4" class="anchor-heading" aria-labelledby="friday-9-4"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Friday 9/4
+  
+  
+</h2>
+    
+          <div class="announcement-body" style="color: var(--body-text-color);">
+            <ul>
+  <li>Quiz 1 is this Friday 9/4 &amp; next Tuesday 9/8.
+    <ul>
+      <li>Read the <a href="https://edstem.org/us/courses/100850/discussion/8220275">Quiz 1 Logistics Post</a> on Ed.</li>
+      <li>There’s a <a href="https://us.prairielearn.com/pl/course_instance/224353/assessment/2726444">practice quiz</a></li>
+      <li>If you can redo Homework 1 Question 4 (<code class="language-plaintext highlighter-rouge">hailstone</code>) without notes or AI, you can pass this quiz!</li>
+      <li>Pass 5 out of 8 quizzes this semester for full quiz credit (10 points total).</li>
+    </ul>
+  </li>
+  <li>Homework 2 (1 point) is due Thursday 9/10.</li>
+  <li>Project 1: Hog (25 points) is due Thursday 9/17.
+    <ul>
+      <li>Earn the checkpoint (one point) by completing Phase 1 by Thursday 9/10.</li>
+      <li>Earn an early submission bonus point by completing the whole project by Wendesday 9/16</li>
+    </ul>
+  </li>
+  <li>Midterm 1 (20 points) is 8pm-9pm Monday 9/14.
+    <ul>
+      <li>Covers lectures 1-6 &amp; textbook sections 1.1-1.6 (not including the Newton’s Method example)</li>
+      <li>You will receive a seat assignment the day before the exam.</li>
+    </ul>
+  </li>
+  <li>Look up, add, or change lab and discussion sections on <a href="https://sections.cs61a.org">sections.cs61a.org</a> until Wed 9/16.</li>
+  <li>Lecture Zoom link: <a href="https://berkeley.zoom.us/j/95687110890">berkeley.zoom.us/j/95687110890</a></li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+    
+  
+    
+    
+    
+      
+
+      <div class="announcement" data-date="2026-09-02" style="display: none;">
+        <div class="announcement-inner">
+<h2 id="wednesday-9-2" style="margin-top: 0; margin-bottom: 20px; color: var(--heading-color);">
+  
+  
+    <a href="#wednesday-9-2" class="anchor-heading" aria-labelledby="wednesday-9-2"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Wednesday 9/2
+  
+  
+</h2>
+    
+          <div class="announcement-body" style="color: var(--body-text-color);">
+            <ul>
+  <li>Lecture Zoom link: <a href="https://berkeley.zoom.us/j/95687110890">berkeley.zoom.us/j/95687110890</a></li>
+  <li>Quiz 1 is this Friday 9/4 &amp; next Tuesday 9/8.
+    <ul>
+      <li>Read the <a href="https://edstem.org/us/courses/100850/discussion/8220275">Quiz 1 Logistics Post</a> on Ed.</li>
+      <li>If you can redo Homework 1 Question 4 (<code class="language-plaintext highlighter-rouge">hailstone</code>) without notes or AI, you can pass this quiz!</li>
+      <li>Pass 5 out of 8 quizzes this semester for full quiz credit.</li>
+    </ul>
+  </li>
+  <li>Look up, add, or change lab and discussion sections on <a href="https://sections.cs61a.org">sections.cs61a.org</a> until Wed 9/16.</li>
+  <li>New course software (Preceptor, Provenance) is rapidly improving! Thanks for your patience. If you have problems, there’s a <a href="https://edstem.org/us/courses/100850/discussion/8220276">Software Issues</a> Ed thread, or you can come to <a href="https://cs61a.org/fa26/calendar/">office hours</a>.</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+    
+  
+    
+    
+    
+      
+
+      <div class="announcement" data-date="2026-08-31" style="display: none;">
+        <div class="announcement-inner">
+<h2 id="monday-8-31" style="margin-top: 0; margin-bottom: 20px; color: var(--heading-color);">
+  
+  
+    <a href="#monday-8-31" class="anchor-heading" aria-labelledby="monday-8-31"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Monday 8/31
+  
+  
+</h2>
+    
+          <div class="announcement-body" style="color: var(--body-text-color);">
+            <ul>
+  <li>Lecture Zoom link: <a href="https://berkeley.zoom.us/j/95687110890">berkeley.zoom.us/j/95687110890</a></li>
+  <li>Lab starts this week. Try to complete Lab 0 before you come. Turn in Lab 1 by 11:59pm Wednesday (preferably in lab).</li>
+  <li>Homework 1 is due Thursday.</li>
+  <li>If you need an extension, use <a href="https://flextensions.berkeley.edu/">flextensions.berkeley.edu/</a></li>
+  <li>Look up, add, or change lab and discussion sections on <a href="https://sections.cs61a.org">sections.cs61a.org</a>.</li>
+  <li><a href="https://cs61a.org/fa26/calendar/">Office hours</a> start this week.
+    <ul>
+      <li>John has extra office hours this week only 10am-12pm Tuesday in B1110 and <a href="https://denero.org/meet.html">by appointment</a>.</li>
+    </ul>
+  </li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+    
+  
+    
+    
+    
+      
+
+      <div class="announcement" data-date="2026-08-26" style="display: none;">
+        <div class="announcement-inner">
+<h2 id="wednesday-8-26" style="margin-top: 0; margin-bottom: 20px; color: var(--heading-color);">
+  
+  
+    <a href="#wednesday-8-26" class="anchor-heading" aria-labelledby="wednesday-8-26"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Wednesday 8/26
+  
+  
+</h2>
+    
+          <div class="announcement-body" style="color: var(--body-text-color);">
+            <ul>
+  <li>Welcome to CS 61A!</li>
+  <li>Lecture Zoom link: <a href="https://berkeley.zoom.us/j/95687110890">berkeley.zoom.us/j/95687110890</a></li>
+  <li>Discussion starts this week.</li>
+  <li>Add or change lab and discussion sections: <a href="https://sections.cs61a.org">sections.cs61a.org</a></li>
+  <li>Come get help with Lab 0 in our drop-in office hours 10-12 Friday 8/28 in Gateway B1040.</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+    
+  
+    
+    
+    
+      
+
+      <div class="announcement" data-date="2026-08-15" style="display: none;">
+        <div class="announcement-inner">
+<h2 id="saturday-8-15" style="margin-top: 0; margin-bottom: 20px; color: var(--heading-color);">
+  
+  
+    <a href="#saturday-8-15" class="anchor-heading" aria-labelledby="saturday-8-15"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> Saturday 8/15
+  
+  
+</h2>
+    
+          <div class="announcement-body" style="color: var(--body-text-color);">
+            <p>The summer 2026 site has been archived to <a href="https://cs61a.org/su26">cs61a.org/su26</a> and <a href="https://inst.eecs.berkeley.edu/~cs61a/su26">inst.eecs.berkeley.edu/~cs61a/su26</a> (@berkeley.edu login required).</p>
+
+          </div>
+        </div>
+      </div>
+    
+  
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const container = document.getElementById('announcement-container');
+  if (!container) return;
+  const slides = Array.from(container.getElementsByClassName('announcement'));
+  let currentIndex = slides.findIndex(s => s.style.display !== 'none');
+
+  const prevBtn = document.getElementById('prev-week');
+  const nextBtn = document.getElementById('next-week');
+
+  function updateUI() {
+    slides.forEach((slide, index) => {
+      slide.style.display = (index === currentIndex) ? 'block' : 'none';
+    });
+    nextBtn.style.visibility = (currentIndex > 0) ? 'visible' : 'hidden';
+    prevBtn.style.visibility = (currentIndex < slides.length - 1) ? 'visible' : 'hidden';
+  }
+
+  prevBtn.addEventListener('click', e => { e.preventDefault(); if (currentIndex < slides.length - 1) { currentIndex++; updateUI(); } });
+  nextBtn.addEventListener('click', e => { e.preventDefault(); if (currentIndex > 0) { currentIndex--; updateUI(); } });
+  updateUI();
+});
+</script>
+
+<div><!-- Inspired heavily by the CS 161 template --><div class="syllabus-container">
+<h2 id="week-1" class="week-label">
+  
+  
+    <a href="#week-1" class="anchor-heading" aria-labelledby="week-1"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 
+    Week 1
+  
+  
+</h2>
+    
+  
+  <div class="table-wrapper"><table class="spanned-table" style="margin-bottom: 0; table-layout: fixed; width: 100%;">
+    <tbody><tr data-date="2026-08-26">
+          <td style="width:12%; vertical-align: top;">
+            Wed, Aug 26
+          </td>
+
+          <td style="width:55%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-lecture">Lecture 1</strong><a href="/fa26/lectures/01-welcome/" data-release="2026-08-26T00:00:00+00:00">
+                                    Welcome
+                                </a><a href="/fa26/assets/lec/01-Welcome.pdf" target="_blank" style="font-size: 0.85em;">(Slides)</a></div><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-discussion">Discussion 0</strong><a href="/fa26/discussions/disc00/">Getting Started</a></div><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-lab">Lab 0</strong><a href="/fa26/labs/lab00/">Getting Started (due Wed 9/2)</a></div></td>
+
+          <td style="width:33%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px;">(no videos or readings)</div></td>
+        </tr><tr data-date="2026-08-28">
+          <td style="width:12%; vertical-align: top;">
+            Fri, Aug 28
+          </td>
+
+          <td style="width:55%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-lecture">Lecture 2</strong><a href="/fa26/lectures/02-functions/" data-release="2026-08-28T00:00:00+00:00">
+                                    Functions
+                                </a><a href="/fa26/assets/lec/02-Functions.pdf" target="_blank" style="font-size: 0.85em;">(Slides)</a><a href="/fa26/assets/lec/02.py" style="font-size: 0.85em;">(Examples)</a></div><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-homework-released">Homework 1</strong><a href="/fa26/hw/hw01/">Functions (due Thu 9/3)</a></div></td>
+
+          <td style="width:33%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.4em;">
+                        <strong class="label label-reading" style="flex-shrink: 0;">Reading</strong>
+
+                        <span class="readings-list"><a href="https://composingprograms.com/3ed/getting-started/">1.1</a>, <a href="https://composingprograms.com/3ed/elements-of-programming/">1.2</a>, <a href="https://composingprograms.com/3ed/defining-new-functions/">1.3</a></span>
+                    </div><div class="syllabus-item" style="margin-bottom: 4px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.4em;">
+                        <strong class="label label-video" style="flex-shrink: 0;">Videos</strong>
+
+                        <span class="videos-list"><a href="https://www.askademia.org/compsci61a/fa26/playlists/functions">Askademia</a>, <a href="https://www.youtube.com/watch?v=gNv81_4X0uU&amp;list=PL6BsET-8jgYULSxiV2garZ0FxbnXR08MP&amp;index=1">YouTube</a></span>
+                    </div></td>
+        </tr></tbody>
+  </table></div>
+<h2 id="week-2" class="week-label">
+  
+  
+    <a href="#week-2" class="anchor-heading" aria-labelledby="week-2"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 
+    Week 2
+  
+  
+</h2>
+    
+  
+  <div class="table-wrapper"><table class="spanned-table" style="margin-bottom: 0; table-layout: fixed; width: 100%;">
+    <tbody><tr data-date="2026-08-31">
+          <td style="width:12%; vertical-align: top;">
+            Mon, Aug 31
+          </td>
+
+          <td style="width:55%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-lecture">Lecture 3</strong><a href="/fa26/lectures/03-control/" data-release="2026-08-31T00:00:00+00:00">
+                                    Control
+                                </a><a href="/fa26/assets/lec/03-Control.pdf" target="_blank" style="font-size: 0.85em;">(Slides)</a><a href="/fa26/assets/lec/03.py" style="font-size: 0.85em;">(Examples)</a></div><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-lab">Lab 1</strong><a href="/fa26/labs/lab01/">Functions &amp; Control (due Wed 9/2)</a></div></td>
+
+          <td style="width:33%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.4em;">
+                        <strong class="label label-reading" style="flex-shrink: 0;">Reading</strong>
+
+                        <span class="readings-list"><a href="https://composingprograms.com/3ed/designing-functions/">1.4</a>, <a href="https://composingprograms.com/3ed/control/">1.5</a></span>
+                    </div><div class="syllabus-item" style="margin-bottom: 4px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.4em;">
+                        <strong class="label label-video" style="flex-shrink: 0;">Videos</strong>
+
+                        <span class="videos-list"><a href="https://www.askademia.org/compsci61a/fa26/playlists/control">Askademia</a>, <a href="https://www.youtube.com/watch?v=IPec2A7j2bY&amp;list=PL6BsET-8jgYVCz97Y75GRXSWbb4sTpDIR">YouTube</a></span>
+                    </div></td>
+        </tr><tr data-date="2026-09-02">
+          <td style="width:12%; vertical-align: top;">
+            Wed, Sep 02
+          </td>
+
+          <td style="width:55%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-lecture">Lecture 4</strong><a href="/fa26/lectures/04-higher-order-functions/" data-release="2026-09-02T00:00:00+00:00">
+                                    Higher-Order Functions
+                                </a><a href="/fa26/assets/lec/04-Higher-Order_Functions.pdf" target="_blank" style="font-size: 0.85em;">(Slides)</a><a href="/fa26/assets/lec/04.py" style="font-size: 0.85em;">(Examples)</a></div><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-discussion">Discussion 1</strong><a href="/fa26/discussions/disc01/">Control, Environment Diagrams</a></div></td>
+
+          <td style="width:33%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.4em;">
+                        <strong class="label label-reading" style="flex-shrink: 0;">Reading</strong>
+
+                        <span class="readings-list"><a href="https://composingprograms.com/3ed/higher-order-functions/">1.6</a></span>
+                    </div><div class="syllabus-item" style="margin-bottom: 4px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.4em;">
+                        <strong class="label label-video" style="flex-shrink: 0;">Videos</strong>
+
+                        <span class="videos-list"><a href="https://www.askademia.org/compsci61a/fa26/playlists/higher-order-functions">Askademia</a>, <a href="https://www.youtube.com/watch?v=pveIuZT0GJE&amp;list=PL6BsET-8jgYXvcnnEX7x2_USaYug9xZFv">YouTube</a></span>
+                    </div></td>
+        </tr><tr data-date="2026-09-04">
+          <td style="width:12%; vertical-align: top;">
+            Fri, Sep 04
+          </td>
+
+          <td style="width:55%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-lecture">Lecture 5</strong><a href="/fa26/lectures/05-environments/" data-release="2026-09-04T00:00:00+00:00">
+                                    Environments
+                                </a><a href="/fa26/assets/lec/05-Environments.pdf" target="_blank" style="font-size: 0.85em;">(Slides)</a></div><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-homework-released">Homework 2</strong><a href="/fa26/hw/hw02/">Higher-Order Functions (due Thu 9/10)</a></div><div class="syllabus-item" style="margin-bottom: 8px;">
+                <strong class="label label-project">Project 1</strong><a href="/fa26/projects/hog/">The Game of Hog (due Thu 9/17; checkpoint Thu 9/10)</a></div></td>
+
+          <td style="width:33%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.4em;">
+                        <strong class="label label-video" style="flex-shrink: 0;">Videos</strong>
+
+                        <span class="videos-list"><a href="https://www.askademia.org/compsci61a/fa26/playlists/environments">Askademia</a>, <a href="https://www.youtube.com/watch?v=1P2UgdAWwYg&amp;list=PL6BsET-8jgYXTuSlJNYQS740YMCRHT79g">YouTube</a></span>
+                    </div></td>
+        </tr></tbody>
+  </table></div>
+<h2 id="week-3" class="week-label">
+  
+  
+    <a href="#week-3" class="anchor-heading" aria-labelledby="week-3"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 
+    Week 3
+  
+  
+</h2>
+    
+  
+  <div class="table-wrapper"><table class="spanned-table" style="margin-bottom: 0; table-layout: fixed; width: 100%;">
+    <tbody><tr data-date="2026-09-07">
+          <td style="width:12%; vertical-align: top;">
+            Mon, Sep 07
+          </td>
+
+          <td style="width:55%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px;"><span>Holiday</span></div></td>
+
+          <td style="width:33%; vertical-align: top;"></td>
+        </tr><tr data-date="2026-09-08">
+          <td style="width:12%; vertical-align: top;">
+            Tue, Sep 08
+          </td>
+
+          <td style="width:55%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-quiz">QUIZ 1</strong><span>Functions</span></div><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-lab">Lab 2</strong><a href="/fa26/labs/lab02/">Higher-Order Functions (due Wed 9/9)</a></div></td>
+
+          <td style="width:33%; vertical-align: top;"></td>
+        </tr><tr data-date="2026-09-09">
+          <td style="width:12%; vertical-align: top;">
+            Wed, Sep 09
+          </td>
+
+          <td style="width:55%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-lecture">Lecture 6</strong><a href="/fa26/lectures/06-abstraction/" data-release="2026-09-09T00:00:00+00:00">
+                                    Abstraction
+                                </a><a href="/fa26/assets/lec/06-Functional_Abstraction.pdf" target="_blank" style="font-size: 0.85em;">(Slides)</a><a href="/fa26/assets/lec/06.py" style="font-size: 0.85em;">(Examples)</a></div><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-discussion">Discussion 2</strong><a href="/fa26/discussions/disc02/">Environment Diagrams, Higher-Order Functions</a></div></td>
+
+          <td style="width:33%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.4em;">
+                        <strong class="label label-video" style="flex-shrink: 0;">Videos</strong>
+
+                        <span class="videos-list"><a href="https://www.askademia.org/compsci61a/fa26/playlists/functional-abstraction">Askademia</a>, <a href="https://www.youtube.com/watch?v=PKlgS5eofNY&amp;list=PL6BsET-8jgYVSwKGjsM9y1j8RQsRwtDy3">YouTube</a></span>
+                    </div></td>
+        </tr><tr data-date="2026-09-11">
+          <td style="width:12%; vertical-align: top;">
+            Fri, Sep 11
+          </td>
+
+          <td style="width:55%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-lecture">Lecture 7</strong><a href="/fa26/lectures/07-function-examples/" data-release="2026-09-11T00:00:00+00:00">
+                                    Function Examples
+                                </a><a href="/fa26/assets/lec/07-Midterm_1_Review_Part_1.pdf" target="_blank" style="font-size: 0.85em;">(Slides)</a></div></td>
+
+          <td style="width:33%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.4em;">
+                        <strong class="label label-video" style="flex-shrink: 0;">Videos</strong>
+
+                        <span class="videos-list"><a href="https://www.askademia.org/compsci61a/fa26/playlists/function-examples">Askademia</a>, <a href="https://www.youtube.com/watch?v=guc-Q1x2vAY&amp;list=PL6BsET-8jgYX6yuG9s7zO8GA1xHwHARFX">YouTube</a></span>
+                    </div></td>
+        </tr></tbody>
+  </table></div>
+<h2 id="week-4" class="week-label">
+  
+  
+    <a href="#week-4" class="anchor-heading" aria-labelledby="week-4"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 
+    Week 4
+  
+  
+</h2>
+    
+  
+  <div class="table-wrapper"><table class="spanned-table" style="margin-bottom: 0; table-layout: fixed; width: 100%;">
+    <tbody><tr data-date="2026-09-14">
+          <td style="width:12%; vertical-align: top;">
+            Mon, Sep 14
+          </td>
+
+          <td style="width:55%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 8px;"><strong class="label label-exam">
+                    Exam
+                    </strong><span>Midterm 1 (8pm-9pm)</span>
+                </div><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-lecture">Lecture 8</strong><a href="/fa26/lectures/08-midterm-1-review/" data-release="2026-09-14T00:00:00+00:00">
+                                    Midterm 1 Review
+                                </a><a href="/fa26/assets/lec/08-Midterm_1_Review_Part_2.pdf" target="_blank" style="font-size: 0.85em;">(Slides)</a><a href="/fa26/assets/lec/08.py" style="font-size: 0.85em;">(Examples)</a></div></td>
+
+          <td style="width:33%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px;">(no videos or readings)</div></td>
+        </tr><tr data-date="2026-09-16">
+          <td style="width:12%; vertical-align: top;">
+            Wed, Sep 16
+          </td>
+
+          <td style="width:55%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-lecture">Lecture 9</strong><a href="/fa26/lectures/09-recursion/" data-release="2026-09-16T00:00:00+00:00">
+                                    Recursion
+                                </a><a href="/fa26/assets/lec/09-Recursion.pdf" target="_blank" style="font-size: 0.85em;">(Slides)</a><a href="/fa26/assets/lec/09.py" style="font-size: 0.85em;">(Examples)</a></div><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-discussion">Discussion 3</strong><a href="/fa26/discussions/disc03/">Recursion</a></div></td>
+
+          <td style="width:33%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.4em;">
+                        <strong class="label label-reading" style="flex-shrink: 0;">Reading</strong>
+
+                        <span class="readings-list"><a href="https://composingprograms.com/3ed/recursive-functions/">1.7</a></span>
+                    </div><div class="syllabus-item" style="margin-bottom: 4px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.4em;">
+                        <strong class="label label-video" style="flex-shrink: 0;">Videos</strong>
+
+                        <span class="videos-list"><a href="https://www.askademia.org/compsci61a/fa26/playlists/recursion">Askademia</a>, <a href="https://www.youtube.com/watch?v=B2_8t2jyvX0&amp;list=PL6BsET-8jgYUUBHIgUAqjrMUoPCGQcYdl">YouTube</a></span>
+                    </div></td>
+        </tr><tr data-date="2026-09-18">
+          <td style="width:12%; vertical-align: top;">
+            Fri, Sep 18
+          </td>
+
+          <td style="width:55%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-lecture">Lecture 10</strong><a href="/fa26/lectures/10-tree-recursion/" data-release="2026-09-18T00:00:00+00:00">
+                                    Tree Recursion
+                                </a><a href="/fa26/assets/lec/10-Tree_Recursion.pdf" target="_blank" style="font-size: 0.85em;">(Slides)</a><a href="/fa26/assets/lec/10.py" style="font-size: 0.85em;">(Examples)</a></div><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-homework-released">Homework 3</strong><a href="/fa26/hw/hw03/">Recursion (due Thu 9/24)</a></div></td>
+
+          <td style="width:33%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.4em;">
+                        <strong class="label label-video" style="flex-shrink: 0;">Videos</strong>
+
+                        <span class="videos-list"><a href="https://www.askademia.org/compsci61a/fa26/playlists/tree-recursion">Askademia</a>, <a href="https://www.youtube.com/watch?v=VYYkJ1OLXBw&amp;list=PL6BsET-8jgYUUWPap4etQjZVWlWUeFxn0">YouTube</a></span>
+                    </div></td>
+        </tr></tbody>
+  </table></div>
+<h2 id="week-5" class="week-label">
+  
+  
+    <a href="#week-5" class="anchor-heading" aria-labelledby="week-5"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 
+    Week 5
+  
+  
+</h2>
+    
+  
+  <div class="table-wrapper"><table class="spanned-table" style="margin-bottom: 0; table-layout: fixed; width: 100%;">
+    <tbody><tr data-date="2026-09-21">
+          <td style="width:12%; vertical-align: top;">
+            Mon, Sep 21
+          </td>
+
+          <td style="width:55%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-lecture">Lecture 11</strong><a href="/fa26/lectures/11-sequences/" data-release="2026-09-21T00:00:00+00:00">
+                                    Sequences
+                                </a><a href="/fa26/assets/lec/11-Sequences.pdf" target="_blank" style="font-size: 0.85em;">(Slides)</a><a href="/fa26/assets/lec/11.py" style="font-size: 0.85em;">(Examples)</a></div><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-quiz">QUIZ 2</strong><span>Higher-Order Functions</span></div><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-lab">Lab 3</strong><a href="/fa26/labs/lab03/">Lists (due Wed 9/23)</a></div><div class="syllabus-item" style="margin-bottom: 8px;">
+                <strong class="label label-project">Project 2</strong><a href="/fa26/projects/cats/">Computer Aided Typing Software (due Fri 10/2; checkpoint Mon 9/28)</a></div></td>
+
+          <td style="width:33%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.4em;">
+                        <strong class="label label-reading" style="flex-shrink: 0;">Reading</strong>
+
+                        <span class="readings-list"><a href="https://composingprograms.com/3ed/data/">2.1</a>, <a href="https://composingprograms.com/3ed/sequences/">2.2</a></span>
+                    </div><div class="syllabus-item" style="margin-bottom: 4px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.4em;">
+                        <strong class="label label-video" style="flex-shrink: 0;">Videos</strong>
+
+                        <span class="videos-list"><a href="https://www.askademia.org/compsci61a/fa26/playlists/sequences">Askademia</a>, <a href="https://www.youtube.com/watch?v=-Q45UcQ2XJk&amp;list=PL6BsET-8jgYVfI7chdrXciKy8CP10tOcl">YouTube</a></span>
+                    </div></td>
+        </tr><tr data-date="2026-09-23">
+          <td style="width:12%; vertical-align: top;">
+            Wed, Sep 23
+          </td>
+
+          <td style="width:55%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-lecture">Lecture 12</strong><a href="/fa26/lectures/12-containers/" data-release="2026-09-23T00:00:00+00:00">
+                                    Containers
+                                </a><a href="/fa26/assets/lec/12-Containers.pdf" target="_blank" style="font-size: 0.85em;">(Slides)</a><a href="/fa26/assets/lec/12.py" style="font-size: 0.85em;">(Examples)</a></div><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-discussion">Discussion 4</strong><a href="/fa26/discussions/disc04/">Tree Recursion</a></div></td>
+
+          <td style="width:33%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.4em;">
+                        <strong class="label label-video" style="flex-shrink: 0;">Videos</strong>
+
+                        <span class="videos-list"><a href="https://www.askademia.org/compsci61a/fa26/playlists/containers">Askademia</a>, <a href="https://www.youtube.com/watch?v=aSqOiUZg7kQ&amp;list=PL6BsET-8jgYW50w7isVJS3YumstvFX1LY">YouTube</a></span>
+                    </div></td>
+        </tr><tr data-date="2026-09-25">
+          <td style="width:12%; vertical-align: top;">
+            Fri, Sep 25
+          </td>
+
+          <td style="width:55%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-lecture">Lecture 13</strong><a href="/fa26/lectures/13-objects/" data-release="2026-09-25T00:00:00+00:00">
+                                    Objects
+                                </a><a href="/fa26/assets/lec/13-Objects.pdf" target="_blank" style="font-size: 0.85em;">(Slides)</a><a href="/fa26/assets/lec/13.py" style="font-size: 0.85em;">(Examples)</a></div></td>
+
+          <td style="width:33%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.4em;">
+                        <strong class="label label-reading" style="flex-shrink: 0;">Reading</strong>
+
+                        <span class="readings-list"><a href="https://composingprograms.com/3ed/compound-data/">2.3</a></span>
+                    </div><div class="syllabus-item" style="margin-bottom: 4px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.4em;">
+                        <strong class="label label-video" style="flex-shrink: 0;">Videos</strong>
+
+                        <span class="videos-list"><a href="https://www.askademia.org/compsci61a/fa26/playlists/objects">Askademia</a>, <a href="https://www.youtube.com/watch?v=Q-CewobDFZM&amp;list=PLF3WGnKY88iQ">YouTube</a></span>
+                    </div></td>
+        </tr></tbody>
+  </table></div>
+<h2 id="week-6" class="week-label">
+  
+  
+    <a href="#week-6" class="anchor-heading" aria-labelledby="week-6"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 
+    Week 6
+  
+  
+</h2>
+    
+  
+  <div class="table-wrapper"><table class="spanned-table" style="margin-bottom: 0; table-layout: fixed; width: 100%;">
+    <tbody><tr data-date="2026-09-28">
+          <td style="width:12%; vertical-align: top;">
+            Mon, Sep 28
+          </td>
+
+          <td style="width:55%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-lecture">Lecture 14</strong><a href="/fa26/lectures/14-linked-lists/" data-release="2026-09-28T00:00:00+00:00">
+                                    Linked Lists
+                                </a><a href="/fa26/assets/lec/14-Linked_Lists.pdf" target="_blank" style="font-size: 0.85em;">(Slides)</a><a href="/fa26/assets/lec/14.py" style="font-size: 0.85em;">(Examples)</a></div><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-quiz">QUIZ 3</strong><span>Recursion</span></div><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-lab">Lab 4</strong><a href="/fa26/labs/lab04/">Linked Lists (due Wed 9/30)</a></div><div class="syllabus-item" style="margin-bottom: 8px;">
+                <strong class="label label-project">Contest</strong><a href="/fa26/projects/hog_contest/">Hog Strategy Contest (Optional) (due Mon 10/12)</a></div></td>
+
+          <td style="width:33%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.4em;">
+                        <strong class="label label-video" style="flex-shrink: 0;">Videos</strong>
+
+                        <span class="videos-list"><a href="https://www.askademia.org/compsci61a/fa26/playlists/linked-lists">Askademia</a>, <a href="https://www.youtube.com/watch?v=LbqHl278hcQ&amp;list=PLO9sS0wuGDK0">YouTube</a></span>
+                    </div></td>
+        </tr><tr data-date="2026-09-30">
+          <td style="width:12%; vertical-align: top;">
+            Wed, Sep 30
+          </td>
+
+          <td style="width:55%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-lecture">Lecture 15</strong><a href="/fa26/lectures/15-trees/" data-release="2026-09-30T00:00:00+00:00">
+                                    Trees
+                                </a><a href="/fa26/assets/lec/15-Trees.pdf" target="_blank" style="font-size: 0.85em;">(Slides)</a><a href="/fa26/assets/lec/15.py" style="font-size: 0.85em;">(Examples)</a></div><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-discussion">Discussion 5</strong><a href="/fa26/discussions/disc05/">Trees</a></div></td>
+
+          <td style="width:33%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.4em;">
+                        <strong class="label label-video" style="flex-shrink: 0;">Videos</strong>
+
+                        <span class="videos-list"><a href="https://www.askademia.org/compsci61a/fa26/playlists/trees">Askademia</a>, <a href="https://www.youtube.com/watch?v=pTPDmMH9dbs&amp;list=PLCWEE1T0BmmA">YouTube</a></span>
+                    </div></td>
+        </tr><tr data-date="2026-10-02">
+          <td style="width:12%; vertical-align: top;">
+            Fri, Oct 02
+          </td>
+
+          <td style="width:55%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-lecture">Lecture 16</strong><a href="/fa26/lectures/16-midterm-1-review/" data-release="2026-10-02T00:00:00+00:00">
+                                    Midterm 2 Review
+                                </a><a href="/fa26/assets/lec/16-Midterm_2_Review.pdf" target="_blank" style="font-size: 0.85em;">(Slides)</a></div><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-homework-released">Homework 4</strong><a href="/fa26/hw/hw04/">Recursive Data (due Thu 10/8)</a></div></td>
+
+          <td style="width:33%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px;">(no videos or readings)</div></td>
+        </tr></tbody>
+  </table></div>
+<h2 id="week-7" class="week-label">
+  
+  
+    <a href="#week-7" class="anchor-heading" aria-labelledby="week-7"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 
+    Week 7
+  
+  
+</h2>
+    
+  
+  <div class="table-wrapper"><table class="spanned-table" style="margin-bottom: 0; table-layout: fixed; width: 100%;">
+    <tbody><tr data-date="2026-10-05">
+          <td style="width:12%; vertical-align: top;">
+            Mon, Oct 05
+          </td>
+
+          <td style="width:55%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 8px;"><strong class="label label-exam">
+                    Exam
+                    </strong><span>Midterm 2 (in the CBTF, Mon 10/5 - Fri 10/9)</span>
+                </div><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-lecture">Lecture 17</strong><a href="/fa26/lectures/17-problem-solving/" data-release="2026-10-05T00:00:00+00:00">
+                                    Problem Solving
+                                </a><a href="/fa26/assets/lec/17-Problem_Solving.pdf" target="_blank" style="font-size: 0.85em;">(Slides)</a><a href="/fa26/assets/lec/17.py" style="font-size: 0.85em;">(Examples)</a></div><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-lab">Lab 5</strong><a href="/fa26/labs/lab05/">Trees (due Wed 10/7)</a></div></td>
+
+          <td style="width:33%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px;">(no videos or readings)</div></td>
+        </tr><tr data-date="2026-10-07">
+          <td style="width:12%; vertical-align: top;">
+            Wed, Oct 07
+          </td>
+
+          <td style="width:55%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-lecture">Lecture 18</strong><a href="/fa26/lectures/18-mutation/" data-release="2026-10-07T00:00:00+00:00">
+                                    Mutation
+                                </a><a href="/fa26/assets/lec/18-Mutation.pdf" target="_blank" style="font-size: 0.85em;">(Slides)</a></div></td>
+
+          <td style="width:33%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.4em;">
+                        <strong class="label label-reading" style="flex-shrink: 0;">Reading</strong>
+
+                        <span class="readings-list"><a href="https://composingprograms.com/3ed/mutable-data/">2.4</a></span>
+                    </div><div class="syllabus-item" style="margin-bottom: 4px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.4em;">
+                        <strong class="label label-video" style="flex-shrink: 0;">Videos</strong>
+
+                        <span class="videos-list"><a href="https://www.askademia.org/compsci61a/fa26/playlists/mutation">Askademia</a>, <a href="https://www.youtube.com/watch?v=qwO1AMKpKDY&amp;list=PLPrA7aKz8SYg">YouTube</a></span>
+                    </div></td>
+        </tr><tr data-date="2026-10-09">
+          <td style="width:12%; vertical-align: top;">
+            Fri, Oct 09
+          </td>
+
+          <td style="width:55%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-lecture">Lecture 19</strong><a href="/fa26/lectures/19-classes/" data-release="2026-10-09T00:00:00+00:00">
+                                    Classes
+                                </a><a href="/fa26/assets/lec/19-Classes.pdf" target="_blank" style="font-size: 0.85em;">(Slides)</a><a href="/fa26/assets/lec/19.py" style="font-size: 0.85em;">(Examples)</a></div><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-homework-released">Homework 5</strong><a href="/fa26/hw/hw05/">List Mutation (due Thu 10/15)</a></div></td>
+
+          <td style="width:33%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.4em;">
+                        <strong class="label label-reading" style="flex-shrink: 0;">Reading</strong>
+
+                        <span class="readings-list"><a href="https://composingprograms.com/3ed/object-oriented-programming/">2.5</a></span>
+                    </div><div class="syllabus-item" style="margin-bottom: 4px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.4em;">
+                        <strong class="label label-video" style="flex-shrink: 0;">Videos</strong>
+
+                        <span class="videos-list"><a href="https://www.askademia.org/compsci61a/fa26/playlists/classes">Askademia</a>, <a href="https://www.youtube.com/watch?v=XdRZkeCRXs4&amp;list=PL6BsET-8jgYVz2dLlWRsktOrtqO8wWRsy">YouTube</a></span>
+                    </div></td>
+        </tr></tbody>
+  </table></div>
+<h2 id="week-8" class="week-label">
+  
+  
+    <a href="#week-8" class="anchor-heading" aria-labelledby="week-8"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 
+    Week 8
+  
+  
+</h2>
+    
+  
+  <div class="table-wrapper"><table class="spanned-table" style="margin-bottom: 0; table-layout: fixed; width: 100%;">
+    <tbody><tr data-date="2026-10-12">
+          <td style="width:12%; vertical-align: top;">
+            Mon, Oct 12
+          </td>
+
+          <td style="width:55%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-lecture">Lecture 20</strong><a href="/fa26/lectures/20-attributes/" data-release="2026-10-12T00:00:00+00:00">
+                                    Attributes
+                                </a><a href="/fa26/assets/lec/20-Attributes.pdf" target="_blank" style="font-size: 0.85em;">(Slides)</a><a href="/fa26/assets/lec/20.py" style="font-size: 0.85em;">(Examples)</a></div><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-quiz">QUIZ 4</strong><span>Recursive Data</span></div><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-lab">Lab 6</strong><a href="/fa26/labs/lab06/">Mutation (due Wed 10/14)</a></div><div class="syllabus-item" style="margin-bottom: 8px;">
+                <strong class="label label-project">Project 3</strong><a href="/fa26/projects/ants/">Ants Vs. SomeBees (due Fri 10/23; checkpoint 1 Fri 10/16; checkpoint 2 Wed 10/21)</a></div></td>
+
+          <td style="width:33%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.4em;">
+                        <strong class="label label-video" style="flex-shrink: 0;">Videos</strong>
+
+                        <span class="videos-list"><a href="https://www.askademia.org/compsci61a/fa26/playlists/attributes">Askademia</a>, <a href="https://www.youtube.com/watch?v=mimP7cNrSHA&amp;list=PL6BsET-8jgYVhCKr4EHUE9mw9kcH7Kg7Y">YouTube</a></span>
+                    </div></td>
+        </tr><tr data-date="2026-10-14">
+          <td style="width:12%; vertical-align: top;">
+            Wed, Oct 14
+          </td>
+
+          <td style="width:55%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-lecture">Lecture 21</strong><a href="/fa26/lectures/21-inheritance/" data-release="2026-10-14T00:00:00+00:00">
+                                    Inheritance
+                                </a><a href="/fa26/assets/lec/21-Inheritance.pdf" target="_blank" style="font-size: 0.85em;">(Slides)</a><a href="/fa26/assets/lec/21.py" style="font-size: 0.85em;">(Examples)</a></div><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-discussion">Discussion 6</strong><a href="/fa26/discussions/disc06/">Classes</a></div></td>
+
+          <td style="width:33%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.4em;">
+                        <strong class="label label-video" style="flex-shrink: 0;">Videos</strong>
+
+                        <span class="videos-list"><a href="https://www.askademia.org/compsci61a/fa26/playlists/inheritance">Askademia</a>, <a href="https://www.youtube.com/watch?v=Bqpe1iyq5vE&amp;list=PLH902kY1ixw8">YouTube</a></span>
+                    </div></td>
+        </tr><tr data-date="2026-10-16">
+          <td style="width:12%; vertical-align: top;">
+            Fri, Oct 16
+          </td>
+
+          <td style="width:55%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-lecture">Lecture 22</strong><a href="/fa26/lectures/22-iterators/" data-release="2026-10-16T00:00:00+00:00">
+                                    Iterators
+                                </a><a href="/fa26/assets/lec/22-Iterators.pdf" target="_blank" style="font-size: 0.85em;">(Slides)</a><a href="/fa26/assets/lec/22.py" style="font-size: 0.85em;">(Examples)</a></div><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-homework-released">Homework 6</strong><a href="/fa26/hw/hw06/">Classes (due Thu 10/22)</a></div></td>
+
+          <td style="width:33%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.4em;">
+                        <strong class="label label-reading" style="flex-shrink: 0;">Reading</strong>
+
+                        <span class="readings-list"><a href="https://composingprograms.com/3ed/lazy-evaluation/">2.8</a></span>
+                    </div><div class="syllabus-item" style="margin-bottom: 4px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.4em;">
+                        <strong class="label label-video" style="flex-shrink: 0;">Videos</strong>
+
+                        <span class="videos-list"><a href="https://www.askademia.org/compsci61a/fa26/playlists/iterators">Askademia</a>, <a href="https://www.youtube.com/watch?v=On-kFyFp8HY&amp;list=PL6BsET-8jgYW7stiut93PHxGP6_QgBzVQ">YouTube</a></span>
+                    </div></td>
+        </tr></tbody>
+  </table></div>
+<h2 id="week-9" class="week-label">
+  
+  
+    <a href="#week-9" class="anchor-heading" aria-labelledby="week-9"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 
+    Week 9
+  
+  
+</h2>
+    
+  
+  <div class="table-wrapper"><table class="spanned-table" style="margin-bottom: 0; table-layout: fixed; width: 100%;">
+    <tbody><tr data-date="2026-10-19">
+          <td style="width:12%; vertical-align: top;">
+            Mon, Oct 19
+          </td>
+
+          <td style="width:55%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-lecture">Lecture 23</strong><a href="/fa26/lectures/23-generators/" data-release="2026-10-19T00:00:00+00:00">
+                                    Generators
+                                </a><a href="/fa26/assets/lec/23-Generators.pdf" target="_blank" style="font-size: 0.85em;">(Slides)</a><a href="/fa26/assets/lec/23.py" style="font-size: 0.85em;">(Examples)</a></div><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-quiz">QUIZ 5</strong><span>Mutation</span></div><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-lab">Lab 7</strong><a href="/fa26/labs/lab07/">Iterators and Generators (due Wed 10/21)</a></div></td>
+
+          <td style="width:33%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.4em;">
+                        <strong class="label label-video" style="flex-shrink: 0;">Videos</strong>
+
+                        <span class="videos-list"><a href="https://www.askademia.org/compsci61a/fa26/playlists/generators">Askademia</a>, <a href="https://www.youtube.com/watch?v=DyXPnQuaa0w&amp;list=PL6BsET-8jgYXnY-7vDJXIv2N5xW98rJTZ">YouTube</a></span>
+                    </div></td>
+        </tr><tr data-date="2026-10-21">
+          <td style="width:12%; vertical-align: top;">
+            Wed, Oct 21
+          </td>
+
+          <td style="width:55%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-lecture">Lecture 24</strong><a href="/fa26/lectures/24-efficiency/" data-release="2026-10-21T00:00:00+00:00">
+                                    Efficiency
+                                </a><a href="/fa26/assets/lec/24-Efficiency.pdf" target="_blank" style="font-size: 0.85em;">(Slides)</a><a href="/fa26/assets/lec/24.py" style="font-size: 0.85em;">(Examples)</a></div><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-discussion">Discussion 7</strong><a href="/fa26/discussions/disc07/">Generators</a></div></td>
+
+          <td style="width:33%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.4em;">
+                        <strong class="label label-reading" style="flex-shrink: 0;">Reading</strong>
+
+                        <span class="readings-list"><a href="https://composingprograms.com/3ed/efficiency/">2.9</a></span>
+                    </div><div class="syllabus-item" style="margin-bottom: 4px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.4em;">
+                        <strong class="label label-video" style="flex-shrink: 0;">Videos</strong>
+
+                        <span class="videos-list"><a href="https://www.askademia.org/compsci61a/fa26/playlists/efficiency">Askademia</a>, <a href="https://www.youtube.com/watch?v=DWhsOSHjY98&amp;list=PLEIWw8-Yt9yo">YouTube</a></span>
+                    </div></td>
+        </tr><tr data-date="2026-10-23">
+          <td style="width:12%; vertical-align: top;">
+            Fri, Oct 23
+          </td>
+
+          <td style="width:55%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-lecture">Lecture 25</strong><a href="/fa26/lectures/25-object-examples/" data-release="2026-10-23T00:00:00+00:00">
+                                    Object Examples
+                                </a><a href="/fa26/assets/lec/25-Data_Examples.pdf" target="_blank" style="font-size: 0.85em;">(Slides)</a><a href="/fa26/assets/lec/25.py" style="font-size: 0.85em;">(Examples)</a></div></td>
+
+          <td style="width:33%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.4em;">
+                        <strong class="label label-video" style="flex-shrink: 0;">Videos</strong>
+
+                        <span class="videos-list"><a href="https://www.askademia.org/compsci61a/fa26/playlists/object-examples">Askademia</a>, <a href="https://www.youtube.com/watch?v=tpfpNR3u4zk&amp;list=PLKBLCkthVkYU">YouTube</a></span>
+                    </div></td>
+        </tr></tbody>
+  </table></div>
+<h2 id="week-10" class="week-label">
+  
+  
+    <a href="#week-10" class="anchor-heading" aria-labelledby="week-10"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 
+    Week 10
+  
+  
+</h2>
+    
+  
+  <div class="table-wrapper"><table class="spanned-table" style="margin-bottom: 0; table-layout: fixed; width: 100%;">
+    <tbody><tr data-date="2026-10-26">
+          <td style="width:12%; vertical-align: top;">
+            Mon, Oct 26
+          </td>
+
+          <td style="width:55%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-lecture">Lecture 26</strong><a href="/fa26/lectures/26-midterm-3-review/" data-release="2026-10-26T00:00:00+00:00">
+                                    Midterm 3 Review
+                                </a><a href="/fa26/assets/lec/26-Midterm_3_Review.pdf" target="_blank" style="font-size: 0.85em;">(Slides)</a><a href="/fa26/assets/lec/26.py" style="font-size: 0.85em;">(Examples)</a></div></td>
+
+          <td style="width:33%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px;">(no videos or readings)</div></td>
+        </tr><tr data-date="2026-10-27">
+          <td style="width:12%; vertical-align: top;">
+            Tue, Oct 27
+          </td>
+
+          <td style="width:55%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 8px;"><strong class="label label-exam">
+                    Exam
+                    </strong><span>Midterm 3 (8pm-10pm)</span>
+                </div></td>
+
+          <td style="width:33%; vertical-align: top;"></td>
+        </tr><tr data-date="2026-10-28">
+          <td style="width:12%; vertical-align: top;">
+            Wed, Oct 28
+          </td>
+
+          <td style="width:55%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-lecture">Lecture 27</strong><a href="/fa26/lectures/27-functional-programming/" data-release="2026-10-28T00:00:00+00:00">
+                                    Functional Programming
+                                </a><a href="/fa26/assets/lec/27-Functional_Programming.pdf" target="_blank" style="font-size: 0.85em;">(Slides)</a><a href="https://playground.gleam.run/#N4IgbgpgTgzglgewHYgFwEYA0IDGyAuES+aIcAtgA4JT4AEA5gDYQCG5A9HMQDpJ+UArgCM6AMyR1yrbgAoAlHWB86dCDgAWCcaxz5ZAVnkq1m7QBMIMHFDjCIs9ACZjk01qmsA1hAD6rc0soWQBmeVkAFldVdQ88cmFuBydMOhDUiNSJWQAPVIBPRWA6HLoAKjp8ugBfaPdtGEFyXzE4WHxfJEM62O0xXQ78GSZuk17xO0MABldqvj4JHT1ZJCKTHFYYCDpJZTdVKboAWgA+OnQTVV9js8kK/uXJI/O6uaQ3hclLa1t7FdQ6ABJYiKU50ADK+FsSAYShM3HwADp8AhfDAodwGCs6gAeM48EB0OAwOgEkx4ugbLY7OH7OjXOBiGk4uiHMEEpAQBisfBwSBkuls/EgABe0AQAtUqnQN1JIGQEElUqcdAAPmk1XQIrKCTBpEwmEqrjqQExWFAGIqQCY3h8kItpD5/IFoP8gSDZdlgfhQWdvbTVNkvEUaQBqOheGp8O2LeKJTm5AHegpJ4ipEWp/BZAFetPun2y72+/MB8SyMS5ArydOzeb2ySNZqtdqdbGlxstKAIcgrVJYVm1/j1ugdsRdntIVJeVIooZMNZuKnbSO3UuqAAqUEE2zBs9YhrpADF99SwaPx72I3Rw/290xrxHXtG64sHoNhm29oGBr44IRgpOLzPkOr4/n+rqAZQXbmIIegLqoS40l+UpCnQUEIDBeiXPSnpgf+KzHOcqR3Gh0GwT6NrAZ8EzCJ+JitMIv74f2UzEYO1EMUxrpQRAYCpDgghQFAqTohAlAwPBlKbNsoniWurKygJQnYdcYKceBwRKcJpG8Q+WkiYQcnPOgT7vHwIDVEAA" style="font-size: 0.85em;">(Examples)</a></div><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-discussion">Discussion 8</strong><a href="/fa26/discussions/disc08/">Gleam</a></div></td>
+
+          <td style="width:33%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.4em;">
+                        <strong class="label label-reading" style="flex-shrink: 0;">Reading</strong>
+
+                        <span class="readings-list"><a href="https://composingprograms.com/3ed/interpreting-computer-programs/">3.1</a>, <a href="https://composingprograms.com/3ed/functional-programming/">3.2</a>, <a href="https://composingprograms.com/3ed/gleam-functions-and-control/">Appendix</a></span>
+                    </div><div class="syllabus-item" style="margin-bottom: 4px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.4em;">
+                        <strong class="label label-video" style="flex-shrink: 0;">Videos</strong>
+
+                        <span class="videos-list"><a href="https://www.youtube.com/watch?v=6kL4Hf4tMOg&amp;list=PLae30RgoM-C4">YouTube</a></span>
+                    </div></td>
+        </tr><tr data-date="2026-10-30">
+          <td style="width:12%; vertical-align: top;">
+            Fri, Oct 30
+          </td>
+
+          <td style="width:55%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-lecture">Lecture 28</strong><a href="/fa26/lectures/28-algebraic-data-types/" data-release="2026-10-30T00:00:00+00:00">
+                                    Algebraic Data Types
+                                </a><a href="/fa26/assets/lec/28-Algebraic_Data_Types.pdf" target="_blank" style="font-size: 0.85em;">(Slides)</a><a href="https://playground.gleam.run/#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" style="font-size: 0.85em;">(Examples)</a></div><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-homework-released">Homework 7</strong><a href="/fa26/hw/hw07/">Gleam (due Thu 11/5)</a></div></td>
+
+          <td style="width:33%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.4em;">
+                        <strong class="label label-reading" style="flex-shrink: 0;">Reading</strong>
+
+                        <span class="readings-list"><a href="https://composingprograms.com/3ed/gleam-lists-and-data/">Appendix</a></span>
+                    </div><div class="syllabus-item" style="margin-bottom: 4px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.4em;">
+                        <strong class="label label-video" style="flex-shrink: 0;">Videos</strong>
+
+                        <span class="videos-list"><a href="https://www.youtube.com/watch?v=ANuCSNT9Iq0&amp;list=PLZnD6lXEx3MI">YouTube</a></span>
+                    </div></td>
+        </tr></tbody>
+  </table></div>
+<h2 id="week-11" class="week-label">
+  
+  
+    <a href="#week-11" class="anchor-heading" aria-labelledby="week-11"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 
+    Week 11
+  
+  
+</h2>
+    
+  
+  <div class="table-wrapper"><table class="spanned-table" style="margin-bottom: 0; table-layout: fixed; width: 100%;">
+    <tbody><tr data-date="2026-11-02">
+          <td style="width:12%; vertical-align: top;">
+            Mon, Nov 02
+          </td>
+
+          <td style="width:55%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-lecture">Lecture 29</strong><a href="/fa26/lectures/29-immutable-data/" data-release="2026-11-02T00:00:00+00:00">
+                                    Immutable Data
+                                </a><a href="/fa26/assets/lec/29-Immutable-Data.pdf" target="_blank" style="font-size: 0.85em;">(Slides)</a><a href="https://playground.gleam.run/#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" style="font-size: 0.85em;">(Examples)</a></div><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-lab">Lab 8</strong><a href="/fa26/labs/lab08/">Gleam Lists (due Wed 11/4)</a></div></td>
+
+          <td style="width:33%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.4em;">
+                        <strong class="label label-video" style="flex-shrink: 0;">Videos</strong>
+
+                        <span class="videos-list"><a href="https://www.youtube.com/watch?v=8RqnvcHEsW4&amp;list=PLFUbuZx7kyQU">YouTube</a></span>
+                    </div></td>
+        </tr><tr data-date="2026-11-04">
+          <td style="width:12%; vertical-align: top;">
+            Wed, Nov 04
+          </td>
+
+          <td style="width:55%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-lecture">Lecture 30</strong><a href="/fa26/lectures/30-interpreters/" data-release="2026-11-04T00:00:00+00:00">
+                                    Interpreters
+                                </a><a href="/fa26/assets/lec/30-Interpreters.pdf" target="_blank" style="font-size: 0.85em;">(Slides)</a><a href="https://composingprograms.com/3ed/parse/" target="_blank" style="font-size: 0.85em;">(parse demo)</a><a href="https://composingprograms.com/3ed/eval/" target="_blank" style="font-size: 0.85em;">(eval demo)</a></div><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-discussion">Discussion 9</strong><a href="/fa26/discussions/disc09/">Gleam Data</a></div></td>
+
+          <td style="width:33%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.4em;">
+                        <strong class="label label-video" style="flex-shrink: 0;">Videos</strong>
+
+                        <span class="videos-list"><a href="https://www.youtube.com/watch?v=eWdsyVIALQ8&amp;list=PLTyzwiLR_TYg">YouTube</a></span>
+                    </div></td>
+        </tr><tr data-date="2026-11-05">
+          <td style="width:12%; vertical-align: top;">
+            Thu, Nov 05
+          </td>
+
+          <td style="width:55%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 8px;"><strong class="label label-exam">
+                    Exam
+                    </strong><span>Midterm 2 Retake (in the CBTF, Thu 11/5 and Fri 11/6)</span>
+                </div></td>
+
+          <td style="width:33%; vertical-align: top;"></td>
+        </tr><tr data-date="2026-11-06">
+          <td style="width:12%; vertical-align: top;">
+            Fri, Nov 06
+          </td>
+
+          <td style="width:55%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-lecture">Lecture 31</strong><span>No Lecture (just videos)</span></div><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-homework-released">Homework 8</strong><a href="/fa26/hw/hw08/">Interpreters (due Thu 11/12)</a></div><div class="syllabus-item" style="margin-bottom: 8px;">
+                <strong class="label label-project">Project 4</strong><a href="/fa26/projects/animator/">Animator (due Wed 12/2; checkpoint 1 Thu 11/19; checkpoint 2 Tue 11/24)</a></div><div class="syllabus-item" style="margin-bottom: 8px;">
+                <strong class="label label-project">Project 4</strong><a href="/fa26/projects/animator-ts/">Animator (TypeScript) (due Wed 12/2; checkpoint 1 Thu 11/19; checkpoint 2 Tue 11/24)</a></div></td>
+
+          <td style="width:33%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.4em;">
+                        <strong class="label label-video" style="flex-shrink: 0;">Videos</strong>
+
+                        <span class="videos-list"><a href="https://www.youtube.com/watch?v=tFLi66qb6eQ&amp;list=PLNsquWje5Nps">YouTube</a></span>
+                    </div></td>
+        </tr></tbody>
+  </table></div>
+<h2 id="week-12" class="week-label">
+  
+  
+    <a href="#week-12" class="anchor-heading" aria-labelledby="week-12"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 
+    Week 12
+  
+  
+</h2>
+    
+  
+  <div class="table-wrapper"><table class="spanned-table" style="margin-bottom: 0; table-layout: fixed; width: 100%;">
+    <tbody><tr data-date="2026-11-09">
+          <td style="width:12%; vertical-align: top;">
+            Mon, Nov 09
+          </td>
+
+          <td style="width:55%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-lecture">Lecture 32</strong><a href="/fa26/lectures/32-browsers/" data-release="2026-11-09T00:00:00+00:00">
+                                    Browsers
+                                </a><a href="/fa26/assets/lec/32-Browsers.pdf" target="_blank" style="font-size: 0.85em;">(Slides)</a><a href="https://cs61a.org/fa26/examples/make_change/" target="_blank" style="font-size: 0.85em;">(make_change)</a><a href="https://cs61a.org/fa26/examples/hog_gui/" target="_blank" style="font-size: 0.85em;">(hog_gui)</a></div><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-quiz">QUIZ 6</strong><span>Gleam Data</span></div><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-lab">Lab 9</strong><a href="/fa26/labs/lab09/">Web Applications (due Wed 11/11)</a></div></td>
+
+          <td style="width:33%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.4em;">
+                        <strong class="label label-video" style="flex-shrink: 0;">Videos</strong>
+
+                        <span class="videos-list"><a href="https://www.youtube.com/watch?v=F14KIs5T_Kw&amp;list=PLfjnIJLIo0e4">YouTube</a></span>
+                    </div></td>
+        </tr><tr data-date="2026-11-11">
+          <td style="width:12%; vertical-align: top;">
+            Wed, Nov 11
+          </td>
+
+          <td style="width:55%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px;"><span>Holiday</span></div><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-discussion">Discussion 10</strong><a href="/fa26/discussions/disc10/">Interpreters</a></div></td>
+
+          <td style="width:33%; vertical-align: top;"></td>
+        </tr><tr data-date="2026-11-13">
+          <td style="width:12%; vertical-align: top;">
+            Fri, Nov 13
+          </td>
+
+          <td style="width:55%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-lecture">Lecture 33</strong><a href="/fa26/lectures/33-applications/" data-release="2026-11-13T00:00:00+00:00">
+                                    Applications
+                                </a><a href="/fa26/assets/lec/33-Applications.pdf" target="_blank" style="font-size: 0.85em;">(Slides)</a><a href="/fa26/assets/lec/33.txt" target="_blank" style="font-size: 0.85em;">(33.txt)</a></div></td>
+
+          <td style="width:33%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px;">(no videos or readings)</div></td>
+        </tr></tbody>
+  </table></div>
+<h2 id="week-13" class="week-label">
+  
+  
+    <a href="#week-13" class="anchor-heading" aria-labelledby="week-13"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 
+    Week 13
+  
+  
+</h2>
+    
+  
+  <div class="table-wrapper"><table class="spanned-table" style="margin-bottom: 0; table-layout: fixed; width: 100%;">
+    <tbody><tr data-date="2026-11-16">
+          <td style="width:12%; vertical-align: top;">
+            Mon, Nov 16
+          </td>
+
+          <td style="width:55%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-lecture">Lecture 34</strong><a href="/fa26/lectures/34-sql/" data-release="2026-11-16T00:00:00+00:00">
+                                    SQL
+                                </a><a href="/fa26/assets/lec/34-SQL.pdf" target="_blank" style="font-size: 0.85em;">(Slides)</a><a href="https://cs61a.org/assets/db/imdb1000.db" target="_blank" style="font-size: 0.85em;">(imdb.db)</a></div><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-quiz">QUIZ 7</strong><span>Interpreters</span></div><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-lab">Lab 10</strong><a href="/fa26/labs/lab10/">SQL (due Wed 11/18)</a></div></td>
+
+          <td style="width:33%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.4em;">
+                        <strong class="label label-video" style="flex-shrink: 0;">Videos</strong>
+
+                        <span class="videos-list"><a href="https://www.youtube.com/watch?v=lombSNkvRR4&amp;list=PL6BsET-8jgYXiGEfLQkDfkGOBqOfb_up7">YouTube</a></span>
+                    </div></td>
+        </tr><tr data-date="2026-11-18">
+          <td style="width:12%; vertical-align: top;">
+            Wed, Nov 18
+          </td>
+
+          <td style="width:55%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-lecture">Lecture 35</strong><a href="/fa26/lectures/35-tables/" data-release="2026-11-18T00:00:00+00:00">
+                                    Tables
+                                </a><a href="/fa26/assets/lec/35-Tables.pdf" target="_blank" style="font-size: 0.85em;">(Slides)</a><a href="https://cs61a.org/assets/db/imdb1000.db" target="_blank" style="font-size: 0.85em;">(imdb.db)</a></div><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-discussion">Discussion 11</strong><a href="/fa26/discussions/disc11/">SQL</a></div></td>
+
+          <td style="width:33%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.4em;">
+                        <strong class="label label-video" style="flex-shrink: 0;">Videos</strong>
+
+                        <span class="videos-list"><a href="https://www.youtube.com/watch?v=iVhtiPdOSOU&amp;list=PL6BsET-8jgYXDgyR3XJj9T8XS5nDp2nt6">YouTube</a></span>
+                    </div></td>
+        </tr><tr data-date="2026-11-20">
+          <td style="width:12%; vertical-align: top;">
+            Fri, Nov 20
+          </td>
+
+          <td style="width:55%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-lecture">Lecture 36</strong><a href="/fa26/lectures/36-aggregation/" data-release="2026-11-20T00:00:00+00:00">
+                                    Aggregation
+                                </a><a href="/fa26/assets/lec/36-Aggregation.pdf" target="_blank" style="font-size: 0.85em;">(Slides)</a><a href="https://cs61a.org/assets/db/imdb1000.db" target="_blank" style="font-size: 0.85em;">(imdb.db)</a></div><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-homework-released">Homework 9</strong><a href="/fa26/hw/hw09/">SQL (due Sun 11/29)</a></div></td>
+
+          <td style="width:33%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.4em;">
+                        <strong class="label label-video" style="flex-shrink: 0;">Videos</strong>
+
+                        <span class="videos-list"><a href="https://www.youtube.com/watch?v=gkAZMbzO5L8&amp;list=PL6BsET-8jgYXazaYcmadXIjJApjL-DFET">YouTube</a></span>
+                    </div></td>
+        </tr></tbody>
+  </table></div>
+<h2 id="week-14" class="week-label">
+  
+  
+    <a href="#week-14" class="anchor-heading" aria-labelledby="week-14"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 
+    Week 14
+  
+  
+</h2>
+    
+  
+  <div class="table-wrapper"><table class="spanned-table" style="margin-bottom: 0; table-layout: fixed; width: 100%;">
+    <tbody><tr data-date="2026-11-23">
+          <td style="width:12%; vertical-align: top;">
+            Mon, Nov 23
+          </td>
+
+          <td style="width:55%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-lecture">Lecture 37</strong><a href="/fa26/lectures/37-databases/" data-release="2026-11-23T00:00:00+00:00">
+                                    Databases
+                                </a><a href="/fa26/assets/lec/37-Databases.pdf" target="_blank" style="font-size: 0.85em;">(Slides)</a><a href="/fa26/assets/lec/37.py" style="font-size: 0.85em;">(Examples)</a></div></td>
+
+          <td style="width:33%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.4em;">
+                        <strong class="label label-video" style="flex-shrink: 0;">Videos</strong>
+
+                        <span class="videos-list"><a href="https://www.youtube.com/watch?v=f-Q4rWimfVg&amp;list=PL6BsET-8jgYVQApYDUVHMAUXq_ZwN2UDc">YouTube</a></span>
+                    </div></td>
+        </tr><tr data-date="2026-11-25">
+          <td style="width:12%; vertical-align: top;">
+            Wed, Nov 25
+          </td>
+
+          <td style="width:55%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px;"><span>Holiday</span></div></td>
+
+          <td style="width:33%; vertical-align: top;"></td>
+        </tr><tr data-date="2026-11-27">
+          <td style="width:12%; vertical-align: top;">
+            Fri, Nov 27
+          </td>
+
+          <td style="width:55%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px;"><span>Holiday</span></div></td>
+
+          <td style="width:33%; vertical-align: top;"></td>
+        </tr></tbody>
+  </table></div>
+<h2 id="week-15" class="week-label">
+  
+  
+    <a href="#week-15" class="anchor-heading" aria-labelledby="week-15"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a> 
+    Week 15
+  
+  
+</h2>
+    
+  
+  <div class="table-wrapper"><table class="spanned-table" style="margin-bottom: 0; table-layout: fixed; width: 100%;">
+    <tbody><tr data-date="2026-11-30">
+          <td style="width:12%; vertical-align: top;">
+            Mon, Nov 30
+          </td>
+
+          <td style="width:55%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-lecture">Lecture 38</strong><a href="/fa26/lectures/38-search/" data-release="2026-11-30T00:00:00+00:00">
+                                    Search
+                                </a><a href="/fa26/assets/lec/38-Search.pdf" target="_blank" style="font-size: 0.85em;">(Slides)</a><a href="/fa26/assets/lec/38.py" style="font-size: 0.85em;">(Examples)</a></div><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-quiz">QUIZ 8</strong><span>SQL</span></div><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-lab">Lab 11</strong><a href="/fa26/labs/lab11/">SQL Aggregation (due Wed 12/2)</a></div></td>
+
+          <td style="width:33%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px;">(no videos or readings)</div></td>
+        </tr><tr data-date="2026-12-02">
+          <td style="width:12%; vertical-align: top;">
+            Wed, Dec 02
+          </td>
+
+          <td style="width:55%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-lecture">Lecture 39</strong><span>Ethics</span></div><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-discussion">Discussion 12</strong><a href="/fa26/discussions/disc12/">Gleam Review and Project 4 Extension Sharing</a></div></td>
+
+          <td style="width:33%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px;">(no videos or readings)</div></td>
+        </tr><tr data-date="2026-12-04">
+          <td style="width:12%; vertical-align: top;">
+            Fri, Dec 04
+          </td>
+
+          <td style="width:55%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-lecture">Lecture 40</strong><span>Conclusion</span></div><div class="syllabus-item" style="margin-bottom: 4px;"><strong class="label label-homework-released">Homework 10</strong><span>Finale (due Sun 12/13)</span></div></td>
+
+          <td style="width:33%; vertical-align: top;"><div class="syllabus-item" style="margin-bottom: 4px;">(no videos or readings)</div></td>
+        </tr></tbody>
+  </table></div></div><button type="button" id="jump-to-today" class="btn" aria-label="Jump to today" hidden="">
+  <span class="jump-arrow" aria-hidden="true">↓</span> <span class="jump-label">Jump to today</span>
+</button>
+<style>
+  #jump-to-today {
+    position: fixed;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    z-index: 100;
+    color: #fff;
+    background-color: #026ebb;
+    background-image: none;
+    border: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  }
+  /* On a phone the labelled button covers too much of the text behind it, so
+     it becomes a round button with just the arrow, big enough to tap and
+     closer to the corner. Its aria-label still names it in full. */
+  @media (max-width: 640px) {
+    #jump-to-today {
+      right: 0.75rem;
+      bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+      width: 48px;
+      height: 48px;
+      padding: 0;
+      border-radius: 50%;
+      font-size: 1.375rem;
+      line-height: 1;
+    }
+    #jump-to-today .jump-label { display: none; }
+  }
+  #jump-to-today:hover,
+  #jump-to-today:focus {
+    color: #fff;
+    background-color: #015a9a;
+  }
+  #jump-to-today:focus-visible {
+    outline: 2px solid #026ebb;
+    outline-offset: 2px;
+  }
+  html[data-theme="dark"] #jump-to-today:focus-visible {
+    outline-color: #6ea3ff;
+  }
+  /* Brief highlight on the row that was jumped to, in the same neutral shade
+     as the selected page in the sidebar. An inset shadow rather than a
+     background, so it shows over the cell backgrounds of either theme. */
+  .syllabus-container tr.jump-flash td {
+    animation: jump-flash 2.4s ease-out;
+  }
+  @keyframes jump-flash {
+    0%, 75% { box-shadow: inset 0 0 0 999px rgba(39, 50, 120, 0.08); }
+    100% { box-shadow: inset 0 0 0 999px rgba(39, 50, 120, 0); }
+  }
+  html[data-theme="dark"] .syllabus-container tr.jump-flash td {
+    animation-name: jump-flash-dark;
+  }
+  @keyframes jump-flash-dark {
+    0%, 75% { box-shadow: inset 0 0 0 999px rgba(255, 255, 255, 0.09); }
+    100% { box-shadow: inset 0 0 0 999px rgba(255, 255, 255, 0); }
+  }
+</style>
+<script>
+(function () {
+  function init() {
+    var button = document.getElementById('jump-to-today');
+    var rows = Array.prototype.slice.call(
+      document.querySelectorAll('.syllabus-container tr[data-date]'));
+    if (!button || rows.length === 0) return;
+
+    // en-CA formats as YYYY-MM-DD, which compares correctly as a string.
+    var today;
+    try {
+      today = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'America/Los_Angeles',
+        year: 'numeric', month: '2-digit', day: '2-digit'
+      }).format(new Date());
+    } catch (e) {
+      today = new Date().toISOString().slice(0, 10);
+    }
+
+    // Today's row, else the next upcoming one, else (after the semester) the last.
+    var target = rows[rows.length - 1];
+    for (var i = 0; i < rows.length; i++) {
+      if (rows[i].dataset.date >= today) { target = rows[i]; break; }
+    }
+
+    // Highlights the row briefly, restarting if it is already running.
+    var flashTimer;
+    function flash() {
+      clearTimeout(flashTimer);
+      target.classList.remove('jump-flash');
+      void target.offsetWidth;
+      target.classList.add('jump-flash');
+      flashTimer = setTimeout(function () {
+        target.classList.remove('jump-flash');
+      }, 2400);
+    }
+
+    var arrow = button.querySelector('.jump-arrow');
+    var label = button.querySelector('.jump-label');
+
+    // 'today': offer the jump to today, hidden while the row is in view.
+    // 'jumping': pressed, still scrolling to the row; already offers the top.
+    // 'top': at the row, offering the top until the row is scrolled away from.
+    // 'leaving': "Jump to top" pressed, still scrolling away from the row.
+    var state = 'today';
+
+    function rowPosition() {
+      var rect = target.getBoundingClientRect();
+      var above = rect.bottom < 0;
+      var below = rect.top > window.innerHeight;
+      return { above: above, inView: !(above || below) };
+    }
+
+    function update() {
+      var pos = rowPosition();
+      if (state === 'top' && !pos.inView) state = 'today';
+
+      if (state === 'jumping' || state === 'top') {
+        button.hidden = false;
+        arrow.textContent = '↑';
+        label.textContent = 'Jump to top';
+      } else {
+        // While leaving, the button stays up rather than blinking out until
+        // the row has scrolled out of view.
+        button.hidden = state === 'today' && pos.inView;
+        arrow.textContent = pos.above ? '↑' : '↓';
+        label.textContent = 'Jump to today';
+      }
+      // The label is hidden on phones, so the name is kept here as well.
+      button.setAttribute('aria-label', label.textContent);
+    }
+
+    // Scrolls the page to `top`, then calls done. Animated by hand instead of
+    // with behavior: 'smooth', whose speed is up to the browser and is far too
+    // quick on phones: this takes longer the further there is to go, within
+    // 0.6 to 1.8 seconds. Any scrolling input from the visitor stops it early.
+    var frame = 0;
+    var finish = null;
+    function stopScrolling() {
+      if (!finish) return;
+      cancelAnimationFrame(frame);
+      var done = finish;
+      finish = null;
+      done();
+    }
+    ['wheel', 'touchstart', 'keydown'].forEach(function (type) {
+      window.addEventListener(type, stopScrolling, { passive: true });
+    });
+
+    function scrollPageTo(top, done) {
+      stopScrolling();
+      var limit = document.documentElement.scrollHeight - window.innerHeight;
+      top = Math.max(0, Math.min(top, limit));
+      var start = window.scrollY;
+      var distance = top - start;
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var duration = reduce ? 0 : Math.max(600, Math.min(1800, Math.abs(distance) * 0.4));
+      var began = performance.now();
+      finish = done;
+
+      function step(now) {
+        var progress = duration ? Math.min(1, (now - began) / duration) : 1;
+        // Ease in and out, so the page starts and stops gently.
+        var eased = progress < 0.5
+          ? 4 * progress * progress * progress
+          : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+        // 'instant', or the theme's smooth scrolling would animate every step.
+        window.scrollTo({ top: start + distance * eased, behavior: 'instant' });
+        if (progress < 1) frame = requestAnimationFrame(step);
+        else stopScrolling();
+      }
+      frame = requestAnimationFrame(step);
+    }
+
+    button.addEventListener('click', function () {
+      if (state === 'today' || state === 'leaving') {
+        state = 'jumping';
+        var rect = target.getBoundingClientRect();
+        var centered = window.scrollY + rect.top - (window.innerHeight - rect.height) / 2;
+        // Highlight once the row has come to rest. If the visitor scrolled
+        // off partway and the row never arrived, offer the jump again.
+        scrollPageTo(centered, function () {
+          if (state !== 'jumping') return;
+          if (rowPosition().inView) { state = 'top'; flash(); }
+          else state = 'today';
+          update();
+        });
+      } else {
+        state = 'leaving';
+        scrollPageTo(0, function () {
+          if (state !== 'leaving') return;
+          state = 'today';
+          update();
+        });
+      }
+      update();
+    });
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(update).observe(target);
+    } else {
+      window.addEventListener('scroll', update, { passive: true });
+    }
+    window.addEventListener('resize', update);
+    update();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</div>
+
+          
+
+          
+            
+          
+        </main>
+        
+<hr>
+<footer>
+  
+    <p><a href="#top" id="back-to-top">Back to Top</a></p>
+  
+
+  <!-- This file comes from Just The Docs.
+ This footer should be included on all EECS/DS sites.
+--><p class="text-small text-grey-dk-100 my-1">
+  <a rel="nofollow noopener" href="https://dap.berkeley.edu/get-help/report-web-accessibility-issue" target="_blank" class="pr-2">Accessibility</a>
+  <a rel="nofollow noopener" href="https://ophd.berkeley.edu/policies-and-procedures/nondiscrimination-policy-statement" target="_blank" class="px-2">Nondiscrimination</a>
+</p>
+
+<!-- Use this to add additional content. -->
+<p class="text-small text-lighter m-0">
+  Copyright ©2026, Regents of the University of California and respective authors.
+</p>
+
+<p class="fs-1 text-lighter my-1">
+  This site is built following the <a href="https://github.com/just-the-docs/just-the-docs" target="_blank" rel="noopener">Berkeley Class Site</a> template, which is generously based on the <a href="https://github.com/kevinlin1/just-the-class" target="_blank" rel="noopener">Just the Class</a>, and <a href="https://github.com/just-the-docs/just-the-docs" target="_blank" rel="noopener">Just the Docs</a> templates.
+</p>
+
+
+  
+    <div class="d-flex mt-2">
+      
+      
+    </div>
+  <div class="d-md-none mt-4 fs-2">
+    
+    
+      <!-- This file adds links at the bottom of the sidebar on the left. -->
+
+
+<section class="py-2" aria-label="Footer: site archive">
+  <a href="https://inst.eecs.berkeley.edu/~cs61a/archives.html"
+    target="_blank" rel="noopener nofollow">View all course offerings
+  </a>
+</section>
+
+
+
+  <div class="m-1 py-4">
+    
+
+<span class="fs-3">
+  <button type="button"
+    class="btn js-toggle-dark-mode btn-outline"
+    style="margin-right: -3px; border-top-right-radius: 0; border-bottom-right-radius: 0;"
+    aria-label="Switch to Dark Mode">🌙 Dark Mode</button>
+  <button type="button"
+    class="btn js-unset-color-scheme btn-outline px-2"
+    style="margin-left: -3px; border-top-left-radius: 0; border-bottom-left-radius: 0;"
+    aria-label="Use system appearance"
+    ><i class="fa-solid fa-rotate" title="Use system appearance"></i></button>
+</span>
+
+<script>
+(function() {
+  // Prevent double-loading
+  if (window.themeScriptRan) return;
+  window.themeScriptRan = true;
+
+  document.addEventListener("DOMContentLoaded", function() {
+    // Check if JTD is actually loaded
+    if (typeof jtd === 'undefined') {
+      console.error("JTD is not defined. Check if jtd.js is loading.");
+      return; 
+    }
+
+    const toggleSchemeBtn = document.querySelector('.js-toggle-dark-mode');
+    const unsetColorScheme = document.querySelector('.js-unset-color-scheme');
+
+    function updateButtonUI(theme) {
+      if (!toggleSchemeBtn) return;
+      if (theme === 'dark') {
+        toggleSchemeBtn.textContent = '🔆 Light Mode';
+        toggleSchemeBtn.ariaLabel = 'Switch to Light Mode';
+      } else {
+        toggleSchemeBtn.textContent = '🌙 Dark Mode';
+        toggleSchemeBtn.ariaLabel = 'Switch to Dark Mode';
+      }
+    }
+
+    // Apply theme before button listeners
+    const savedTheme = localStorage.getItem('jtd-theme');
+    const systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const initialTheme = savedTheme || (systemDark ? 'dark' : 'light');
+
+    jtd.setTheme(initialTheme);
+    document.documentElement.setAttribute('data-theme', initialTheme);
+    updateButtonUI(initialTheme);
+
+    // Toggle Logic
+    jtd.addEvent(toggleSchemeBtn, 'click', function() {
+      const current = document.documentElement.getAttribute('data-theme') || jtd.getTheme();
+      const nextTheme = (current === 'dark') ? 'light' : 'dark';
+
+      console.log("Toggling from", current, "to", nextTheme);
+
+      jtd.setTheme(nextTheme);
+      localStorage.setItem('jtd-theme', nextTheme);
+      document.documentElement.setAttribute('data-theme', nextTheme);
+      updateButtonUI(nextTheme);
+    });
+
+    // Reset Logic (Sync with system preference)
+    if (unsetColorScheme) {
+      jtd.addEvent(unsetColorScheme, 'click', function() {
+        // Clear the manual override
+        localStorage.removeItem('jtd-theme');
+
+        // Determine what the system wants
+        const systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const newTheme = systemDark ? 'dark' : 'light';
+
+        // Apply it immediately without reloading
+        jtd.setTheme(newTheme);
+        document.documentElement.setAttribute('data-theme', newTheme);
+        updateButtonUI(newTheme);
+        
+        console.log("Reset to system preference:", newTheme);
+      });
+    }
+  });
+})();
+</script>
+  </div>
+
+
+    
+  </div>
+</footer>
+
+      </div>
+    </div>
+    
+      
+
+<div class="search-overlay"></div>
+
+    
+  </div>
+
+  
+</body>
+</html>
+
