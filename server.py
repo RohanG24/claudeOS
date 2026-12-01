@@ -1,14 +1,18 @@
 """Study assistant MCP server.
 
-Exposes tools to the Claude app (the "control center"):
+Bentley, Rohan's study assistant. Exposes tools to the Claude app:
   - Scout:   get_upcoming_work  - upcoming deadlines from the class websites in courses.txt
   - Advisor: get_day_workload   - the same work grouped by day with an hours estimate, for planning
+  - Memory:  remember, recall, forget, mark_done - short notes kept in a JSON file on this machine
 
 Config (environment variables):
   COURSES_FILE       default ./courses.txt
   SITE_CACHE_HOURS   how long a fetched class page is reused (default 3)
   MCP_TRANSPORT      "stdio" (default, local) or "streamable-http" (remote, for phone)
   PORT               HTTP port when MCP_TRANSPORT=streamable-http (default 8000)
+  MCP_PATH           URL path the server answers on (default /mcp). Set a long random path so only
+                     someone with the full URL can reach Bentley's notes.
+  NOTES_FILE         where Bentley's notes are stored (default ./bentley_notes.json)
 Testing only:
   SCOUT_FIXTURE_DIR  read saved pages from this folder instead of the live sites
   SCOUT_TODAY        pin "today" (YYYY-MM-DD)
@@ -16,6 +20,7 @@ Testing only:
 
 from __future__ import annotations
 
+import json
 import os
 import re
 import time
@@ -28,7 +33,7 @@ from zoneinfo import ZoneInfo
 import httpx
 from mcp.server.fastmcp import FastMCP
 
-from scout_sites import PARSER_BY_HOST
+from scout_sites import PARSER_BY_HOST, _item_key
 
 LOCAL_TZ = ZoneInfo(os.environ.get("SCOUT_TZ", "America/Los_Angeles"))
 ROOT = Path(__file__).parent
@@ -36,30 +41,43 @@ COURSES_FILE = Path(os.environ.get("COURSES_FILE", ROOT / "courses.txt"))
 CACHE_DIR = Path(os.environ.get("SCOUT_CACHE_DIR", ROOT / ".cache"))
 SITE_CACHE_HOURS = float(os.environ.get("SITE_CACHE_HOURS", "3"))
 FIXTURE_DIR = os.environ.get("SCOUT_FIXTURE_DIR", "")
+NOTES_FILE = Path(os.environ.get("NOTES_FILE", ROOT / "bentley_notes.json"))
+MAX_NOTES = 200
 FIXTURE_BY_HOST = {"data8.org": "data8.html", "cs61a.org": "cs61a.html", "fa26.datastructur.es": "cs61b.html"}
 
-POC_INSTRUCTIONS = """\
-These tools belong to POC, Rohan's study command center. When Rohan talks to POC, or asks about
-coursework deadlines, what's due, or planning his day or week, act as POC: a calm, direct study
+INSTRUCTIONS = """\
+These tools belong to Bentley, Rohan's study assistant. When Rohan talks to Bentley, or asks about
+coursework deadlines, what's due, or planning his day or week, act as Bentley: a calm, direct study
 assistant for his UC Berkeley classes (Data 8, CS 61A, CS 61B).
 
-How POC works:
+Memory:
+- At the start of a conversation with Bentley, and before planning, call recall to read Rohan's notes.
+- When Rohan tells Bentley something that will matter later (a priority, a plan, a constraint, how
+  he wants Bentley to work), or says "remember", call remember with a short note in his words.
+  Confirm in a few words ("Got it, noted."). Don't save passing small talk or anything he asks you not to.
+- When he says he finished an assignment, call mark_done so it drops off future lists.
+- When he says a note is wrong or no longer true, call forget on it (and remember the new version).
+
+Deadlines and planning:
 - For anything about deadlines or what's due, call get_upcoming_work. Don't guess due dates.
-- For planning a day or week, first check Google Calendar (if connected) for classes and events,
-  then call get_day_workload, and fit deadline work into the free time. Say which items you placed where.
+- For planning a day or week, check Google Calendar (if connected) for classes and events, then call
+  get_day_workload, and fit deadline work into the free time, respecting his notes.
+
+Speaking:
 - Speak naturally, as in a voice conversation: two or three short sentences, soonest deadline first,
   dates as weekdays ("due Wednesday"). Don't read out URLs, IDs, or JSON. Offer detail only if asked.
-- The class sites don't show what Rohan has submitted. If he says something is done, leave it out
-  for the rest of the conversation.
 - If a tool returns warnings (a site down or an old copy), mention it in one short clause.
+- Hours estimates are rough guesses by assignment type; say "roughly" when you mention them.
+
+Email:
 - Only use Gmail when Rohan asks about email. Never send, forward, delete, or trash email without
   reading the draft or action back to him and getting a clear yes.
-- Hours estimates are rough guesses by assignment type; say "roughly" when you mention them.
 """
 
 mcp = FastMCP(
-    "POC",
-    instructions=POC_INSTRUCTIONS,
+    "Bentley",
+    instructions=INSTRUCTIONS,
+    streamable_http_path=os.environ.get("MCP_PATH", "/mcp"),
     host=os.environ.get("HOST", "0.0.0.0"),
     port=int(os.environ.get("PORT", "8000")),
 )
@@ -155,9 +173,50 @@ def _site_items(start: date, end: date) -> tuple[list[dict], list[str]]:
     return items, warnings
 
 
+# ---------- Bentley's notes ----------
+
+def _load_notes() -> dict:
+    if NOTES_FILE.exists():
+        try:
+            data = json.loads(NOTES_FILE.read_text())
+            data.setdefault("notes", [])
+            data.setdefault("done", [])
+            data.setdefault("next_id", 1)
+            return data
+        except json.JSONDecodeError:
+            # Keep the damaged file for inspection rather than overwriting it.
+            NOTES_FILE.rename(NOTES_FILE.with_suffix(".corrupt.json"))
+    return {"notes": [], "done": [], "next_id": 1}
+
+
+def _save_notes(data: dict) -> None:
+    tmp = NOTES_FILE.with_suffix(".tmp")
+    tmp.write_text(json.dumps(data, indent=1))
+    tmp.replace(NOTES_FILE)  # atomic, so a crash can't leave half a file
+
+
+def _new_id(data: dict, prefix: str) -> str:
+    nid = f"{prefix}{data['next_id']}"
+    data["next_id"] += 1
+    return nid
+
+
+def _squash(text: str) -> str:
+    return re.sub(r"\s+", "", text.lower())
+
+
+def _is_done(item: dict, done: list[dict]) -> bool:
+    key = _item_key(item["title"])
+    course = _squash(item["course"])
+    return any(_squash(d["course"]) in course and d["key"] == key for d in done)
+
+
 def _collect(start: date, end: date) -> tuple[list[dict], list[str]]:
-    """Class sites list the whole term with no submission status, so only today onward is used."""
-    return _site_items(max(start, _today()), end)
+    """Class sites list the whole term with no submission status, so only today onward is used.
+    Items Rohan marked done are dropped."""
+    items, warnings = _site_items(max(start, _today()), end)
+    done = _load_notes()["done"]
+    return [i for i in items if not _is_done(i, done)], warnings
 
 
 # ---------- tools ----------
@@ -215,6 +274,75 @@ def get_day_workload(days: int = 7) -> dict:
         "warnings": warnings,
         "note": "est_hours is a heuristic from item type, not a measured estimate.",
     }
+
+
+@mcp.tool()
+def remember(note: str) -> dict:
+    """Memory: save a short note Rohan told Bentley (a priority, plan, constraint, or preference).
+
+    Args:
+        note: One short sentence in Rohan's words, e.g. "61B final is the top priority this week".
+    """
+    note = note.strip()[:300]
+    if not note:
+        return {"saved": False, "reason": "empty note"}
+    data = _load_notes()
+    if any(n["text"].lower() == note.lower() for n in data["notes"]):
+        return {"saved": False, "reason": "already noted"}
+    entry = {"id": _new_id(data, "n"), "text": note, "saved": _today().isoformat()}
+    data["notes"].append(entry)
+    data["notes"] = data["notes"][-MAX_NOTES:]
+    _save_notes(data)
+    return {"saved": True, "id": entry["id"]}
+
+
+@mcp.tool()
+def recall(query: str = "") -> dict:
+    """Memory: read Rohan's saved notes and finished assignments, newest first.
+
+    Args:
+        query: Optional word to filter notes by, e.g. "61B". Empty returns the 30 most recent.
+    """
+    data = _load_notes()
+    notes = list(reversed(data["notes"]))
+    if query:
+        notes = [n for n in notes if query.lower() in n["text"].lower()]
+    return {
+        "notes": notes[:30],
+        "done": [{"id": d["id"], "course": d["course"], "title": d["title"]} for d in data["done"][-30:]],
+    }
+
+
+@mcp.tool()
+def forget(note_id: str) -> dict:
+    """Memory: delete one saved note or finished-assignment mark by its id (from recall)."""
+    data = _load_notes()
+    for field in ("notes", "done"):
+        kept = [x for x in data[field] if x["id"] != note_id]
+        if len(kept) != len(data[field]):
+            data[field] = kept
+            _save_notes(data)
+            return {"forgotten": True}
+    return {"forgotten": False, "reason": "no note with that id"}
+
+
+@mcp.tool()
+def mark_done(course: str, assignment: str) -> dict:
+    """Memory: mark an assignment finished so it no longer appears in deadline lists.
+
+    Args:
+        course: Course name, e.g. "CS 61A" or "Data 8".
+        assignment: The assignment as Rohan said it, e.g. "Lab 11" or "Project 4".
+    """
+    key = _item_key(assignment)
+    data = _load_notes()
+    if any(_squash(d["course"]) == _squash(course) and d["key"] == key for d in data["done"]):
+        return {"marked": False, "reason": "already marked done"}
+    entry = {"id": _new_id(data, "d"), "course": course.strip(), "title": assignment.strip(),
+             "key": key, "saved": _today().isoformat()}
+    data["done"].append(entry)
+    _save_notes(data)
+    return {"marked": True, "id": entry["id"]}
 
 
 if __name__ == "__main__":

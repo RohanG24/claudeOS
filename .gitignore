@@ -1,3 +1,7 @@
 .cache/
 __pycache__/
 .env
+bentley_notes.json
+bentley_notes.*.json
+*.tmp
+.mcp_secret

@@ -1,9 +1,12 @@
-# claudeOS: study assistant (MCP)
+# claudeOS: Bentley, a study assistant (MCP)
 
-An MCP server the Claude app uses as a control center for coursework.
+An MCP server that gives the Claude app a study assistant named Bentley.
 
 - **Scout:** `get_upcoming_work(days, course_filter)` returns upcoming deadlines from the class websites in `courses.txt`, sorted by due date.
 - **Advisor:** `get_day_workload(days)` groups that work by day with a rough hours estimate. The model in the Claude app does the planning.
+- **Memory:** `remember`, `recall`, `forget`, and `mark_done` keep short notes and finished assignments in `bentley_notes.json` on the machine running the server. Finished assignments drop off the deadline lists. The notes file is in `.gitignore`, so it never goes to GitHub.
+
+The server also sends instructions that tell Claude how to act as Bentley: check notes first, keep voice answers short, and confirm before any email action.
 If a class site is down, the scout uses the last saved copy and says how old that copy is. No logins or tokens are needed, since all three sites are public.
 
 ## Files
@@ -27,8 +30,10 @@ python -c "import server, json; print(json.dumps(server.get_upcoming_work(14), i
 ## Run for the phone
 
 ```bash
-MCP_TRANSPORT=streamable-http PORT=8000 python server.py
+MCP_PATH="/mcp/$(cat .mcp_secret)" MCP_TRANSPORT=streamable-http PORT=8000 python server.py
 ```
+
+Create `.mcp_secret` once with `python3 -c "import secrets; print(secrets.token_urlsafe(24))" > .mcp_secret`. The connector URL is then `https://<tunnel>/mcp/<secret>`. Anyone without the full URL gets a 404, which keeps your notes private. Treat that URL like a password.
 
 Serve it over HTTPS, then add the public URL as a custom connector in the Claude app.
 
