@@ -45,7 +45,25 @@ Serve it over HTTPS, then add the public URL as a custom connector in the Claude
 - The parsers depend on each site's layout. If a site's layout changes, save a new copy into `fixtures/` and rerun the tests.
 - Effort hours are guesses by item type. Tune `EFFORT_HOURS` in `server.py`.
 
-## Deploy to Fly.io (always on, phone works with the laptop closed)
+## Deploy to Google Cloud (free, always on)
+
+Uses the free-tier e2-micro VM, a free DuckDNS hostname, and Caddy for HTTPS. Scripts are in `deploy/gcp/`.
+
+1. Create the VM: e2-micro, region **us-west1**, Debian 12, **Standard persistent disk** (not Balanced, which isn't free), 30 GB or less, and tick **Allow HTTP** and **Allow HTTPS** traffic.
+2. At duckdns.org, sign in, create a subdomain, set it to the VM's external IP, and copy your token.
+3. Click **SSH** on the VM in the console, then run:
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/RohanG24/claudeOS/main/deploy/gcp/setup.sh -o setup.sh
+   sudo bash setup.sh <your-subdomain>
+   ```
+   Paste the DuckDNS token when asked. The script prints the connector URL.
+4. Optional, to bring over notes: upload `bentley_notes.json` with the SSH window's upload button, then
+   `sudo bash /opt/bentley/deploy/gcp/import-notes.sh ~/bentley_notes.json`.
+
+Update after code changes: `sudo bash /opt/bentley/deploy/gcp/update.sh`. Logs: `sudo journalctl -u bentley -f`.
+Show the connector URL again: `sudo grep MCP_PATH /etc/bentley/env`.
+
+## Deploy to Fly.io (paid alternative, about $2-3/month)
 
 Costs roughly $2-3/month (smallest shared machine plus a 1 GB volume). Fly.io needs a card; new accounts get a short trial, not a free tier.
 
