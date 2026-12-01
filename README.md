@@ -1,40 +1,48 @@
-# Study assistant (MCP)
+# claudeOS: study assistant (MCP)
 
-Two tools for the Claude app: a scout that reads upcoming bCourses work, and an advisor that groups it by day.
+An MCP server the Claude app uses as a control center for coursework.
 
-## Setup
+- **Scout:** `get_upcoming_work(days, course_filter, sources)` returns upcoming deadlines from bCourses (Canvas) and the class websites in `courses.txt`, merged and sorted by due date.
+- **Advisor:** `get_day_workload(days)` groups that work by day with a rough hours estimate. The model in the Claude app does the planning.
+- **Health:** `ping_canvas()` checks the Canvas token.
+
+If bCourses is down, or no token is set, the scout still returns the class-site deadlines and adds a warning. If a class site is down, it uses the last saved copy and says how old that copy is.
+
+## Files
+
+| File | What it is |
+|---|---|
+| `server.py` | The MCP server and tools |
+| `scout_sites.py` | Parsers for the Data 8, CS 61A, and CS 61B sites |
+| `courses.txt` | Class websites the scout reads |
+| `fixtures/` | Saved copies of the class pages, used by the tests |
+| `test_scout_sites.py`, `test_server.py` | Tests that run against the saved pages, with no network needed |
+
+## Run locally
 
 ```bash
 pip install -r requirements.txt
-export CANVAS_TOKEN="<token from bCourses > Account > Settings > New Access Token>"
+python test_scout_sites.py && python test_server.py      # offline tests
+
+export CANVAS_TOKEN="<bCourses > Account > Settings > New Access Token>"
+python -c "import server; print(server.ping_canvas())"   # check the token
+python -c "import server, json; print(json.dumps(server.get_upcoming_work(14), indent=1))"
 ```
 
-Check the connection:
+Keep the token in your environment or the host's secret settings. Don't commit it or paste it into chat.
 
-```bash
-python -c "import os; os.environ.setdefault('CANVAS_TOKEN', os.environ['CANVAS_TOKEN']); import server; print(server.ping_canvas())"
-```
-
-## Use from the Claude app on your phone
-
-The phone app needs a remote server reachable over HTTPS, not a local stdio process.
+## Run for the phone
 
 ```bash
 MCP_TRANSPORT=streamable-http PORT=8000 python server.py
 ```
 
-Put it behind HTTPS (for example a tunnel or a small hosted service), then add it in Claude's connector settings using the public URL. Check the current steps in the app, since the exact menu names change.
+Serve it over HTTPS, then add the public URL as a custom connector in the Claude app.
 
-For desktop only, you can run it over stdio instead by adding it to the Claude Desktop config with `command: python`, `args: ["/path/to/server.py"]`, and `env: {CANVAS_TOKEN: ...}`.
+## Known limits
 
-## Tools
-
-- `get_upcoming_work(days, course_filter)`: scout. Unsubmitted work due soon, trimmed to course, title, type, due date, and flags.
-- `get_day_workload(days)`: advisor. Items grouped by day with an hours heuristic and overdue items.
-- `ping_canvas()`: confirms the token and base URL.
-
-## Notes
-
-- The token is read only from the environment. Don't paste it into chat.
-- Effort hours are guesses by item type. Adjust `EFFORT_HOURS` in `server.py` to match your pace.
-- Canvas planner data includes only what bCourses exposes to your account. Standalone course sites and Gradescope aren't covered yet.
+- Class-site dates have no year, so Fall 2026 is assumed. Update `YEAR` in `scout_sites.py` and the URLs in `courses.txt` each term.
+- Class sites don't show what you've submitted, so their items start from today. Overdue work comes only from bCourses.
+- Due times aren't captured yet, only dates.
+- The parsers depend on each site's layout. If a site's layout changes, save a new copy into `fixtures/` and rerun the tests.
+- Effort hours are guesses by item type. Tune `EFFORT_HOURS` in `server.py`.
