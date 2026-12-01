@@ -12,6 +12,8 @@ Config (environment variables):
   PORT               HTTP port when MCP_TRANSPORT=streamable-http (default 8000)
   MCP_PATH           URL path the server answers on (default /mcp). Set a long random path so only
                      someone with the full URL can reach Bentley's notes.
+  MCP_ALLOWED_HOSTS  public domain(s) the server answers for when behind a proxy, e.g.
+                     bentley-rohan.duckdns.org (comma-separated)
   NOTES_FILE         where Bentley's notes are stored (default ./bentley_notes.json)
 Testing only:
   SCOUT_FIXTURE_DIR  read saved pages from this folder instead of the live sites
@@ -32,6 +34,7 @@ from zoneinfo import ZoneInfo
 
 import httpx
 from mcp.server.fastmcp import FastMCP
+from mcp.server.transport_security import TransportSecuritySettings
 
 from scout_sites import PARSER_BY_HOST, _item_key
 
@@ -81,8 +84,28 @@ Email:
   reading the draft or action back to him and getting a clear yes.
 """
 
+def _transport_security() -> TransportSecuritySettings | None:
+    """Keep the MCP library's Host-header check, but also allow the public domain.
+
+    Behind a reverse proxy (Caddy) the server listens on 127.0.0.1, which makes the library
+    accept only localhost Host headers and answer 421 to everything else. MCP_ALLOWED_HOSTS
+    (comma-separated, e.g. "bentley-rohan.duckdns.org") adds the public name.
+    """
+    extra = [h.strip() for h in os.environ.get("MCP_ALLOWED_HOSTS", "").split(",") if h.strip()]
+    if not extra:
+        return None  # library default
+    hosts = ["127.0.0.1:*", "localhost:*", "[::1]:*"]
+    origins = ["http://127.0.0.1:*", "http://localhost:*", "http://[::1]:*"]
+    for h in extra:
+        hosts += [h, f"{h}:*"]
+        origins += [f"https://{h}", f"https://{h}:*"]
+    return TransportSecuritySettings(enable_dns_rebinding_protection=True,
+                                     allowed_hosts=hosts, allowed_origins=origins)
+
+
 mcp = FastMCP(
     "Bentley",
+    transport_security=_transport_security(),
     instructions=INSTRUCTIONS,
     streamable_http_path=os.environ.get("MCP_PATH", "/mcp"),
     host=os.environ.get("HOST", "0.0.0.0"),

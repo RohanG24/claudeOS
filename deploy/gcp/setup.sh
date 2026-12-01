@@ -63,6 +63,8 @@ PYTHONUNBUFFERED=1
 ENV
   chmod 600 /etc/bentley/env
 fi
+# Let Bentley accept requests addressed to the public domain (older installs lack this line).
+grep -q '^MCP_ALLOWED_HOSTS=' /etc/bentley/env || echo "MCP_ALLOWED_HOSTS=$DOMAIN" >> /etc/bentley/env
 MCP_PATH="$(grep '^MCP_PATH=' /etc/bentley/env | cut -d= -f2-)"
 
 echo "==> DuckDNS"
@@ -125,6 +127,10 @@ CODE="$(curl -s -o /dev/null -w '%{http_code}' -X POST "http://127.0.0.1:8080$MC
   -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
   -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"setup","version":"0"}}}')"
 if [[ "$CODE" == "200" ]]; then echo "Bentley is running."; else echo "Bentley answered $CODE. See: sudo journalctl -u bentley -n 50" >&2; fi
+PUBLIC="$(curl -s -o /dev/null -w '%{http_code}' -X POST "https://$DOMAIN$MCP_PATH" \
+  -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"setup","version":"0"}}}' || true)"
+echo "Through HTTPS: $PUBLIC (200 is good; 000 can mean the certificate is still being issued, so wait a minute and rerun)"
 
 echo
 echo "Connector URL (treat it like a password; don't share it or commit it):"
