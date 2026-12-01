@@ -2,6 +2,6 @@
 # Format: name | url | access (public / login / unknown)
 # Lines starting with # are ignored.
 
-Data 8 | https://data8.org/fa26/ | unknown
-CS 61A | https://cs61a.org/fa26/ | unknown
-CS 61B | https://fa26.datastructur.es/ | unknown
+Data 8 | https://data8.org/fa26/ | public
+CS 61A | https://cs61a.org/fa26/ | public
+CS 61B | https://fa26.datastructur.es/ | public
