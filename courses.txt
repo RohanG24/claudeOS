@@ -1,8 +1,7 @@
 # Class websites the scout checks.
 # Format: name | url | access (public / login / unknown)
 # Lines starting with # are ignored.
-# Verify each URL points to the current Fall 2026 site before relying on it.
 
-Data 8 | https://data8.org | unknown
-CS 61A | https://cs61a.org | unknown
-CS 61B | TODO: current Fall 2026 course site | unknown
+Data 8 | https://data8.org/fa26/ | unknown
+CS 61A | https://cs61a.org/fa26/ | unknown
+CS 61B | https://fa26.datastructur.es/ | unknown
